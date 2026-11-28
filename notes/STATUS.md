@@ -1,5 +1,33 @@
 # STATUS (kept current by the pilot agent)
 
+## Where this project is (28 Nov 2026)
+
+**About 60% done.** Everything that can be done without the real brain-wave spectra is finished or in progress. The remaining 40% is the real analysis and writing up its results, and that part is locked until you approve the analysis plan.
+
+**Finished**
+- Data downloaded and cleaned; 1,466 usable adult recordings (India 680, Tanzania 786).
+- All analysis code written and tested on simulated (made-up) recordings where the right answer is known.
+- Literature check: nobody has published this analysis.
+- Paper drafted up to the point where real results go in.
+- A review of the draft analysis plan, with one serious problem found: the planned way of deciding "alpha is present" says "present" about 3 times out of 4 even when there is no alpha. A fix was tested.
+
+**Being done now (this session)**
+- More simulations, so that every proposed change to the plan has clear evidence behind it.
+- A shorter decision sheet (`notes/prereg_review.md`) with the recommendation first for each item.
+- A ready-to-approve version of the analysis plan with the recommended options written in.
+- A full dress rehearsal of the one-command run on simulated data.
+- A better introduction and methods section in the paper.
+
+**Next, after your approval**
+- Run the real analysis (one command, several hours), fill the results into the paper, release.
+
+**What needs you**
+1. Read the decision sheet and say yes or no to each item (about 20–30 minutes).
+2. Approve and commit the analysis plan (`preregistration/prereg.md`). Only you can do this.
+3. Optional: email the data owners (Sapien Labs) with the open questions; decide authorship and the AI-use statement.
+
+---
+
 Last update: 2026-11-25, about 10:30 local. All planned work of this session is done and pushed to branch `research-plan`.
 
 ## Hard gate (unchanged)
