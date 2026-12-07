@@ -79,15 +79,22 @@ def fig2_examples(df):
 
 def fig3_threshold():
     sc = pd.read_csv(cfg.RESULTS / "spec_curve.csv")
-    d = sc[(sc["roi"] == "O1O2") & (sc["fit_range"] == "2-40") & (sc["mode"] == "fixed") & (sc["r2_floor"] == 0)]
-    fig, ax = plt.subplots(figsize=(3.6, 2.8))
+    none = 0 if cfg.FIT_QUALITY_RULE == "r2" else 9
+    d = sc[(sc["roi"] == "O1O2") & (sc["fit_range"] == "2-40") & (sc["mode"] == "fixed")
+           & (sc["quality_level"] == none)]
+    name = d["level_name"].iloc[0]
+    label, primary = {"min_peak_height": ("Minimum peak height in the search (log10 power)", cfg.MIN_PEAK_HEIGHT),
+                      "fixed_height": ("Minimum fitted peak height (log10 power)", cfg.PRESENCE_MIN_FITTED_HEIGHT),
+                      "noise_k": ("Minimum fitted peak height (multiples of the fit error)", cfg.PRESENCE_NOISE_K)}[name]
+    fig, ax = plt.subplots(figsize=(3.8, 2.8))
     for site, g in d.groupby("site"):
-        ax.plot(g["min_peak_height"], 100 * g["presence"], "o-", color=SITE_COLOURS[site], label=site)
+        g = g.sort_values("level")
+        ax.plot(g["level"], 100 * g["presence"], "o-", color=SITE_COLOURS[site], label=site)
     for y, lab in [(97, "Corcoran 2018"), (71.3, "Bhavnani 2022"), (80, "H1 bar")]:
         ax.axhline(y, color="0.6", ls=":", lw=0.8)
-        ax.text(0.31, y, lab, fontsize=6, va="center")
-    ax.axvline(cfg.MIN_PEAK_HEIGHT, color="0.8", lw=0.8)
-    ax.set_xlabel("Minimum peak height (log10 power)")
+        ax.text(d["level"].max() * 1.02, y, lab, fontsize=6, va="center")
+    ax.axvline(primary, color="0.8", lw=0.8)
+    ax.set_xlabel(label)
     ax.set_ylabel("Alpha peak present (%)")
     ax.legend(frameon=False)
     save(fig, "fig3_threshold")

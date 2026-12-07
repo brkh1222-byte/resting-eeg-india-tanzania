@@ -32,19 +32,24 @@ from prereg_guard import require_prereg  # noqa: E402
 from preprocess import UV, edf_path, load_filtered  # noqa: E402
 
 
-def epoch_spectra(data_uv: np.ndarray, starts: list[int], sfreq: float, average: str = C.WELCH_AVERAGE):
-    """Spectrum per channel from the accepted epochs. data: channels x samples (uV).
-
-    average="median" is the pre-registered estimator; "mean" exists only so the
-    simulation study can show how the two differ when alpha is intermittent.
-    """
+def epoch_periodograms(data_uv: np.ndarray, starts: list[int], sfreq: float):
+    """Hann-windowed periodogram of every accepted epoch: (freqs, epochs x channels x freqs)."""
     win = int(C.EPOCH_SEC * sfreq)
     per_epoch = []
     for s in starts:
         f, p = welch(data_uv[:, s:s + win], fs=sfreq, window="hann", nperseg=win,
                      noverlap=0, detrend="constant")
         per_epoch.append(p)
-    stack = np.stack(per_epoch)
+    return f, np.stack(per_epoch)
+
+
+def epoch_spectra(data_uv: np.ndarray, starts: list[int], sfreq: float, average: str = C.WELCH_AVERAGE):
+    """Spectrum per channel from the accepted epochs. data: channels x samples (uV).
+
+    average="median" is the pre-registered estimator; "mean" is a robustness version
+    (the two differ when alpha is intermittent; review item A6).
+    """
+    f, stack = epoch_periodograms(data_uv, starts, sfreq)
     return f, (np.median(stack, axis=0) if average == "median" else stack.mean(axis=0))
 
 
@@ -62,8 +67,10 @@ def line_noise_ratio(pid: str, task: str) -> float:
     return line_noise_from_array(raw.get_data(picks=C.ROI_PRIMARY) * UV, raw.info["sfreq"])
 
 
-def save_psd(out: Path, freqs, psd, ch_names) -> None:
-    np.savez_compressed(out, freqs=freqs, psd=psd.astype(np.float32), ch_names=np.array(ch_names))
+def save_psd(out: Path, freqs, psd, ch_names, psd_mean=None) -> None:
+    """psd = median across epochs (primary); psd_mean = mean across epochs (robustness)."""
+    extra = {} if psd_mean is None else {"psd_mean": psd_mean.astype(np.float32)}
+    np.savez_compressed(out, freqs=freqs, psd=psd.astype(np.float32), ch_names=np.array(ch_names), **extra)
 
 
 def process_one(row: dict) -> dict:
@@ -75,8 +82,8 @@ def process_one(row: dict) -> dict:
         if not out.exists():
             raw, _ = load_filtered(pid, task)
             starts = json.loads(row["accepted_starts"])
-            f, psd = epoch_spectra(raw.get_data() * UV, starts, raw.info["sfreq"])
-            save_psd(out, f, psd, raw.ch_names)
+            f, stack = epoch_periodograms(raw.get_data() * UV, starts, raw.info["sfreq"])
+            save_psd(out, f, np.median(stack, axis=0), raw.ch_names, stack.mean(axis=0))
         res["line_noise_ratio"] = line_noise_ratio(pid, task)
     except Exception as exc:  # logged in results/psd_failures.csv
         res["status"] = f"error: {exc}"

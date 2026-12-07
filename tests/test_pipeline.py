@@ -184,14 +184,46 @@ def test_simulated_cohort_end_to_end(tmp_path):
         assert not (ROOT / "results" / "features.csv").exists()
 
 
-def test_optional_fitted_height_rule(monkeypatch):
-    """With PRESENCE_MIN_FITTED_HEIGHT set, a no-alpha recording is rarely called 'present'."""
+@pytest.mark.parametrize("rule", ["fixed_height", "noise_scaled"])
+def test_presence_rules(monkeypatch, rule):
+    """Under the stricter presence rules a no-alpha recording is not called 'present',
+    a clear peak still is, and the tallest peak is reported whatever the rule."""
     rng = np.random.default_rng(6)
     x = S.synthesise(S.Truth(alpha_height=0.0), 180, 128.0, rng)
     f, p, _ = S.pipeline_spectrum(x, 128.0)
     fm = F.fit_one(f, p.mean(axis=0))
-    monkeypatch.setattr(C, "PRESENCE_MIN_FITTED_HEIGHT", 0.25)
-    assert F.features(fm)["alpha_present"] is False
+    draft = F.features(fm)
+    monkeypatch.setattr(C, "PRESENCE_RULE", rule)
+    strict = F.features(fm)
+    assert strict["alpha_present"] is False and np.isnan(strict["iaf"])
+    assert strict["tallest_pw"] == draft["tallest_pw"] or (np.isnan(strict["tallest_pw"]) and np.isnan(draft["tallest_pw"]))
+    assert np.isfinite(strict["alpha_band_flat"])
     x = S.synthesise(S.Truth(alpha_height=0.6), 180, 128.0, rng)
     f, p, _ = S.pipeline_spectrum(x, 128.0)
-    assert F.features(F.fit_one(f, p.mean(axis=0)))["alpha_present"] is True
+    out = F.features(F.fit_one(f, p.mean(axis=0)))
+    assert out["alpha_present"] is True and out["alpha_pw"] >= out["presence_threshold"] > 0.1
+
+
+def test_fit_quality_rules(monkeypatch):
+    d = pd.DataFrame({"fit_ok": [True, True, True, False], "r2": [0.95, 0.85, 0.95, np.nan],
+                      "fit_error": [0.05, 0.05, 0.2, np.nan]})
+    assert M.good_fit(d).tolist() == [True, False, True, False]            # draft: R^2 >= 0.90
+    monkeypatch.setattr(C, "FIT_QUALITY_RULE", "mae")
+    assert M.good_fit(d).tolist() == [True, True, False, False]            # fit error <= 0.10
+
+
+def test_decision_switches_default_to_the_draft():
+    """config.py must reproduce the DRAFT pre-registration until the researcher decides
+    (after approval this test is updated together with prereg.md)."""
+    prereg = (ROOT / "preregistration" / "prereg.md").read_text(encoding="utf-8")
+    if "STATUS: DRAFT" not in prereg:
+        pytest.skip("pre-registration is final; switches follow it")
+    import importlib
+    env = os.environ.pop("ALPHA_SIM_CONFIG", None)
+    try:
+        fresh = importlib.reload(C)
+        assert (fresh.PRESENCE_RULE, fresh.FIT_QUALITY_RULE, fresh.H2_ESTIMATOR, fresh.H2B_OUTCOME) == \
+               ("any_peak", "r2", "ml", "absence_or")
+    finally:
+        if env is not None:
+            os.environ["ALPHA_SIM_CONFIG"] = env

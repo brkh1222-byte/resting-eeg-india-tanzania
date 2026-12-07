@@ -11,3 +11,4 @@ tqdm==4.67.1
 requests==2.32.4
 jupyter==1.1.1
 pytest==8.4.1
+edfio==0.4.18           # only to write SIMULATED EDF files for the dress rehearsal (src/simulate.py study)

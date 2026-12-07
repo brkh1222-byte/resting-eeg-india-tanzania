@@ -20,7 +20,9 @@ Run:  .venv/bin/python src/fit_specparam.py [--jobs 2] [--no-grid]
 Outputs: results/features.csv, results/features_grid.csv, results/fit_failures.csv
 """
 import argparse
+import hashlib
 import itertools
+import pickle
 import sys
 import warnings
 from concurrent.futures import ProcessPoolExecutor
@@ -51,8 +53,31 @@ def fit_one(freqs, spectrum, fit_range=C.FIT_RANGE, mode=C.APERIODIC_MODE,
     return fm if fm.has_model else None
 
 
+def presence_threshold(fit_error: float, rule: str | None = None, level: float | None = None) -> float:
+    """Smallest fitted height that counts as "alpha present" (0 = any returned peak).
+
+    rule and level default to the decision switches in config.py (review item A1).
+    """
+    rule = rule or C.PRESENCE_RULE
+    if rule == "any_peak":
+        return 0.0
+    if rule == "fixed_height":
+        return float(C.PRESENCE_MIN_FITTED_HEIGHT if level is None else level)
+    if rule == "noise_scaled":
+        k = C.PRESENCE_NOISE_K if level is None else level
+        return float(max(C.PRESENCE_NOISE_FLOOR, k * fit_error))
+    raise ValueError(f"unknown PRESENCE_RULE {rule!r}")
+
+
 def features(fm, band=C.ALPHA_BAND) -> dict:
     """Alpha, theta and aperiodic features from a fitted model.
+
+    alpha_present, iaf, alpha_pw, alpha_bw follow the presence rule in config.py.
+    tallest_pw, tallest_cf, tallest_bw describe the tallest fitted peak centred in
+    the alpha band whatever the rule says (NaN if the fit returned none), and
+    alpha_band_flat is the mean 1/f-removed log10 power over the whole band; both
+    are defined for every fitted recording, so they can be analysed without
+    conditioning on a detected peak.
 
     A failed fit returns fit_ok=False and alpha_present=False, so that it is
     counted as "no peak detected" in H1 and H2 (prereg section 4.5: poor fits
@@ -68,15 +93,20 @@ def features(fm, band=C.ALPHA_BAND) -> dict:
            "r2": fm.r_squared_, "fit_error": fm.error_}
     peaks = fm.peak_params_ if fm.peak_params_.size else np.empty((0, 3))
     a = peaks[(peaks[:, 0] >= band[0]) & (peaks[:, 0] <= band[1])]
-    if C.PRESENCE_MIN_FITTED_HEIGHT is not None:
-        a = a[a[:, 1] >= C.PRESENCE_MIN_FITTED_HEIGHT]
-    out["alpha_present"] = bool(len(a))
     out["n_alpha_peaks"] = int(len(a))
     if len(a):
         best = a[np.argmax(a[:, 1])]
+        out.update(tallest_cf=best[0], tallest_pw=best[1], tallest_bw=best[2])
+    else:
+        out.update(tallest_cf=np.nan, tallest_pw=np.nan, tallest_bw=np.nan)
+    out["presence_threshold"] = presence_threshold(fm.error_)
+    out["alpha_present"] = bool(len(a)) and bool(best[1] >= out["presence_threshold"])
+    if out["alpha_present"]:
         out.update(iaf=best[0], alpha_pw=best[1], alpha_bw=best[2])
     else:
         out.update(iaf=np.nan, alpha_pw=np.nan, alpha_bw=np.nan)
+    m = (fm.freqs >= band[0]) & (fm.freqs <= band[1])
+    out["alpha_band_flat"] = float(fm._spectrum_flat[m].mean())
     t = peaks[(peaks[:, 0] >= C.THETA_BAND[0]) & (peaks[:, 0] < C.THETA_BAND[1])]
     out["theta_present"] = bool(len(t))
     out["theta_cf"] = t[np.argmax(t[:, 1]), 0] if len(t) else np.nan
@@ -130,39 +160,86 @@ def raw_peak(freqs, spec, lo=7.0, hi=12.0) -> float:
     return float(freqs[m][np.argmax(spec[m])])
 
 
-def load_psd(pid: str, task: str):
+def load_psd(pid: str, task: str, average: str = "median"):
+    """Saved spectra of one recording. average="mean" returns the mean-Welch spectra
+    (robustness only), or None if the file has none."""
     z = np.load(C.DERIV / "psd" / f"{pid}_{task}.npz")
-    return z["freqs"], z["psd"].astype(float), [str(c) for c in z["ch_names"]]
+    key = "psd" if average == "median" else "psd_mean"
+    if key not in z:
+        return z["freqs"], None, [str(c) for c in z["ch_names"]]
+    return z["freqs"], z[key].astype(float), [str(c) for c in z["ch_names"]]
+
+
+def grid_levels() -> tuple[str, list[float]]:
+    """The six presence levels of the robustness grid, which depend on the presence rule."""
+    key = {"any_peak": "min_peak_height", "fixed_height": "fixed_height", "noise_scaled": "noise_k"}[C.PRESENCE_RULE]
+    return key, list(C.GRID[key])
+
+
+def _at_level(fm, level: float) -> dict:
+    """Presence features of one fit under one grid level (rules other than any_peak)."""
+    g = features(fm)
+    if not g["fit_ok"]:
+        return g
+    thr = presence_threshold(g["fit_error"], level=level)
+    pres = bool(g["n_alpha_peaks"]) and bool(g["tallest_pw"] >= thr)
+    g.update(alpha_present=pres, iaf=g["tallest_cf"] if pres else np.nan,
+             alpha_pw=g["tallest_pw"] if pres else np.nan)
+    return g
 
 
 def grid_rows_for(pid: str, freqs, psd, names) -> list[dict]:
-    """All robustness-grid fits for one eyes-closed recording (R^2 floors are applied later)."""
+    """All robustness-grid fits for one eyes-closed recording (R^2 floors are applied later).
+
+    Draft rule ("any_peak"): the level is specparam's minimum peak height, so each
+    level needs its own fit. Other rules: one fit per region x range x mode with the
+    primary minimum height, and the level is the threshold on the fitted height
+    ("fixed_height") or the multiple of the fit error ("noise_scaled").
+    """
     rows = []
     rois = {"O1O2": roi_spectrum(psd, names, C.ROI_PRIMARY),
             "posterior4": roi_spectrum(psd, names, C.ROI_POSTERIOR4)}
-    post = [c for c in POSTERIOR if c in names]
-    cols = ("fit_ok", "alpha_present", "iaf", "alpha_pw", "exponent", "r2")
-    for fr, mode, h in itertools.product(C.GRID["fit_range"], C.GRID["aperiodic_mode"],
-                                         C.GRID["min_peak_height"]):
-        base = {"participant_id": pid, "fit_range": f"{fr[0]:g}-{fr[1]:g}", "mode": mode,
-                "min_peak_height": h}
-        for roi, s in rois.items():
-            if s is None:
-                continue
-            g = features(fit_one(freqs, s, fr, mode, h))
-            rows.append({**base, "roi": roi, **{k: g.get(k, np.nan) for k in cols}})
-        # "any posterior channel": present if any single posterior channel has a peak
-        per = [features(fit_one(freqs, psd[names.index(c)], fr, mode, h)) for c in post]
-        per = [p for p in per if p.get("fit_ok")]
-        if per:
-            pres = [p for p in per if p["alpha_present"]]
-            top = max(pres, key=lambda p: p["alpha_pw"]) if pres else None
-            rows.append({**base, "roi": "any_posterior", "fit_ok": True,
-                         "alpha_present": bool(pres),
-                         "iaf": top["iaf"] if top else np.nan,
-                         "alpha_pw": top["alpha_pw"] if top else np.nan,
-                         "exponent": float(np.mean([p["exponent"] for p in per])),
-                         "r2": float(np.min([p["r2"] for p in per]))})
+    if "any_posterior" not in C.GRID["roi"]:
+        post = []
+    else:
+        post = [c for c in POSTERIOR if c in names]
+    rois = {k: v for k, v in rois.items() if k in C.GRID["roi"]}
+    cols = ("fit_ok", "alpha_present", "iaf", "alpha_pw", "exponent", "r2", "fit_error")
+    level_name, levels = grid_levels()
+    per_fit = C.PRESENCE_RULE == "any_peak"
+    for fr, mode in itertools.product(C.GRID["fit_range"], C.GRID["aperiodic_mode"]):
+        fits = {}                                   # (channel or roi, search height) -> fit
+
+        def get(name, spec, h):
+            if (name, h) not in fits:
+                fits[(name, h)] = fit_one(freqs, spec, fr, mode, h)
+            return fits[(name, h)]
+
+        for level in levels:
+            h = level if per_fit else C.MIN_PEAK_HEIGHT
+            feat = (lambda fm: features(fm)) if per_fit else (lambda fm: _at_level(fm, level))
+            base = {"participant_id": pid, "fit_range": f"{fr[0]:g}-{fr[1]:g}", "mode": mode,
+                    "level_name": level_name, "level": level}
+            for roi, s in rois.items():
+                if s is None:
+                    continue
+                g = feat(get(roi, s, h))
+                rows.append({**base, "roi": roi, **{k: g.get(k, np.nan) for k in cols}})
+            # "any posterior channel": present if any single posterior channel has a peak;
+            # IAF and height from the channel with the tallest peak; exponent = mean over
+            # channels; R^2 = minimum and fit error = maximum over channels.
+            per = [feat(get(c, psd[names.index(c)], h)) for c in post]
+            per = [p for p in per if p.get("fit_ok")]
+            if per:
+                pres = [p for p in per if p["alpha_present"]]
+                top = max(pres, key=lambda p: p["alpha_pw"]) if pres else None
+                rows.append({**base, "roi": "any_posterior", "fit_ok": True,
+                             "alpha_present": bool(pres),
+                             "iaf": top["iaf"] if top else np.nan,
+                             "alpha_pw": top["alpha_pw"] if top else np.nan,
+                             "exponent": float(np.mean([p["exponent"] for p in per])),
+                             "r2": float(np.min([p["r2"] for p in per])),
+                             "fit_error": float(np.max([p["fit_error"] for p in per]))})
     return rows
 
 
@@ -173,6 +250,10 @@ def process_participant(args) -> tuple[list[dict], list[dict]]:
     with fit_ok=False and an error message, and never stop the run.
     """
     pid, tasks, grid = args
+    cache = _cache_dir() / f"{pid}_{int(grid)}.pkl"
+    if cache.exists():
+        with open(cache, "rb") as fh:
+            return pickle.load(fh)
     rows, grid_rows, fits = [], [], {}
     for task in tasks:
         row = {"participant_id": pid, "task": task}
@@ -186,6 +267,12 @@ def process_participant(args) -> tuple[list[dict], list[dict]]:
             row.update(features(fm))
             row["sg_present"], row["sg_iaf"] = sg_detect(freqs, spec)
             row["raw_peak_7_12"] = raw_peak(freqs, spec)
+            # Robustness: the same fit on the mean-Welch spectrum (review item A6)
+            _, psd_mean, _ = load_psd(pid, task, "mean")
+            if psd_mean is not None:
+                mw = features(fit_one(freqs, roi_spectrum(psd_mean, names, C.ROI_PRIMARY)))
+                row.update({f"mw_{k}": mw.get(k, np.nan) for k in
+                            ("alpha_present", "iaf", "alpha_pw", "tallest_pw", "exponent", "alpha_band_flat")})
             if grid and task == "ec":
                 grid_rows = grid_rows_for(pid, freqs, psd, names)
         except Exception as exc:
@@ -199,10 +286,32 @@ def process_participant(args) -> tuple[list[dict], list[dict]]:
         react = flat_power(fits["ec"], centre) - flat_power(fits["eo"], centre)
         for r in rows:
             r["reactivity_log10"] = react
+    if not any("error" in r for r in rows):
+        with open(cache, "wb") as fh:
+            pickle.dump((rows, grid_rows), fh)
     return rows, grid_rows
 
 
+def _settings_key() -> str:
+    """Short hash of every setting that changes a fit, so cached fits are never reused
+    after a settings change."""
+    keys = ["FIT_RANGE", "APERIODIC_MODE", "PEAK_WIDTH_LIMITS", "MAX_N_PEAKS", "MIN_PEAK_HEIGHT",
+            "PEAK_THRESHOLD", "ALPHA_BAND", "THETA_BAND", "REACTIVITY_HALF_WIDTH", "PRESENCE_RULE",
+            "PRESENCE_MIN_FITTED_HEIGHT", "PRESENCE_NOISE_K", "PRESENCE_NOISE_FLOOR", "GRID", "ROI_PRIMARY",
+            "ROI_POSTERIOR4"]
+    text = repr([(k, getattr(C, k)) for k in keys]) + repr(POSTERIOR)
+    return hashlib.sha1(text.encode()).hexdigest()[:12]
+
+
+def _cache_dir() -> Path:
+    d = C.DERIV / "fits" / _settings_key()
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
 def run(jobs: int = 2, grid: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Fit every saved spectrum. Restartable: finished participants are cached under
+    data/derivatives/fits/<settings hash>/ and are not refitted."""
     files = sorted((C.DERIV / "psd").glob("*.npz"))
     by_pid: dict[str, list[str]] = {}
     for f in files:

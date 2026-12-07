@@ -46,11 +46,16 @@ def spec_curve(base: pd.DataFrame) -> pd.DataFrame:
     grid["fit_ok"] = as_bool(grid["fit_ok"])
     grid["alpha_present"] = as_bool(grid["alpha_present"])
     rows = []
-    for (site, roi, fr, mode, h), g in grid.groupby(["site", "roi", "fit_range", "mode", "min_peak_height"]):
-        for r2 in cfg.GRID["r2_floor"]:
-            # r2 floor 0 keeps every recording (failed fits count as "no peak"), as in H1
-            d = g if r2 == 0 else g[g["fit_ok"] & (g["r2"] >= r2)]
-            rows.append(dict(site=site, roi=roi, fit_range=fr, mode=mode, min_peak_height=h, r2_floor=r2,
+    qkey = "r2_floor" if cfg.FIT_QUALITY_RULE == "r2" else "mae_ceiling"
+    for (site, roi, fr, mode, lname, h), g in grid.groupby(["site", "roi", "fit_range", "mode", "level_name", "level"]):
+        for q in cfg.GRID[qkey]:
+            # "no floor" keeps every recording (failed fits count as "no peak"), as in H1
+            if qkey == "r2_floor":
+                d = g if q == 0 else g[g["fit_ok"] & (g["r2"] >= q)]
+            else:
+                d = g if q >= 9 else g[g["fit_ok"] & (g["fit_error"] <= q)]
+            rows.append(dict(site=site, roi=roi, fit_range=fr, mode=mode, level_name=lname, level=h,
+                             quality_rule=qkey, quality_level=q,
                              n=len(d), presence=d["alpha_present"].mean(),
                              iaf_slope=slope(d[d["alpha_present"]], "iaf", site),
                              exponent_slope=slope(d, "exponent", site)))
@@ -148,6 +153,9 @@ def run(n_null: int = 500) -> pd.DataFrame:
                          raw_peak_slope=slope(g, "raw_peak_7_12", site),
                          specparam_iaf_slope=slope(gf, "iaf", site),
                          presence_good_fit_only=g.loc[g["good_fit"], "alpha_present"].mean(),
+                         presence_mean_welch=as_bool(g["mw_alpha_present"]).mean() if "mw_alpha_present" in g else np.nan,
+                         kappa_median_vs_mean_welch=kappa(g["alpha_present"].values, as_bool(g["mw_alpha_present"]).values)
+                         if "mw_alpha_present" in g else np.nan,
                          **native_128hz_only(g, site)))
     summ = pd.DataFrame(summ).merge(null_calibration(df, n_null), on="site")
     summ.to_csv(cfg.RESULTS / "robustness_summary.csv", index=False)

@@ -73,13 +73,35 @@ PEAK_WIDTH_LIMITS = (1.0, 8.0)
 MAX_N_PEAKS = 6
 MIN_PEAK_HEIGHT = 0.1                      # log10 power above the aperiodic fit
 PEAK_THRESHOLD = 2.0                       # specparam default (SD units)
-# Optional extra rule for "alpha present": the FITTED height of the peak must reach
-# this value. None reproduces the draft pre-registration exactly (any returned peak
-# counts). The simulation study (notes/simulation_validation.md) found that the draft
-# rule reports a peak in about 3 of 4 recordings that contain no alpha, and that
-# 0.25 keeps this at or below 5% for recordings with >= 60 s of clean data.
-# The researcher decides; the value must match preregistration/prereg.md.
-PRESENCE_MIN_FITTED_HEIGHT = None
+
+# ------------------------------------------------- DECISION SWITCHES
+# Each switch below is one open item of notes/prereg_review.md. The values here
+# reproduce the DRAFT pre-registration exactly. The values recommended after the
+# simulation study are listed in notes/prereg_review.md; set them here by hand.
+# Whatever is
+# chosen must match preregistration/prereg.md before it is committed.
+#
+# A1. What counts as "alpha present" (tallest fitted peak centred in ALPHA_BAND):
+#   "any_peak"      draft: any peak returned by the fit
+#   "fixed_height"  fitted height >= PRESENCE_MIN_FITTED_HEIGHT
+#   "noise_scaled"  fitted height >= PRESENCE_NOISE_K x the fit's mean absolute error
+#                   (and never below PRESENCE_NOISE_FLOOR)
+PRESENCE_RULE = "any_peak"
+PRESENCE_MIN_FITTED_HEIGHT = 0.25
+PRESENCE_NOISE_K = 4.0
+PRESENCE_NOISE_FLOOR = 0.10
+# A3. Which fits enter H3-H5:
+#   "r2"   draft: R^2 >= R2_FLOOR
+#   "mae"  mean absolute fit error <= MAE_CEILING (does not depend on the exponent)
+FIT_QUALITY_RULE = "r2"
+MAE_CEILING = 0.10
+# C2. Estimator for the H2 logistic model: "ml" (draft) or "firth" (penalised)
+H2_ESTIMATOR = "ml"
+# A2. H2b (income, India): "absence_or" (draft: odds ratio for a missing peak within
+#   EQUIV_OR_BOUNDS) or "band_power" (income slope on 1/f-removed alpha-band power,
+#   all usable recordings, within +/- EQUIV_INCOME_STD SD per SD of income rank)
+H2B_OUTCOME = "absence_or"
+EQUIV_INCOME_STD = 0.10
 ALPHA_BAND = (7.0, 14.0)
 THETA_BAND = (4.0, 7.0)
 R2_FLOOR = 0.90
@@ -90,18 +112,35 @@ GRID = {
     "roi": ["O1O2", "posterior4", "any_posterior"],
     "fit_range": [(2.0, 40.0), (1.0, 40.0), (3.0, 30.0)],
     "aperiodic_mode": ["fixed", "knee"],
-    "min_peak_height": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3],
-    "r2_floor": [0.90, 0.80, 0.0],
+    "min_peak_height": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3],   # used when PRESENCE_RULE = "any_peak" (draft)
+    "fixed_height": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4],       # used when PRESENCE_RULE = "fixed_height"
+    "noise_k": [3.0, 3.5, 4.0, 4.5, 5.0, 6.0],               # used when PRESENCE_RULE = "noise_scaled"
+    "r2_floor": [0.90, 0.80, 0.0],                           # used when FIT_QUALITY_RULE = "r2" (draft); 0 = none
+    "mae_ceiling": [0.10, 0.15, 9.0],                         # used when FIT_QUALITY_RULE = "mae"; 9 = none
 }
 
 if SIMULATION and os.environ.get("ALPHA_SIM_SMALL_GRID"):
     # Tests only: a 2 x 1 x 1 x 2 x 2 grid keeps the simulated end-to-end test fast.
     # Ignored outside simulation mode, so the real analysis always uses the full grid.
     GRID = {"roi": ["O1O2", "posterior4"], "fit_range": [(2.0, 40.0)], "aperiodic_mode": ["fixed"],
-            "min_peak_height": [0.1, 0.3], "r2_floor": [0.90, 0.0]}
+            "min_peak_height": [0.1, 0.3], "fixed_height": [0.25, 0.4], "noise_k": [4.0, 6.0],
+            "r2_floor": [0.90, 0.0], "mae_ceiling": [0.10, 9.0]}
 
 # ------------------------------------------------- statistics
 ALPHA_LEVEL = 0.05
 EQUIV_OR_BOUNDS = (0.80, 1.25)             # H2 income, per SD of within-site rank
 EQUIV_STD_SLOPE = 0.10                     # H5, SD of alpha power per decade
 PRESENCE_BAR = 0.80                        # H1 and V1
+
+# ------------------------------------------------- simulation-only overrides
+if SIMULATION and os.environ.get("ALPHA_SIM_CONFIG"):
+    # Tests and simulation studies can switch the decision switches without editing
+    # this file, e.g. ALPHA_SIM_CONFIG='{"PRESENCE_RULE": "noise_scaled"}'.
+    # Ignored outside simulation mode: the real analysis always uses the values above.
+    import json as _json
+    _allowed = {"PRESENCE_RULE", "PRESENCE_MIN_FITTED_HEIGHT", "PRESENCE_NOISE_K", "PRESENCE_NOISE_FLOOR",
+                "FIT_QUALITY_RULE", "MAE_CEILING", "H2_ESTIMATOR", "H2B_OUTCOME"}
+    for _k, _v in _json.loads(os.environ["ALPHA_SIM_CONFIG"]).items():
+        if _k not in _allowed:
+            raise KeyError(f"ALPHA_SIM_CONFIG: {_k} is not a decision switch")
+        globals()[_k] = _v

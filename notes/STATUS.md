@@ -78,3 +78,9 @@ This project is PAUSED. Its pilot agent was stopped abruptly on 28 Nov at about 
 - Uncommitted changes in the working tree may be half-finished. Run `git status` and `git diff` and judge each change before building on it.
 - Background computations started earlier may have finished or died; check their logs and outputs before rerunning anything.
 - Standing rules: quality over speed; no pre-registration or amendment is committed or pushed without the user's OK; no emails sent; no GPU rented by an agent; commit and push normal work on `research-plan`.
+
+## Resumed 8 Dec 2026
+- Checked the uncommitted work from 28 Nov: decision switches in `src/config.py` (A1 presence rule, A2 H2b outcome, A3 fit-quality rule, C2 H2 estimator), mean-Welch spectra saved next to the median (A6), the no-peak alpha-band companion to H5 (A4), and the simulated dress-rehearsal runner (`SIM_ROOT=... sh run_all.sh`, `src/sim_study.py`, `src/sim_step.py`). It is coherent and complete; one comment that pointed to a script that doesn't exist (`apply_decisions.py`) was corrected. **All defaults still reproduce the draft pre-registration exactly.**
+- Tests: 18 fast + 1 end-to-end (simulated) pass. The tiny dress rehearsal (`data/sim/tiny`) ran from metadata to robustness.
+- So the code changes the review listed as "not made" (A2, A3, A6) now exist as switches. Accepting an item only means setting its switch; no further code is needed.
+- Gate unchanged: prereg.md is DRAFT and uncommitted; no real spectrum has been computed.

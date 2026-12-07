@@ -137,10 +137,11 @@ def make_raw(x_uv: np.ndarray, sfreq: float, ch_names, flag: np.ndarray | None =
     return mne.io.RawArray(data, info)
 
 
-def pipeline_spectrum(x_uv, sfreq, ch_names=("O1", "O2"), flag=None, average=C.WELCH_AVERAGE, eq=4.0):
+def pipeline_spectra(x_uv, sfreq, ch_names=("O1", "O2"), flag=None, eq=4.0):
     """Simulated array -> same filter, epoching, rejection and Welch as the real pipeline.
 
-    Returns (freqs, psd channels x freqs, qc dict with the same fields as preprocess.py).
+    Returns (freqs, median-Welch psd, mean-Welch psd, qc dict with the fields of preprocess.py).
+    Both spectra are channels x freqs; they are None if no epoch survives.
     """
     import preprocess as P
     import psd as PSD
@@ -153,9 +154,15 @@ def pipeline_spectrum(x_uv, sfreq, ch_names=("O1", "O2"), flag=None, average=C.W
                 accepted_starts=json.dumps(starts[keep].tolist()), sfreq=sfreq,
                 duration_sec=raw.n_times / sfreq, n_eeg_channels=len(raw.ch_names))
     if keep.sum() == 0:
-        return None, None, info
-    f, p = PSD.epoch_spectra(raw.get_data() * P.UV, starts[keep].tolist(), sfreq, average)
-    return f, p, info
+        return None, None, None, info
+    f, stack = PSD.epoch_periodograms(raw.get_data() * P.UV, starts[keep].tolist(), sfreq)
+    return f, np.median(stack, axis=0), stack.mean(axis=0), info
+
+
+def pipeline_spectrum(x_uv, sfreq, ch_names=("O1", "O2"), flag=None, average=C.WELCH_AVERAGE, eq=4.0):
+    """As pipeline_spectra, but returns one spectrum: (freqs, psd, qc dict)."""
+    f, med, mean, info = pipeline_spectra(x_uv, sfreq, ch_names, flag, eq)
+    return f, (med if average == "median" else mean), info
 
 
 def simulate_and_fit(t: Truth, clean_sec: float = 180.0, rng=None, sfreq: float = SFREQ,
@@ -371,8 +378,36 @@ PLANTED = {"iaf_slope": -0.12, "exponent_slope": -0.06, "alpha_height_slope": 0.
 AGE_P = {"18-20": .15, "21-24": .12, "25-34": .22, "35-44": .20, "45-54": .15, "55-64": .10, "65-74": .05, "75-84": .01}
 
 
+CLUSTERS = {"India": ["ANAN", "PORA", "VIDH", "SUAR", "KAGU", "ARPA"],
+            "Tanzania": ["JOLA", "ADMU", "RARW", "LABE", "JOMO", "UPSA", "KESH", "WIJU", "NEGA", "ISMW"]}
+
+
+def draw_truth(dec: float, cluster_shift: float, q: float, rng) -> Truth:
+    """Planted eyes-closed truth for one simulated participant (age in decades from 38,
+    field-researcher shift of the exponent, latent recording quality q)."""
+    has_alpha = rng.random() > PLANTED["true_no_alpha_share"]
+    return Truth(exponent=float(np.clip(1.3 + PLANTED["exponent_slope"] * dec + cluster_shift
+                                        + rng.normal(0, 0.25), 0.3, 2.5)),
+                 offset=rng.normal(1.0, 0.3),
+                 alpha_height=float(np.clip(rng.normal(0.55, 0.22) + PLANTED["alpha_height_slope"] * dec,
+                                            0.05, None)) if has_alpha else 0.0,
+                 alpha_cf=float(np.clip(10.0 + PLANTED["iaf_slope"] * dec + rng.normal(0, 0.9), 7.5, 13)),
+                 alpha_sd=rng.uniform(0.6, 1.5),
+                 floor_cross_hz=float(np.clip(10 ** (1.7 + 0.2 * q), 6, 120)),
+                 line_uv=float(abs(rng.normal(0, 3))), flag_fraction=0.0002)
+
+
+def eyes_open(t: Truth) -> Truth:
+    return Truth(**{**asdict(t), "alpha_height": t.alpha_height * 0.35})
+
+
 def make_cohort(n_per_site: int, seed: int = 7) -> None:
-    """Write a simulated study into C.BASE (requires ALPHA_SIM_ROOT). Planted effects: PLANTED."""
+    """Write a simulated study into C.BASE (requires ALPHA_SIM_ROOT). Planted effects: PLANTED.
+
+    Fast version: spectra are computed in memory with the pipeline functions and the
+    QC and participant tables are written directly. src/sim_study.py is the slower
+    dress rehearsal that writes EDF files and runs metadata.py and preprocess.py too.
+    """
     assert C.SIMULATION, "make_cohort only runs with ALPHA_SIM_ROOT set"
     import psd as PSD
     rng = np.random.default_rng(seed)
@@ -380,41 +415,31 @@ def make_cohort(n_per_site: int, seed: int = 7) -> None:
     (C.DERIV / "qc").mkdir(parents=True, exist_ok=True)
     C.RESULTS.mkdir(parents=True, exist_ok=True)
     (C.BASE / "SIMULATED_DATA").write_text("Everything in this folder is simulated.\n")
-    clusters = {"India": ["ANAN", "PORA", "VIDH", "SUAR", "KAGU", "ARPA"],
-                "Tanzania": ["JOLA", "ADMU", "RARW", "LABE", "JOMO", "UPSA", "KESH", "WIJU", "NEGA", "ISMW"]}
     meta, qc, ln, truth = [], [], [], []
     for site in ("India", "Tanzania"):
-        cl_shift = {c: rng.normal(0, 0.05) for c in clusters[site]}
+        cl_shift = {c: rng.normal(0, 0.05) for c in CLUSTERS[site]}
         for i in range(n_per_site):
-            cl = clusters[site][rng.integers(len(clusters[site]))]
+            cl = CLUSTERS[site][rng.integers(len(CLUSTERS[site]))]
             pid = f"sub-{cl}{i:04d}"
             ag = rng.choice(list(AGE_P), p=np.array(list(AGE_P.values())) / sum(AGE_P.values()))
             age = C.AGE_MIDPOINTS[ag]
             dec = (age - 38) / 10
             q = rng.normal()                                  # latent recording quality
             income_ord = float(rng.integers(0, 6)) if site == "India" else np.nan
-            has_alpha = rng.random() > PLANTED["true_no_alpha_share"]
-            t_ec = Truth(exponent=float(np.clip(1.3 + PLANTED["exponent_slope"] * dec + cl_shift[cl]
-                                                + rng.normal(0, 0.25), 0.3, 2.5)),
-                         offset=rng.normal(1.0, 0.3),
-                         alpha_height=float(np.clip(rng.normal(0.55, 0.22), 0.05, None)) if has_alpha else 0.0,
-                         alpha_cf=float(np.clip(10.0 + PLANTED["iaf_slope"] * dec + rng.normal(0, 0.9), 7.5, 13)),
-                         alpha_sd=rng.uniform(0.6, 1.5),
-                         floor_cross_hz=float(np.clip(10 ** (1.7 + 0.2 * q), 6, 120)),
-                         line_uv=float(abs(rng.normal(0, 3))), flag_fraction=0.0002)
+            t_ec = draw_truth(dec, cl_shift[cl], q, rng)
             montage = "In1" if site == "India" else rng.choice(["Ta1", "Ta2", "other"], p=[.6, .17, .23])
             chans = ["O1", "O2", "P7", "P8", "AF3"] if montage != "other" else ["O1", "O2", "AF3"]
             sf = 256.0 if (site == "India" and i < 4) else SFREQ
             for task in ("ec", "eo"):
-                t = Truth(**{**asdict(t_ec), "alpha_height": t_ec.alpha_height * (1.0 if task == "ec" else 0.35)})
+                t = t_ec if task == "ec" else eyes_open(t_ec)
                 sec = float(rng.uniform(150, 200))
                 x = synthesise(t, sec, sf, rng, n_channels=len(chans))
                 flag = (rng.random(x.shape[1]) < t.flag_fraction).astype(float)
                 eq = float(np.clip(3.4 + 0.4 * q + rng.normal(0, 0.2), 0, 4))
-                f, p, info = pipeline_spectrum(x, sf, ch_names=chans, flag=flag, eq=eq)
+                f, p, pm, info = pipeline_spectra(x, sf, ch_names=chans, flag=flag, eq=eq)
                 usable = info["clean_sec"] >= C.MIN_CLEAN_SEC
                 if usable:
-                    PSD.save_psd(C.DERIV / "psd" / f"{pid}_{task}.npz", f, p, chans)
+                    PSD.save_psd(C.DERIV / "psd" / f"{pid}_{task}.npz", f, p, chans, pm)
                     ln.append(dict(participant_id=pid, task=task,
                                    line_noise_ratio=PSD.line_noise_from_array(x[:2], sf)))
                 qc.append(dict(participant_id=pid, task=task, **info, EQ_O1=eq, CQ_O1=4.0, EQ_O2=eq, CQ_O2=4.0,
@@ -452,17 +477,28 @@ def run_pipeline(grid: bool = True, jobs: int = 1, n_null: int = 100) -> pd.Data
     if grid:
         R.run(n_null=n_null)
         figures.run()
+    return compare_with_truth(res)
+
+
+def compare_with_truth(res: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Estimates of the pipeline next to the planted truth -> results/recovery.csv."""
+    import models as M
+    if res is None:
+        res = pd.read_csv(C.RESULTS / "confirmatory.csv")
     truth = pd.read_csv(C.RESULTS / "truth.csv")
     df = M.load().merge(truth, on=["participant_id", "site"], suffixes=("", "_true"))
     rows = []
     for site, g in df.groupby("site"):
         gp = g[g["alpha_present"] & (g["alpha_height"] > 0)]
+        strong = g["alpha_height"] >= 0.3
         get = lambda t: res[(res["site"] == site) & (res["test"] == t)].iloc[0]  # noqa: E731
         rows += [
             dict(site=site, quantity="share with planted alpha", truth=(g["alpha_height"] > 0).mean(),
                  estimate=g["alpha_present"].mean()),
             dict(site=site, quantity="false 'absent' among planted alpha", truth=0.0,
                  estimate=(~g.loc[g["alpha_height"] > 0, "alpha_present"]).mean()),
+            dict(site=site, quantity="false 'absent' among planted alpha of height >= 0.3", truth=0.0,
+                 estimate=(~g.loc[strong, "alpha_present"]).mean()),
             dict(site=site, quantity="false 'present' among no planted alpha", truth=0.0,
                  estimate=g.loc[g["alpha_height"] == 0, "alpha_present"].mean()),
             dict(site=site, quantity="IAF mean abs error (Hz)", truth=0.0,
