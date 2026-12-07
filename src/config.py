@@ -75,33 +75,35 @@ MIN_PEAK_HEIGHT = 0.1                      # log10 power above the aperiodic fit
 PEAK_THRESHOLD = 2.0                       # specparam default (SD units)
 
 # ------------------------------------------------- DECISION SWITCHES
-# Each switch below is one open item of notes/prereg_review.md. The values here
-# reproduce the DRAFT pre-registration exactly. The values recommended after the
-# simulation study are listed in notes/prereg_review.md; set them here by hand.
-# Whatever is
-# chosen must match preregistration/prereg.md before it is committed.
+# Each switch below is one open item of notes/prereg_review.md. On 2026-12-08 the
+# researcher accepted every recommendation of the review; the values below are those
+# recommendations (the draft value is given in each comment). They must match
+# preregistration/prereg.md when it is committed.
 #
 # A1. What counts as "alpha present" (tallest fitted peak centred in ALPHA_BAND):
 #   "any_peak"      draft: any peak returned by the fit
 #   "fixed_height"  fitted height >= PRESENCE_MIN_FITTED_HEIGHT
 #   "noise_scaled"  fitted height >= PRESENCE_NOISE_K x the fit's mean absolute error
 #                   (and never below PRESENCE_NOISE_FLOOR)
-PRESENCE_RULE = "any_peak"
+PRESENCE_RULE = "fixed_height"             # draft: "any_peak"
 PRESENCE_MIN_FITTED_HEIGHT = 0.25
 PRESENCE_NOISE_K = 4.0
 PRESENCE_NOISE_FLOOR = 0.10
 # A3. Which fits enter H3-H5:
 #   "r2"   draft: R^2 >= R2_FLOOR
 #   "mae"  mean absolute fit error <= MAE_CEILING (does not depend on the exponent)
-FIT_QUALITY_RULE = "r2"
+FIT_QUALITY_RULE = "mae"                   # draft: "r2"; R^2 >= R2_FLOOR kept as a robustness version
 MAE_CEILING = 0.10
 # C2. Estimator for the H2 logistic model: "ml" (draft) or "firth" (penalised)
-H2_ESTIMATOR = "ml"
+H2_ESTIMATOR = "firth"                     # draft: "ml"
 # A2. H2b (income, India): "absence_or" (draft: odds ratio for a missing peak within
 #   EQUIV_OR_BOUNDS) or "band_power" (income slope on 1/f-removed alpha-band power,
 #   all usable recordings, within +/- EQUIV_INCOME_STD SD per SD of income rank)
-H2B_OUTCOME = "absence_or"
+H2B_OUTCOME = "band_power"                 # draft: "absence_or"
 EQUIV_INCOME_STD = 0.10
+# C3. If the smaller outcome class of H2 has fewer than this many cases per model
+#   parameter, the confirmatory H2 model drops the field-researcher term (both reported).
+H2_MIN_EVENTS_PER_PARAM = 10
 ALPHA_BAND = (7.0, 14.0)
 THETA_BAND = (4.0, 7.0)
 R2_FLOOR = 0.90
@@ -139,7 +141,8 @@ if SIMULATION and os.environ.get("ALPHA_SIM_CONFIG"):
     # Ignored outside simulation mode: the real analysis always uses the values above.
     import json as _json
     _allowed = {"PRESENCE_RULE", "PRESENCE_MIN_FITTED_HEIGHT", "PRESENCE_NOISE_K", "PRESENCE_NOISE_FLOOR",
-                "FIT_QUALITY_RULE", "MAE_CEILING", "H2_ESTIMATOR", "H2B_OUTCOME"}
+                "FIT_QUALITY_RULE", "MAE_CEILING", "H2_ESTIMATOR", "H2B_OUTCOME",
+                "H2_MIN_EVENTS_PER_PARAM"}
     for _k, _v in _json.loads(os.environ["ALPHA_SIM_CONFIG"]).items():
         if _k not in _allowed:
             raise KeyError(f"ALPHA_SIM_CONFIG: {_k} is not a decision switch")

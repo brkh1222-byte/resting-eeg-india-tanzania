@@ -13,10 +13,16 @@
    recordings of the same length go through the whole pipeline.
 6. The confirmatory models without the quality covariate (prereg section 8.6).
 7. H1 and H3-H5 without the participants recorded at 256 Hz (prereg section 5.2).
+8. Named sensitivity versions of H3-H5 (results/sensitivity_models.csv):
+   the draft fit-quality rule R^2 >= 0.90 (review item A3); without age groups
+   that have fewer than 10 people at a site (item C9); H4 with the exponent from
+   a 3-30 Hz fit (item A5).
+9. Presence under the draft rule (any returned peak in 7-14 Hz), for comparison
+   with earlier studies (item A1), and under mean-Welch spectra (item A6).
 
 Run:  .venv/bin/python src/robustness.py
 Outputs: results/spec_curve.csv, results/loro.csv, results/robustness_summary.csv,
-         results/sensitivity_no_quality.csv
+         results/sensitivity_no_quality.csv, results/sensitivity_models.csv
 """
 import itertools
 import sys
@@ -28,7 +34,7 @@ import statsmodels.formula.api as smf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config as cfg  # noqa: E402
-from models import analyse, as_bool, covariates, load  # noqa: E402
+from models import analyse, as_bool, covariates, h3_h4_h5, load  # noqa: E402
 from prereg_guard import require_prereg  # noqa: E402
 
 
@@ -124,6 +130,52 @@ def native_128hz_only(g: pd.DataFrame, site: str) -> dict:
                 alpha_power_z_slope_128hz=slope(gf, "alpha_pw_z", site))
 
 
+def primary_grid_level() -> float:
+    """Level of the grid's presence factor that equals the primary analysis."""
+    return {"any_peak": cfg.MIN_PEAK_HEIGHT, "fixed_height": cfg.PRESENCE_MIN_FITTED_HEIGHT,
+            "noise_scaled": cfg.PRESENCE_NOISE_K}[cfg.PRESENCE_RULE]
+
+
+def sensitivity_models(df: pd.DataFrame) -> pd.DataFrame:
+    """Named sensitivity versions of H3-H5 (not confirmatory; no Holm correction)."""
+    out = []
+
+    def add(version, d, keep=None):
+        for site, g in d.groupby("site"):
+            try:
+                rows, _ = h3_h4_h5(g, site)
+            except Exception as exc:          # a sensitivity version must not stop the run
+                out.append({"version": version, "test": keep or "H3-H5", "site": site,
+                            "note": f"not estimable ({type(exc).__name__}: {exc})"})
+                continue
+            for r in rows:
+                if keep is None or r["test"].startswith(keep):
+                    out.append({"version": version, **r})
+
+    # A3: the draft rule R^2 >= 0.90 instead of the fit-error ceiling
+    d = df.copy()
+    d["good_fit"] = as_bool(d["fit_ok"]) & (d["r2"] >= cfg.R2_FLOOR)
+    add(f"fit quality R2 >= {cfg.R2_FLOOR} (draft rule)", d)
+    # C9: age groups with very few people at a site (India 65-74: 1; Tanzania 85+: 1)
+    # have high leverage on a linear age slope; drop groups with < 10 usable people
+    size = df.groupby(["site", "age_years"])["participant_id"].transform("size")
+    add("age groups with >= 10 people per site", df[size >= 10].copy())
+    # A5: H4 with the exponent from a 3-30 Hz fit (O1+O2, fixed mode)
+    if (3.0, 30.0) not in cfg.GRID["fit_range"]:
+        return pd.DataFrame(out)              # reduced test grid only
+    grid = pd.read_csv(cfg.RESULTS / "features_grid.csv")
+    sel = grid[(grid["roi"] == "O1O2") & (grid["fit_range"] == "3-30") & (grid["mode"] == "fixed")
+               & np.isclose(grid["level"], primary_grid_level())]
+    sel = sel.drop_duplicates("participant_id")[["participant_id", "fit_ok", "exponent", "r2", "fit_error"]]
+    d = df.drop(columns=["exponent", "r2", "fit_error"]).merge(
+        sel.rename(columns={"fit_ok": "fit_ok_330"}), on="participant_id", how="left")
+    d["fit_ok"] = as_bool(d["fit_ok"]) & as_bool(d["fit_ok_330"].fillna(False))
+    from models import good_fit
+    d["good_fit"] = good_fit(d)
+    add("H4 with exponent from a 3-30 Hz fit", d, keep="H4")
+    return pd.DataFrame(out)
+
+
 def run(n_null: int = 500) -> pd.DataFrame:
     df = load()
     sc = spec_curve(df)
@@ -132,6 +184,7 @@ def run(n_null: int = 500) -> pd.DataFrame:
     lr.to_csv(cfg.RESULTS / "loro.csv", index=False)
     noq, _ = analyse(df, quality=False)
     noq.to_csv(cfg.RESULTS / "sensitivity_no_quality.csv", index=False)
+    sensitivity_models(df).to_csv(cfg.RESULTS / "sensitivity_models.csv", index=False)
 
     summ = []
     for site, g in df.groupby("site"):
@@ -153,6 +206,8 @@ def run(n_null: int = 500) -> pd.DataFrame:
                          raw_peak_slope=slope(g, "raw_peak_7_12", site),
                          specparam_iaf_slope=slope(gf, "iaf", site),
                          presence_good_fit_only=g.loc[g["good_fit"], "alpha_present"].mean(),
+                         presence_draft_any_peak=(as_bool(g["fit_ok"]) & g["tallest_pw"].notna()).mean()
+                         if "tallest_pw" in g else np.nan,
                          presence_mean_welch=as_bool(g["mw_alpha_present"]).mean() if "mw_alpha_present" in g else np.nan,
                          kappa_median_vs_mean_welch=kappa(g["alpha_present"].values, as_bool(g["mw_alpha_present"]).values)
                          if "mw_alpha_present" in g else np.nan,

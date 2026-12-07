@@ -101,16 +101,28 @@ def fig3_threshold():
 
 
 def fig4_forest():
+    """Odds ratios from the confirmatory H2 model (primary estimator): quality, and in
+    India the income estimate. H2b on band power is a slope, not an odds ratio, and is
+    reported in the text."""
     res = pd.read_csv(cfg.RESULTS / "confirmatory.csv")
-    d = res[res["test"].str.startswith("H2") & res["estimate"].notna()].reset_index(drop=True)
+    est = {"ml": "ML", "firth": "Firth"}[cfg.H2_ESTIMATOR]
+    is_or = ((res["test"] == "H2a quality -> absence")
+             | (res["test"] == "H2b income equivalence") & (cfg.H2B_OUTCOME == "absence_or")
+             | (res["test"] == f"Income odds ratio for a missing peak, estimate only ({est}, sensitivity)"))
+    d = res[is_or & res["estimate"].notna()].reset_index(drop=True)
     fig, ax = plt.subplots(figsize=(4, 1.8))
     for i, r in d.iterrows():
         ax.errorbar(r["estimate"], i, xerr=[[r["estimate"] - r["ci_low"]], [r["ci_high"] - r["estimate"]]],
                     fmt="o", color=SITE_COLOURS[r["site"]])
-    ax.axvspan(*cfg.EQUIV_OR_BOUNDS, color="0.9", zorder=0)
+    if cfg.H2B_OUTCOME == "absence_or":
+        ax.axvspan(*cfg.EQUIV_OR_BOUNDS, color="0.9", zorder=0)
     ax.axvline(1, color="0.5", lw=0.8)
-    ax.set_yticks(range(len(d)), [f"{t.replace('H2 ', '')} ({s})" for t, s in zip(d["test"], d["site"])])
+    ax.set_yticks(range(len(d)), [f"{t.split(' (')[0].replace(', estimate only', '')} ({s})" for t, s in zip(d["test"], d["site"])])
     ax.set_xscale("log")
+    from matplotlib.ticker import FixedLocator, NullLocator, StrMethodFormatter
+    ax.xaxis.set_major_locator(FixedLocator([0.25, 0.5, 0.8, 1, 1.25, 2, 4]))
+    ax.xaxis.set_minor_locator(NullLocator())
+    ax.xaxis.set_major_formatter(StrMethodFormatter("{x:g}"))
     ax.set_xlabel("Odds ratio for a missing alpha peak (per SD)")
     save(fig, "fig4_forest")
 

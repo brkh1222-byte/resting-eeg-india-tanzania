@@ -119,3 +119,10 @@ No DOI you supplied was wrong. All eleven missing DOIs were found except Holm 19
 - **Dataset sampling rate** was read from 6 of 2,000 subjects only; no EEG data file was opened.
 - Not indexed in PubMed (Crossref only): welch1967, wilson1927, seabold2010, long2000, savitzky1964.
 - Crossref's first listing of the S3 bucket returned nothing once (network); file paths were then obtained from the OpenNeuro GraphQL API.
+
+## Added 2026-12-08
+
+| key | verified against (date 2026-12-08) | status |
+|---|---|---|
+| firth1993 | Crossref (by DOI) | OK. Biometrika 80(1):27-38, 1993. Crossref writes the author in capitals ("DAVID FIRTH"); normalised. Not indexed in Europe PMC. Cited for the penalised logistic regression used in H2. |
+| peduzzi1996 | Crossref (by DOI) | OK. J Clin Epidemiol 49(12):1373-1379, Dec 1996; authors Peduzzi, Concato, Kemper, Holford, Feinstein. Europe PMC search by DOI returned nothing, so no PMID is given. Cited for the 10 events-per-parameter rule of the H2 fallback. |

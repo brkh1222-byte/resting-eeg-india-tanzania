@@ -19,7 +19,7 @@
 \title{Is alpha really missing? A pre-registered spectral parameterization of resting EEG
 in adults from India and Tanzania, with a simulation test of the detection method}
 \author{[AUTHORS --- TBD]}
-\date{Draft of 25 November 2026. Real-data results are not yet computed.}
+\date{Draft of 8 December 2026. Real-data results are not yet computed.}
 
 \begin{document}
 \maketitle
@@ -180,7 +180,7 @@ Adults with a known age group & 700 & 990 \\
 \quad with O1 and O2 in the eyes-closed recording & 694 & 832 \\
 \quad with $\geq$ 60~s of clean eyes-closed data (usable) & 680 & 786 \\
 Usable eyes-open recording as well (for V1) & 670 & 752 \\
-Model fit $R^2 \geq 0.90$ (for H3--H5) & \TBD{n} & \TBD{n} \\
+Mean absolute fit error $\leq 0.10$ (for H2b and H3--H5) & \TBD{n} & \TBD{n} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -205,13 +205,23 @@ and date of the pre-registration; list of amendments, if any}. Before the pre-re
 was fixed we had seen the participant table, the channel lists, and time-domain quality
 measures for every recording (length, share of epochs kept, CQ and EQ, share of
 interpolated samples, blink rate). We had also run the simulation study reported in
-Section~\ref{sec:simresults}, which uses no real data. \TBD{state here which changes to
-the draft pre-registration were made in response to the simulation results}.
+Section~\ref{sec:simresults}, which uses no real data. Five changes to the first draft of
+the plan were made in response to the simulation study, before the plan was fixed: (i)
+alpha counts as present only if the fitted peak height is at least 0.25 (the draft counted
+any returned peak, which said ``present'' in about three of four recordings without
+alpha); (ii) the fit-quality rule for the age models is a ceiling on the mean absolute fit
+error instead of a floor on $R^2$, which depends on the exponent; (iii) the income
+equivalence test (H2b) uses alpha-band power, because an equivalence test on the odds ratio
+for a missing peak could not succeed with this sample even under exact equivalence; (iv)
+the logistic models for a missing peak use Firth's penalised likelihood; and (v) the null
+calibration simulates whole recordings rather than spectra. The plan also pre-specifies a
+simpler H2 model if missing peaks are few, and several named sensitivity analyses
+(Section~\ref{sec:robust}).
 
 \begin{table}[ht]
 \centering
 \caption{Pre-registered hypotheses and decision rules. All models are fitted separately
-for each site. \TBD{update this table to the final committed pre-registration}.}
+for each site.}
 \label{tab:hyp}
 \begin{tabular}{p{0.07\linewidth}p{0.45\linewidth}p{0.38\linewidth}}
 \toprule
@@ -219,10 +229,11 @@ for each site. \TBD{update this table to the final committed pre-registration}.}
 \midrule
 H1 & An eyes-closed alpha peak is present in more than 80\% of usable recordings &
 Wilson 95\% CI lower bound $> 0.80$ \\
-H2a & Better recording quality predicts fewer missing peaks & Logistic regression, odds
-ratio $< 1$, $p < .05$ \\
-H2b & In India, income has no meaningful association with a missing peak once quality is
-controlled & 90\% CI of the odds ratio per SD of income rank within 0.80--1.25 \\
+H2a & Better recording quality predicts fewer missing peaks & Firth logistic regression,
+odds ratio $< 1$, two-sided $p < .05$ \\
+H2b & In India, income has no meaningful association with alpha power once quality is
+controlled & 90\% CI of the slope of alpha-band power (SD per SD of income rank) within
+$\pm 0.10$ \\
 H3 & IAF decreases with age & Slope $< 0$, one-sided $p < .025$ \\
 H4 & The aperiodic exponent decreases with age & Slope $< 0$, one-sided $p < .025$ \\
 H5 & Alpha power above the background shows no meaningful change with age & 90\% CI of the
@@ -272,14 +283,24 @@ We fitted each spectrum with specparam \citep{donoghue2020}, using the \texttt{f
 line, $b - \chi \log_{10} f$ with offset $b$ and exponent $\chi$ (``fixed'' mode), plus up
 to six Gaussian peaks. Peak widths were limited to 1--8~Hz, the minimum peak height was 0.1
 $\log_{10}$ units above the aperiodic fit, and the peak threshold was 2 standard deviations.
-The same settings were used for every recording, so that exponents are comparable.
-\TBD{replace these settings with those of the final pre-registration if they change}.
+The same settings were used for every recording, so that exponents are comparable
+within this dataset. They are not comparable with laboratory values: in our simulations,
+broadband sensor noise flattened the fitted exponent and a low-pass filter inside the fit
+range steepened it, and neither is known for this headset.
 
-Outcome measures were defined as follows. Alpha is \emph{present} if at least one fitted
-peak has a centre frequency of 7--14~Hz. IAF, alpha power and alpha bandwidth are the
-centre frequency, the height above the aperiodic fit, and the width of the tallest such
-peak. The exponent and offset come from the aperiodic fit. Fit quality is the $R^2$ between
-the model and the spectrum. A recording whose fit fails is counted as having no peak.
+Outcome measures were defined as follows. Alpha is \emph{present} if the tallest fitted
+peak with a centre frequency of 7--14~Hz has a fitted height of at least 0.25 $\log_{10}$
+units above the aperiodic fit, that is, at least about 1.8 times the background power. The
+threshold comes from the simulation study (Section~\ref{sec:simresults}): weaker peaks
+cannot be separated from chance with 1--3 minutes of data at this resolution. ``Absent''
+therefore means that no sustained alpha peak was detectable, not that alpha is missing.
+Because spectra are medians across epochs, alpha that is present only part of the time
+has a lower fitted height and can fall below the threshold. IAF, alpha power and alpha
+bandwidth are the centre frequency, the fitted height and the width of that peak.
+Alpha-band power, which needs no detected peak, is the mean of the spectrum minus its
+aperiodic fit over 7--14~Hz. The exponent and offset come from the aperiodic fit. Fit
+quality is the mean absolute error between the model and the spectrum. A recording whose
+fit fails is counted as having no peak.
 Alpha reactivity is the mean of the spectrum minus its aperiodic fit within IAF $\pm$ 2~Hz,
 eyes closed minus eyes open, with each condition fitted separately and the window centred
 on the eyes-closed IAF, or on 10.5~Hz if there is no eyes-closed peak.
@@ -301,27 +322,46 @@ the participant identifier; that this prefix identifies the researcher is our as
 and is not documented \TBD{update if the data owners confirm or correct this}.
 
 H1 uses the proportion of usable recordings with a peak, with a Wilson confidence interval
-\citep{wilson1927}. H2 uses logistic regression of a missing peak on the quality composite
-and covariates, with income rank added in India. H3 to H5 use ordinary least squares with
-heteroscedasticity-consistent (HC3) standard errors \citep{long2000}, on recordings with
-$R^2 \geq 0.90$ (and, for IAF and alpha power, a detected peak). H1, H2 and V1 use all
-usable recordings whatever the fit quality, so that poor fits cannot be removed from the
-``absent'' group. The two ``no meaningful effect'' hypotheses (H2b, H5) are tested with two
-one-sided tests for equivalence \citep{lakens2017}. The eleven confirmatory tests (H1, H2a,
-H3, H4 and H5 in each site, and H2b in India) are corrected with Holm's method
-\citep{holm1979}.
+\citep{wilson1927} and a one-sided exact binomial test against 0.80. H2a uses logistic
+regression of a missing peak on the quality composite and covariates, with income rank
+added in India, estimated by Firth's penalised likelihood \citep{firth1993}, which stays
+finite when a covariate separates the outcome; the ordinary maximum-likelihood fit is
+reported as a sensitivity analysis. If the smaller outcome class has fewer than 10 cases
+per model parameter \citep{peduzzi1996}, the confirmatory H2 model drops the
+field-researcher term, and both models are reported. The income odds ratio from this model
+is reported as an estimate without a decision rule. H2b, H3, H4 and H5 use ordinary least
+squares with heteroscedasticity-consistent (HC3) standard errors \citep{long2000}, on
+recordings with a mean absolute fit error of at most 0.10 (and, for IAF and alpha power, a
+detected peak). We did not use a floor on $R^2$, because $R^2$ is lower for flatter
+spectra even when the fit is perfect (Section~\ref{sec:simresults}), so such a floor would
+select on the H4 outcome. H1, H2a and V1 use all usable recordings whatever the fit
+quality, so that poor fits cannot be removed from the ``absent'' group. The two ``no
+meaningful effect'' hypotheses (H2b, H5) are tested with two one-sided tests for
+equivalence \citep{lakens2017}. The eleven confirmatory tests (H1, H2a, H3, H4 and H5 in
+each site, and H2b in India) are corrected with Holm's method \citep{holm1979}: one-sided
+$p$-values (H1, H3, H4) are doubled, the TOST $p$-value is used for H2b and H5, and a
+hypothesis is supported only if its own decision rule holds and its Holm-adjusted $p$ is
+below .05. A confirmatory model that cannot be estimated counts as not supported.
 
 \subsection{Robustness analyses}
+\label{sec:robust}
 
 We report (i) a specification curve \citep{simonsohn2020} over 324 versions of the analysis
-per site (three regions, three fit ranges, two aperiodic modes, six minimum peak heights
-and three $R^2$ floors); (ii) refits leaving out each field-researcher group in turn;
+per site (three regions, three fit ranges, two aperiodic modes, six thresholds on the
+fitted peak height from 0.15 to 0.40, and three fit-error ceilings: 0.10, 0.15 and none);
+(ii) refits leaving out each field-researcher group in turn;
 (iii) the raw 7--12~Hz maximum used by \citet{vianney2025} next to the specparam IAF;
 (iv) agreement between specparam and the second detector (Cohen's $\kappa$); (v) a null
 calibration, in which aperiodic-only recordings matched to each site's fitted exponents,
 offsets and recording lengths are simulated and the share with a ``detected'' peak is
-reported; (vi) the models without the quality covariate; and (vii) the analysis without
-the seven recordings sampled at 256~Hz.
+reported for the presence rule actually used, next to a spectrum-domain version;
+(vi) the models without the quality covariate; (vii) the analysis without the seven
+recordings sampled at 256~Hz; (viii) H3--H5 with the drafted $R^2 \geq 0.90$ rule, and
+without age groups that have fewer than 10 people at a site; (ix) H4 with the exponent
+from a 3--30~Hz fit; (x) presence from mean-based instead of median-based spectra;
+(xi) the H5 model with alpha-band power, which does not condition on a detected peak; and
+(xii) the presence rate under the drafted rule (any returned peak), for comparison with
+earlier studies.
 
 \subsection{Simulation study}
 \label{sec:simmethods}
@@ -581,7 +621,7 @@ exponent up to three times more variable, and the 3--30~Hz range raised the fals
 \TBD{Table 1 from \texttt{results/descriptives.csv}: by site, n, sex, age distribution,
 clean seconds, share of epochs kept, EQ, line-noise ratio, number of failed fits, number of
 fits below the fit-quality criterion. Figure 1: participant flow (\texttt{fig1\_flow}).
-Figure 2: example fits (\texttt{fig2\_examples}).}
+Figure 2: example fits (\texttt{fig2\_examples}); the caption must say that they are extremes (largest peak, smallest peak, best-fitting recording without a peak), as pre-registered.}
 
 \subsection{H1: presence of an alpha peak}
 \TBD{Per site: share present with Wilson 95\% CI, exact binomial $p$ against 0.80,

@@ -168,7 +168,7 @@ def test_simulated_cohort_end_to_end(tmp_path):
     res = tmp_path / "results"
     for name in ("features.csv", "features_grid.csv", "fit_failures.csv", "confirmatory.csv", "model_tables.txt",
                  "descriptives.csv", "spec_curve.csv", "loro.csv", "robustness_summary.csv",
-                 "sensitivity_no_quality.csv", "recovery.csv"):
+                 "sensitivity_no_quality.csv", "sensitivity_models.csv", "exclusions.csv", "recovery.csv"):
         assert (res / name).exists(), name
     for i in range(1, 7):
         assert list((tmp_path / "paper" / "figures").glob(f"fig{i}_*.png")), f"figure {i}"
@@ -177,7 +177,10 @@ def test_simulated_cohort_end_to_end(tmp_path):
     assert len(main) == 11 and main["p_holm"].notna().all()
     rec = pd.read_csv(res / "recovery.csv").set_index(["site", "quantity"])["estimate"]
     for site in ("India", "Tanzania"):
-        assert rec[(site, "false 'absent' among planted alpha")] < 0.10
+        # With the accepted rule (fitted height >= 0.25), weak planted peaks are meant to be
+        # missed; peaks of height >= 0.3 must be found and pure 1/f must not count as alpha.
+        assert rec[(site, "false 'absent' among planted alpha of height >= 0.3")] < 0.05
+        assert rec[(site, "false 'present' among no planted alpha")] < 0.10
         assert rec[(site, "IAF mean abs error (Hz)")] < 0.5
     # nothing may be written into the repository's own results
     if "STATUS: DRAFT" in (ROOT / "preregistration" / "prereg.md").read_text(encoding="utf-8"):
@@ -207,23 +210,46 @@ def test_presence_rules(monkeypatch, rule):
 def test_fit_quality_rules(monkeypatch):
     d = pd.DataFrame({"fit_ok": [True, True, True, False], "r2": [0.95, 0.85, 0.95, np.nan],
                       "fit_error": [0.05, 0.05, 0.2, np.nan]})
+    monkeypatch.setattr(C, "FIT_QUALITY_RULE", "r2")
     assert M.good_fit(d).tolist() == [True, False, True, False]            # draft: R^2 >= 0.90
     monkeypatch.setattr(C, "FIT_QUALITY_RULE", "mae")
     assert M.good_fit(d).tolist() == [True, True, False, False]            # fit error <= 0.10
 
 
-def test_decision_switches_default_to_the_draft():
-    """config.py must reproduce the DRAFT pre-registration until the researcher decides
-    (after approval this test is updated together with prereg.md)."""
-    prereg = (ROOT / "preregistration" / "prereg.md").read_text(encoding="utf-8")
-    if "STATUS: DRAFT" not in prereg:
-        pytest.skip("pre-registration is final; switches follow it")
+def test_decision_switches_are_the_accepted_recommendations():
+    """On 2026-12-08 the researcher accepted every recommendation of notes/prereg_review.md;
+    config.py must carry those values (and prereg.md must describe them)."""
     import importlib
     env = os.environ.pop("ALPHA_SIM_CONFIG", None)
     try:
         fresh = importlib.reload(C)
-        assert (fresh.PRESENCE_RULE, fresh.FIT_QUALITY_RULE, fresh.H2_ESTIMATOR, fresh.H2B_OUTCOME) == \
-               ("any_peak", "r2", "ml", "absence_or")
+        assert (fresh.PRESENCE_RULE, fresh.PRESENCE_MIN_FITTED_HEIGHT, fresh.FIT_QUALITY_RULE, fresh.MAE_CEILING,
+                fresh.H2_ESTIMATOR, fresh.H2B_OUTCOME, fresh.EQUIV_INCOME_STD, fresh.H2_MIN_EVENTS_PER_PARAM) == \
+               ("fixed_height", 0.25, "mae", 0.10, "firth", "band_power", 0.10, 10)
     finally:
         if env is not None:
             os.environ["ALPHA_SIM_CONFIG"] = env
+        importlib.reload(C)
+    prereg = (ROOT / "preregistration" / "prereg.md").read_text(encoding="utf-8")
+    for phrase in ("fitted height of at least 0.25", "mean absolute error", "Firth", "±0.10 SD per SD of income rank"):
+        assert phrase in prereg, phrase
+
+
+def test_h2_falls_back_to_no_researcher_term_when_events_are_few():
+    """Review item C3: with few missing peaks per parameter the confirmatory H2 model
+    drops the field-researcher term; the full model is still reported as sensitivity."""
+    rng = np.random.default_rng(11)
+    n = 600
+    d = pd.DataFrame({"age_dec": rng.normal(0, 1.4, n), "sex": rng.choice(["F", "M"], n),
+                      "quality": rng.normal(size=n), "researcher_cluster": rng.choice(list("ABCDEFG"), n),
+                      "income_rank_z": rng.normal(size=n)})
+    d["absent"] = (rng.random(n) < 0.05).astype(int)              # ~30 events, 11 parameters
+    rows, table = M.h2_absence(d, "India")
+    tests = [r["test"] for r in rows]
+    assert "H2a quality -> absence" in tests
+    assert any("full model" in t and "sensitivity" in t for t in tests)
+    assert "no researcher term" in table and "C(researcher_cluster)" in table
+    d["absent"] = (rng.random(n) < 0.45).astype(int)              # ~270 events: full model is confirmatory
+    rows, _ = M.h2_absence(d, "India")
+    assert not any("full model" in r["test"] for r in rows)
+    assert any("no researcher term" in r["test"] for r in rows)

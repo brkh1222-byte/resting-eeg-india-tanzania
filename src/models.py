@@ -89,9 +89,10 @@ def wilson(k: int, n: int, alpha: float = 0.05):
     return proportion_confint(k, n, alpha=alpha, method="wilson")
 
 
-def covariates(site: str, g: pd.DataFrame | None = None, quality: bool = True) -> str:
-    """Right-hand side shared by all models. A factor with a single level is dropped."""
-    terms = ["age_dec", "C(sex)"] + (["quality"] if quality else []) + ["C(researcher_cluster)"]
+def covariates(site: str, g: pd.DataFrame | None = None, quality: bool = True, researcher: bool = True) -> str:
+    """Right-hand side shared by all models. A factor with a single level is dropped.
+    researcher=False drops the field-researcher term (H2 fallback, review item C3)."""
+    terms = ["age_dec", "C(sex)"] + (["quality"] if quality else []) + (["C(researcher_cluster)"] if researcher else [])
     if site == "Tanzania":
         terms.append("C(montage_family)")
     if g is not None:
@@ -104,8 +105,9 @@ def covariates(site: str, g: pd.DataFrame | None = None, quality: bool = True) -
 def firth_logit(X: np.ndarray, y: np.ndarray, max_iter: int = 200, tol: float = 1e-8):
     """Firth's bias-reduced logistic regression (Jeffreys-prior penalty).
 
-    Used only as a sensitivity analysis: it stays finite when a predictor
-    separates the outcome perfectly, which ordinary maximum likelihood does not.
+    It stays finite when a predictor separates the outcome perfectly, which
+    ordinary maximum likelihood does not. Confirmatory for H2 when
+    cfg.H2_ESTIMATOR = "firth"; otherwise a sensitivity analysis.
     Returns (coefficients, standard errors).
     """
     b = np.zeros(X.shape[1])
@@ -146,14 +148,39 @@ def h2_absence(g, site, quality=True):
     as a sensitivity row. cfg.H2B_OUTCOME = "absence_or" makes the income odds ratio
     of this model the confirmatory H2b test (draft); otherwise it is reported as an
     estimate only and H2b is tested by h2b_band_power().
+
+    Events-per-parameter fallback (review item C3): if the smaller outcome class
+    (missing or present peaks) has fewer than cfg.H2_MIN_EVENTS_PER_PARAM cases per
+    model parameter (intercept excluded), the confirmatory model drops the
+    field-researcher fixed effect. Both models are always reported; the one not used
+    for the decision is labelled as a sensitivity analysis.
     """
     import patsy
-    rows = []
     income = site == "India"
     d = g.dropna(subset=["sex"] + (["quality"] if quality else []) + (["income_rank_z"] if income else []))
-    f = "absent ~ " + covariates(site, d, quality) + (" + income_rank_z" if income else "")
-    n_abs = int(d["absent"].sum())
-    note, m = f"{n_abs} absent of {len(d)}", None
+    extra = " + income_rank_z" if income else ""
+    f_full = "absent ~ " + covariates(site, d, quality) + extra
+    f_red = "absent ~ " + covariates(site, d, quality, researcher=False) + extra
+    n_params = patsy.dmatrices(f_full, d, return_type="dataframe")[1].shape[1] - 1
+    n_events = int(min(d["absent"].sum(), len(d) - d["absent"].sum()))
+    epp = n_events / max(n_params, 1)
+    use_reduced = (epp < cfg.H2_MIN_EVENTS_PER_PARAM) and f_red != f_full
+    note = f"{int(d['absent'].sum())} absent of {len(d)}; {epp:.1f} events per parameter (full model)"
+    rows, tables = [], []
+    for f, tag, confirmatory in [(f_full, "full model", not use_reduced),
+                                 (f_red, "no researcher term", use_reduced)]:
+        if tag == "no researcher term" and f_red == f_full:
+            continue
+        r, t = _h2_fit(d, f, site, quality, income, note, confirmatory, tag)
+        rows += r
+        tables.append(t)
+    return rows, "\n\n".join(tables)
+
+
+def _h2_fit(d, f, site, quality, income, note, confirmatory, model_tag):
+    import patsy
+    rows = []
+    m = None
     try:
         with warnings.catch_warnings(record=True) as w:
             warnings.simplefilter("always")
@@ -174,48 +201,64 @@ def h2_absence(g, site, quality=True):
     primary = cfg.H2_ESTIMATOR
     other = "firth" if primary == "ml" else "ml"
     lb, ub = np.log(cfg.EQUIV_OR_BOUNDS[0]), np.log(cfg.EQUIV_OR_BOUNDS[1])
+    tag = {"ml": "ML", "firth": "Firth"}
+
+    def label(base, which, forced_sensitivity=False):
+        parts = []
+        if which != primary or forced_sensitivity:
+            parts.append(tag[which])
+        if not confirmatory:
+            parts.append(model_tag)
+        if parts or forced_sensitivity:
+            parts.append("sensitivity")
+        return base + (f" ({', '.join(parts)})" if parts else "")
 
     def tost(b, se):
         return max(stats.norm.sf((b - lb) / se), stats.norm.cdf((b - ub) / se))
 
-    def quality_row(which, label, rule):
+    def quality_row(which, rule):
+        lab = label("H2a quality -> absence", which)
+        rule = rule if "sensitivity" not in lab else "not confirmatory"
         e = est[which]
-        if e is None or (which == "ml" and not ml_ok and which == primary):
-            # a confirmatory ML fit that failed or is unstable is "not supported"
+        if e is None or (which == "ml" and not ml_ok):
+            # an ML fit that failed or is unstable is "not supported" (p = 1 in Holm if confirmatory)
             b, se = (e["quality"] if e is not None else (np.nan, np.nan))
-            return _row(label, site, len(d), np.exp(b), np.exp(b - 1.96 * se), np.exp(b + 1.96 * se), np.nan,
+            return _row(lab, site, len(d), np.exp(b), np.exp(b - 1.96 * se), np.exp(b + 1.96 * se), np.nan,
                         rule, False, note)
         b, se = e["quality"]
         p = 2 * stats.norm.sf(abs(b / se))
-        return _row(label, site, len(d), np.exp(b), np.exp(b - 1.96 * se), np.exp(b + 1.96 * se), p, rule,
+        return _row(lab, site, len(d), np.exp(b), np.exp(b - 1.96 * se), np.exp(b + 1.96 * se), p, rule,
                     (p < .05) and (b < 0), note)
 
-    def income_row(which, label, rule):
+    def income_row(which, base, rule, forced_sensitivity=False):
+        lab = label(base, which, forced_sensitivity)
+        rule = rule if "sensitivity" not in lab else "not confirmatory"
         e = est[which]
-        if e is None or (which == "ml" and not ml_ok and which == primary):
+        if e is None or (which == "ml" and not ml_ok):
             b, se = (e["income_rank_z"] if e is not None else (np.nan, np.nan))
-            return _row(label, site, len(d), np.exp(b), np.exp(b - 1.645 * se), np.exp(b + 1.645 * se), np.nan,
+            return _row(lab, site, len(d), np.exp(b), np.exp(b - 1.645 * se), np.exp(b + 1.645 * se), np.nan,
                         rule, False, note)
         b, se = e["income_rank_z"]
         lo90, hi90 = np.exp(b - 1.645 * se), np.exp(b + 1.645 * se)
-        return _row(label, site, len(d), np.exp(b), lo90, hi90, tost(b, se), rule,
+        return _row(lab, site, len(d), np.exp(b), lo90, hi90, tost(b, se), rule,
                     (lo90 > cfg.EQUIV_OR_BOUNDS[0]) and (hi90 < cfg.EQUIV_OR_BOUNDS[1]), note)
 
-    tag = {"ml": "ML", "firth": "Firth"}
     if quality:
-        rows.append(quality_row(primary, "H2a quality -> absence", "OR < 1 and two-sided p < .05"))
-        rows.append(quality_row(other, f"H2a quality -> absence ({tag[other]}, sensitivity)", "not confirmatory"))
+        for which in (primary, other):
+            rows.append(quality_row(which, "OR < 1 and two-sided p < .05"))
     if income:
-        if cfg.H2B_OUTCOME == "absence_or":
-            rows.append(income_row(primary, "H2b income equivalence", "90% CI within 0.80-1.25"))
-            rows.append(income_row(other, f"H2b income equivalence ({tag[other]}, sensitivity)", "not confirmatory"))
-        else:
-            rows.append(income_row(primary, "Income odds ratio for a missing peak (estimate only, sensitivity)",
-                                   "not confirmatory"))
-    table = f"=== H2 {site} ({'with' if quality else 'without'} quality; confirmatory estimator: {tag[primary]})\n" + \
-            (str(m.summary()) if m is not None else "ML fit failed") + \
-            "\nFirth coefficients (log-odds, SE):\n" + \
-            "\n".join(f"  {k}: {v[0]:.4f} ({v[1]:.4f})" for k, v in firth.items())
+        for which in (primary, other):
+            if cfg.H2B_OUTCOME == "absence_or":
+                rows.append(income_row(which, "H2b income equivalence", "90% CI within 0.80-1.25"))
+            else:
+                rows.append(income_row(which, "Income odds ratio for a missing peak, estimate only",
+                                       "not confirmatory", forced_sensitivity=True))
+    table = (f"=== H2 {site} ({'with' if quality else 'without'} quality; {model_tag}"
+             f"{'' if confirmatory else ', sensitivity'}; confirmatory estimator: {tag[primary]})\n"
+             f"formula: {f}\n" +
+             (str(m.summary()) if m is not None else "ML fit failed") +
+             "\nFirth coefficients (log-odds, SE):\n" +
+             "\n".join(f"  {k}: {v[0]:.4f} ({v[1]:.4f})" for k, v in firth.items()))
     return rows, table
 
 
@@ -351,13 +394,42 @@ def descriptives(df: pd.DataFrame) -> pd.DataFrame:
             "not_good_fit_under_rule": int((~g["good_fit"]).sum()),
             "tallest_pw_median": g["tallest_pw"].median() if "tallest_pw" in g else np.nan,
             "alpha_present_pct": 100 * g["alpha_present"].mean(),
+            # review item A7: IAF estimates near the edges of the 7-14 Hz window are less accurate
+            "iaf_within_0.5Hz_of_band_edge": int(((g["iaf"] - cfg.ALPHA_BAND[0] <= 0.5)
+                                                  | (cfg.ALPHA_BAND[1] - g["iaf"] <= 0.5)).sum()),
             "n_researcher_clusters": g["researcher_cluster"].nunique(),
         })
     return pd.DataFrame(rows)
 
 
+def exclusions() -> pd.DataFrame:
+    """Why analysable adults were not usable (eyes closed), by site; time-domain QC only.
+
+    Review item C7: recordings with no clean epoch at all are a named category,
+    because the Emotiv-flag rule can reject every epoch when flags are spread out.
+    """
+    meta = pd.read_csv(cfg.RESULTS / "participants_clean.csv")
+    qc = pd.read_csv(cfg.RESULTS / "qc_summary.csv")
+    qc = qc[qc["task"] == "ec"].merge(meta[["participant_id", "site", "analysable"]], on="participant_id")
+    qc = qc[as_bool(qc["analysable"])]
+    usable = as_bool(qc["usable"])
+    error = qc["status"].astype(str) != "ok"
+    flat = ~error & (qc["roi_sd_uv"] < 1.0)
+    zero = ~error & ~flat & (qc["n_epochs_kept"] == 0)
+    short = ~error & ~flat & ~zero & ~usable
+    rows = []
+    for site, idx in qc.groupby("site").groups.items():
+        rows.append(dict(site=site, analysable=len(idx), usable=int(usable[idx].sum()),
+                         excluded_processing_error=int(error[idx].sum()),
+                         excluded_flat_O1_O2=int(flat[idx].sum()),
+                         excluded_zero_clean_epochs=int(zero[idx].sum()),
+                         excluded_under_60s_clean=int(short[idx].sum())))
+    return pd.DataFrame(rows)
+
+
 def run() -> pd.DataFrame:
     df = load()
+    exclusions().to_csv(cfg.RESULTS / "exclusions.csv", index=False)
     res, tables = analyse(df)
     res.to_csv(cfg.RESULTS / "confirmatory.csv", index=False)
     (cfg.RESULTS / "model_tables.txt").write_text("\n\n".join(tables))

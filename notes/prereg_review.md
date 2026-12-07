@@ -2,6 +2,27 @@
 
 Reviewer: the pilot agent (Claude), 2026-11-25. `prereg.md` itself was **not edited**. Each item below is a proposed change with its reason. Mark each one **accept / reject / change** and edit `prereg.md` yourself. Items are ordered by importance within each part. "Sim" refers to `notes/simulation_validation.md`.
 
+## Decision record (2026-12-08)
+
+The researcher accepted every recommendation of this review ("Do as you have recommended"). Applied in `src/config.py` and written into `preregistration/prereg.md`, which is still DRAFT and uncommitted:
+
+| Item | Decision | Where |
+|---|---|---|
+| A1 | Present = tallest 7–14 Hz peak with fitted height ≥ 0.25; draft rule reported descriptively | `PRESENCE_RULE = "fixed_height"`; prereg §6 |
+| A2 | Option (a): H2b on 1/f-removed alpha-band power, ±0.10 SD per SD of income rank; income OR reported as an estimate | `H2B_OUTCOME = "band_power"`; prereg §3 |
+| A3 | Mean absolute fit error ≤ 0.10 for H2b and H3–H5; R² ≥ 0.90 as a named robustness version | `FIT_QUALITY_RULE = "mae"`; prereg §4.6, §8.7 |
+| A4 | Tröndle et al. (2023) cited; alpha-band power companion to H5 | prereg §3, §8.9 |
+| A5 | Exponents comparable within the dataset only; H4 with a 3–30 Hz fit as a named sensitivity analysis; quality coefficient reported | prereg §6, §8.7 |
+| A6 | "Present" = sustained alpha; mean-Welch robustness version | prereg §6, §8.8 |
+| A7 | IAF estimates within 0.5 Hz of the window edges counted | `descriptives.csv`; prereg §6 |
+| B1–B13 | Text corrections as proposed | prereg §1, §4–8 |
+| B14 | Header says the draft and code were written by an AI assistant under the researcher's direction; authorship stays `[AUTHORS — TBD]` | prereg header |
+| C1 | Holm reading as implemented | prereg §7 |
+| C2 | Firth is the confirmatory H2 estimator; ML as sensitivity | `H2_ESTIMATOR = "firth"`; prereg §7 |
+| C3 | Fallback without the researcher term if < 10 events per parameter; both reported | `H2_MIN_EVENTS_PER_PARAM = 10`; `models.h2_absence` |
+| C4–C8, C10–C12 | Text as proposed | prereg §4–8, §10 |
+| C9 | Sensitivity analysis implemented as **dropping age groups with < 10 usable people at a site** (India 65–74: 1 person; Tanzania 85+: 1 person). The review's wording "merge 65+" would have recoded 62 Tanzanians aged 65+, which is not a leverage check | `robustness.sensitivity_models` |
+
 No spectrum of the real recordings was computed for this review. It uses the draft text, the code, the metadata tables, the time-domain QC table and simulated recordings only.
 
 ## Summary: what needs a decision before you approve

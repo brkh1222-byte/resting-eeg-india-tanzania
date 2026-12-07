@@ -84,3 +84,16 @@ This project is PAUSED. Its pilot agent was stopped abruptly on 28 Nov at about 
 - Tests: 18 fast + 1 end-to-end (simulated) pass. The tiny dress rehearsal (`data/sim/tiny`) ran from metadata to robustness.
 - So the code changes the review listed as "not made" (A2, A3, A6) now exist as switches. Accepting an item only means setting its switch; no further code is needed.
 - Gate unchanged: prereg.md is DRAFT and uncommitted; no real spectrum has been computed.
+
+## 8 Dec 2026, later: decisions applied
+- The researcher accepted every recommendation of `notes/prereg_review.md`. Decision record at the top of that file.
+- `src/config.py` now holds the accepted values: fitted height ≥ 0.25 for "present", fit error ≤ 0.10, Firth for H2, H2b on alpha-band power, H2 fallback at < 10 events per parameter.
+- New code: H2 fallback model (C3); named sensitivity versions of H3–H5 (`results/sensitivity_models.csv`: R² ≥ 0.90, sparse age groups dropped, H4 with 3–30 Hz exponent); `results/exclusions.csv` (named exclusion categories); IAF edge count; draft-rule presence rate; forest plot fixed for the new H2b.
+- `preregistration/prereg.md` rewritten with every decision (still **STATUS: DRAFT, uncommitted**).
+- Paper methods, hypothesis table and participant flow updated; two references added and verified (firth1993, peduzzi1996).
+- Tests: 19 fast + 1 end-to-end pass. Full dress rehearsal on simulated data with the accepted settings (`data/sim/study_v1`) ran from data building to figures: false "present" 0%, strong peaks (≥ 0.3) missed in 1–2%, planted age slopes recovered.
+- No real spectrum computed. The guard is unchanged.
+
+**Next (needs the researcher):** read `preregistration/prereg.md` in full, delete the `STATUS: DRAFT` line, then
+`git add preregistration/prereg.md && git commit -m "Pre-registration v1" && git push && git tag prereg-v1 && git push --tags`.
+After that: `sh run_all.sh` (several hours).

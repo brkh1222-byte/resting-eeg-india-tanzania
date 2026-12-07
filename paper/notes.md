@@ -15,7 +15,8 @@ Every number used in the paper goes here first, with the file it came from. Leav
 | + ≥ 60 s clean eyes-closed data (usable) | 680 | 786 |
 | Usable eyes-open | 679 | 766 |
 | Usable in both conditions (the V1 sample) | 670 | 752 |
-| R² ≥ 0.90 | TBD | TBD |
+| Mean absolute fit error ≤ 0.10 (H2b, H3–H5) | TBD | TBD |
+| R² ≥ 0.90 (draft rule, robustness only) | TBD | TBD |
 
 QC facts (results/qc_summary.csv, 2026-11-22; no spectra):
 - Excluded for < 60 s clean eyes-closed data: India 14, Tanzania 46 (one Tanzanian file, sub-THMA2619, is 3 s long).
@@ -23,14 +24,18 @@ QC facts (results/qc_summary.csv, 2026-11-22; no spectra):
 - CQ at O1/O2 = 4 (maximum) in 89% (India) and 96% (Tanzania) of usable eyes-closed recordings.
 - Sampling rate: 128 Hz, except 7 Indian participants at 256 Hz (sensitivity check in robustness.py).
 - Median blink rate, usable recordings, eyes-closed / eyes-open: India 0.2 / 4.5 per min; Tanzania 0.0 / 5.3 per min (recomputed 2026-11-25; the earlier 4.6 / 6.0 could not be reproduced).
-- Of the 60 analysable adults excluded for < 60 s clean data, 17 (India 3, Tanzania 14) have zero clean epochs.
+- Of the 60 analysable adults excluded for < 60 s clean data, 17 (India 3, Tanzania 14) have zero clean epochs. Rechecked 2026-12-08 with `models.exclusions()`: India 3 zero / 11 short; Tanzania 14 zero / 32 short; no flat or failed recordings.
+- Sex missing among usable Indian participants: 9; income missing: 22. Usable aged 65+: India 1 (65–74), Tanzania 62 (65–74: 46, 75–84: 15, 85+: 1). Age groups with < 10 usable people: India 65–74 (1), Tanzania 85+ (1). (2026-12-08, `participants_clean.csv` × `qc_summary.csv`.)
+- Usable researcher groups: India 6 + 'other' (7 people); Tanzania 13. Tanzanian montage families among usable: Ta1 491, Ta2 120, other 175. India montage In1 669 of 680.
 
 ## Confirmatory tests (results/confirmatory.csv)
 | Test | India | Tanzania | Supported? |
 |---|---|---|---|
 | H1 presence, % [95% CI] | TBD | TBD | TBD |
 | H2a quality OR [95% CI] | TBD | TBD | TBD |
-| H2b income OR [90% CI] | TBD | — | TBD |
+| H2b income slope on alpha-band power, SD per SD [90% CI] | TBD | — | TBD |
+| Income OR for a missing peak [90% CI], estimate only | TBD | — | — |
+| H2 model used (full / no researcher term; events per parameter) | TBD | TBD | — |
 | H3 IAF slope, Hz/decade | TBD | TBD | TBD |
 | H4 exponent slope, /decade | TBD | TBD | TBD |
 | H5 alpha power slope, SD/decade [90% CI] | TBD | TBD | TBD |
@@ -115,3 +120,9 @@ All from `results/simulation/exp_A.csv … exp_K.csv` via `summary.csv`; tables 
 - The draft could not be compiled here (no LaTeX on this machine). Brace and environment counts are balanced; compile it once and fix any error.
 - `[AUTHORS — TBD]` and `[AI-USE STATEMENT — TBD]` are placeholders. The text of the draft and all code were written by an AI assistant (Claude); the statement must say so.
 - 22 `\TBD{}` markers remain; all but the placeholders above depend on the real analysis or on the final pre-registration.
+
+## Added 2026-12-08: decisions and dress rehearsal
+
+- The researcher accepted every recommendation of `notes/prereg_review.md` (instruction in the session of 2026-12-08: "Do as you have recommended"). Applied in `src/config.py` and `preregistration/prereg.md` (still DRAFT and uncommitted).
+- New references: firth1993, peduzzi1996 (`notes/citation_check.md`, 2026-12-08).
+- Dress rehearsal with the accepted settings (simulated, 150 per site, `SIM_ROOT=data/sim/study_v1 sh run_all.sh`; git-ignored, regenerate with that command): false "present" among no planted alpha 0% (both sites); false "absent" among planted alpha 6.4% (India) and 11.5% (Tanzania), of which peaks of true height ≥ 0.3: 1.0% and 1.9%; H3 slope −0.18 / −0.18 (planted −0.12, CIs include it); H4 −0.064 / −0.052 (planted −0.06); H5 −0.015 / 0.018 (planted 0). Source: `data/sim/study_v1/results/recovery.csv`. Not used in the paper so far.
