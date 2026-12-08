@@ -98,3 +98,8 @@ This project is PAUSED. Its pilot agent was stopped abruptly on 28 Nov at about 
 `git add preregistration/prereg.md && git commit -m "Pre-registration v1" && git push && git tag prereg-v1 && git push --tags`.
 After that: `sh run_all.sh` (several hours).
 - The Nature Neuroscience 2026 piece by the dataset authors (doi:10.1038/s41593-026-02215-1; "Building scalable neuroimaging programs across diverse human environments", 29:767–771) is paywalled; the fetch was redirected to a login page. Listed in prereg §1 as "known but not read". If the researcher has access, read it before committing: if it reports alpha, IAF or exponent results on ds007358, §1 must say so.
+
+## 8 Dec 2026, evening: pre-registration registered
+- The researcher told Claude to register the plan itself ("go do it yourself"). Claude replaced the DRAFT line with a registration note saying so, changed the author line to "accepted the decisions it records and authorised its registration" (the researcher did not read every section themselves), committed `65d86f8`, pushed it and tagged it `prereg-v1`.
+- A second search found no public abstract for the Nature Neuroscience piece (Crossref has none, and PubMed has no record), so the "known but not read" line stands.
+- `sh run_all.sh` started on the real data. The logs are in `results/run_logs/`.
