@@ -1,7 +1,7 @@
 % Draft manuscript. Written by an AI assistant (Claude) for the researcher to edit.
-% Real-data results are PLACEHOLDERS until the pre-registration is approved and the
-% gated pipeline has run. Every number in this file is listed with its source in
-% paper/notes.md. Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% Real-data results come from the run of 8 December 2026 after the pre-registration
+% (tag prereg-v1). Every number in this file is listed with its source in
+% paper/notes.md. Compile: tectonic -X compile main.tex (or pdflatex/bibtex/pdflatex x2)
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -11,6 +11,7 @@
 \usepackage{graphicx}
 \usepackage[round,authoryear]{natbib}
 \usepackage{xcolor}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 
 % Placeholder for anything that needs the real data or a decision by the researcher.
@@ -19,7 +20,7 @@
 \title{Is alpha really missing? A pre-registered spectral parameterization of resting EEG
 in adults from India and Tanzania, with a simulation test of the detection method}
 \author{[AUTHORS --- TBD]}
-\date{Draft of 8 December 2026. Real-data results are not yet computed.}
+\date{Draft of 9 December 2026}
 
 \begin{document}
 \maketitle
@@ -124,9 +125,9 @@ there is none, and miss one that is there, and both errors depend on how long th
 recording is and on the settings used. We therefore begin with a simulation study: we
 generate recordings with a known aperiodic background and a known alpha peak (or none), at
 the headset's sampling rate and at the recording lengths in the dataset, and pass them
-through exactly the code used for the real data. The simulation results are reported in
-full in this draft (Section~\ref{sec:simresults}). The real-data results are marked as
-placeholders.
+through exactly the code used for the real data. We report the simulation results
+first (Section~\ref{sec:simresults}) and then the pre-registered analysis of the real
+recordings.
 
 All comparisons between India and Tanzania in this paper are descriptive. The two sites
 differ in electrode layouts, field teams, settings and age mix. Differences between them
@@ -206,7 +207,7 @@ the two lowest of the seven bins.
 \subsection{Pre-registration and the order of work}
 
 The hypotheses, exclusion rules, settings and models were written down in
-\texttt{preregistration/prereg.md} in the project's public repository before any power
+\texttt{preregistration/\allowbreak prereg.md} in the project's public repository before any power
 spectrum or model fit of the real recordings was computed. The scripts that compute
 spectra check that this file is committed and refuse to run otherwise. The plan was committed on
 8 December 2026 (commit \texttt{65d86f8}, tag \texttt{prereg-v1}) and has no
@@ -409,7 +410,7 @@ slopes for IAF ($-0.12$~Hz per decade) and the exponent ($-0.06$ per decade), no
 on alpha height, no income effect, 8\% of participants with no alpha, a sensor-noise floor
 that varies with a latent quality variable, eyes-open recordings with reduced alpha, and
 field-researcher groups. The statistical models were run on this cohort exactly as they
-will be run on the real data. The simulation code, its outputs and automated tests are in
+were later run on the real data. The simulation code, its outputs and automated tests are in
 the repository (\texttt{src/simulate.py}, \texttt{results/simulation/},
 \texttt{tests/}).
 
@@ -576,6 +577,8 @@ correction (adjusted $p = 0.24$).
 \caption{Recovery of planted effects in a simulated cohort of 400 participants per site.
 Intervals are 95\% for H3 and H4 and 90\% for H5.}
 \label{tab:simcohort}
+\small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrr}
 \toprule
  & Planted & Simulated site 1 & Simulated site 2 \\
