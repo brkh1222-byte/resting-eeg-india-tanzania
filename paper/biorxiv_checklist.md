@@ -16,7 +16,7 @@ the live bioRxiv submission form before uploading.**
   - a running head and page numbers.
   bioRxiv does not take LaTeX source. Upload the PDF.
 - `paper/biorxiv_abstract.txt`: a plain-text abstract (no LaTeX) to paste into the form.
-  It is 2,414 characters, or 390 words. If the form has a lower limit, shorten it there
+  It is about 2,430 characters. If the form has a lower limit, shorten it there
   and in main.tex in the same way.
 - **Ethics statement:** gives the original study's consent and its two approval numbers.
   They were verified against Vianney et al. 2025 (see notes/citation_check.md).

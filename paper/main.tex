@@ -64,7 +64,8 @@ whether alpha-band power is unrelated to income was inconclusive. Alpha frequenc
 lower in older participants, by about 0.09--0.10~Hz per decade of age in both sites. The
 aperiodic exponent was lower in older participants in Tanzania ($-0.043$ per decade) but
 not in the younger Indian sample. Alpha power above the aperiodic background was lower
-in older participants in both sites, so the planned test of no meaningful change failed.
+in older participants in both sites, so our prediction that it would not change with age
+was not supported.
 The presence rate depends strongly on the analysis settings, above all the height
 threshold (69--99\% across 324 analysis versions), so ``alpha is present'' means here a peak of about twice the background power
 or more. In this dataset that is the case for most adults in both countries. Differences between the two
@@ -81,7 +82,9 @@ India; Tanzania
 
 The alpha rhythm, an oscillation of about 8--12~Hz that is strongest over posterior scalp
 when the eyes are closed, is the most prominent feature of the resting human EEG
-\citep{klimesch1999}. Two of its properties change across adulthood. The individual alpha
+\citep{klimesch1999}. It is easiest to see in the power spectrum, which shows how much of
+the signal's power falls at each frequency: alpha appears as a bump on top of a smooth
+background that falls off as frequency rises. Two of its properties change across adulthood. The individual alpha
 frequency (IAF) slows in older age \citep{klimesch1999,cesnaite2023,merkin2023}. The
 aperiodic background of the spectrum, which falls off roughly as $1/f^{\chi}$, becomes
 flatter: the exponent $\chi$ is lower in older than in younger adults
@@ -110,7 +113,8 @@ These studies share a limitation. None of them fitted a model of the aperiodic b
 \citet{parameshwaran2017} located peaks with the second derivative of the power spectrum,
 and \citet{bhavnani2022} describe the peak only as activity ``above the background
 envelope'' of the spectrum. This matters because the height of a spectral peak is measured
-against its background. If the background is steeper, flatter or noisier in one group of
+against its background, much as the height of a hill depends on where one puts the ground
+level. If the background is steeper, flatter or noisier in one group of
 recordings than in another (because of age, electrode contact, movement or line noise),
 the same oscillation can look strong, weak or absent
 \citep{donoghue2020,donoghue2022,gerster2022}. In European samples, much of the apparent
@@ -130,7 +134,9 @@ largest spectral value in 7--12~Hz falls with age in both countries, but this me
 takes the maximum in a band and does not test whether a peak exists.
 
 Here we apply spectral parameterization \citep[specparam;][]{donoghue2020} to the
-eyes-closed and eyes-open recordings of the adults in this dataset. We ask two questions.
+eyes-closed and eyes-open recordings of the adults in this dataset. Specparam splits each
+spectrum into a smooth aperiodic background and a set of peaks that rise above it, and
+measures every peak from the background rather than from zero. We ask two questions.
 First, once the aperiodic background is modelled, how often is an eyes-closed occipital
 alpha peak present, and where it is not detected, is this better explained by recording
 quality than by income? Second, within each country, how do IAF, alpha power above the
@@ -144,7 +150,8 @@ there is none, and miss one that is there, and both errors depend on how long th
 recording is and on the settings used. We therefore begin with a simulation study: we
 generate recordings with a known aperiodic background and a known alpha peak (or none), at
 the headset's sampling rate and at the recording lengths in the dataset, and pass them
-through exactly the code used for the real data. We report the simulation results
+through exactly the code used for the real data. Put simply, we first check how often the
+method is fooled, and only then use it. We report the simulation results
 first (Section~\ref{sec:simresults}) and then the pre-registered analysis of the real
 recordings.
 
@@ -230,16 +237,22 @@ The hypotheses, exclusion rules, settings and models were written down in
 spectrum or model fit of the real recordings was computed. The scripts that compute
 spectra check that this file is committed and refuse to run otherwise. The plan was committed on
 8 December 2026 (commit \texttt{65d86f8}, tag \texttt{prereg-v1}) and has no
-amendments. Every spectrum file of the real data was written after that commit. A
-review of the first run found one coding error: participants without income were dropped
+amendments. Every spectrum file of the real data was written after that commit. Fixing the
+plan first means that the analysis choices could not be tuned to make the results look a
+particular way.
+
+A review of the first run found one coding error: participants without income were dropped
 from the whole H2 model in India (21 people), whereas the plan excludes them only from the
 income estimate. The corrected confirmatory model keeps them with a missing-income
 indicator; the first-run version is reported as a sensitivity analysis. The correction
-changed no estimate by more than 0.01 and no decision. Before the pre-registration
-was fixed we had seen the participant table, the channel lists, and time-domain quality
+changed no estimate by more than 0.01 and no decision.
+
+Before the pre-registration was fixed we had seen the participant table, the channel lists, and time-domain quality
 measures for every recording (length, share of epochs kept, CQ and EQ, share of
 interpolated samples, blink rate). We had also run the simulation study reported in
-Section~\ref{sec:simresults}, which uses no real data. Five changes to the first draft of
+Section~\ref{sec:simresults}, which uses no real data.
+
+Five changes to the first draft of
 the plan were made before the plan was fixed, items (i), (ii), (iii) and (v) in response
 to the simulation study and item (iv) in response to an internal review of the draft: (i)
 alpha counts as present only if the fitted peak height is at least 0.25 (the draft counted
@@ -301,13 +314,14 @@ For each recording we computed five quality measures: mean EQ and mean CQ at O1 
 the share of epochs kept, the share of interpolated samples, and a 50~Hz line-noise ratio
 (power at 48--52~Hz divided by power at 40--45~Hz in the unfiltered signal). The quality
 composite is the first principal component of these five measures after standardisation,
-computed within each site and signed so that higher values mean better quality.
+computed within each site and signed so that higher values mean better quality. In other
+words, it combines the five measures into a single quality score per recording.
 
 \subsection{Spectra}
 
 For each accepted epoch we computed a Hann-windowed periodogram and took the median across
 epochs at each frequency, a variant of Welch's method \citep{welch1967} that resists
-leftover artefacts. The primary spectrum is the mean of the O1 and O2 spectra. The median
+leftover artefacts: with the median, a few bad epochs cannot dominate the spectrum. The primary spectrum is the mean of the O1 and O2 spectra. The median
 is not rescaled to the mean, so the aperiodic offset is about 0.16 $\log_{10}$ units lower
 than with a mean-based estimate. This does not affect the exponent or peak heights.
 
@@ -372,8 +386,13 @@ spectra even when the fit is perfect (Section~\ref{sec:simresults}), so such a f
 select on the H4 outcome. H1, H2a and V1 use all usable recordings whatever the fit
 quality, so that poor fits cannot be removed from the ``absent'' group. The two ``no
 meaningful effect'' hypotheses (H2b, H5) are tested with two one-sided tests for
-equivalence \citep{lakens2017}. The eleven confirmatory tests (H1, H2a, H3, H4 and H5 in
-each site, and H2b in India) are corrected with Holm's method \citep{holm1979}: one-sided
+equivalence \citep[TOST;][]{lakens2017}. An equivalence test turns the usual question
+around: it asks not whether an effect differs from zero, but whether it is small enough to
+ignore. Here an effect counts as negligible when its 90\% interval lies entirely within the
+pre-registered bounds (Table~\ref{tab:hyp}). The eleven confirmatory tests (H1, H2a, H3, H4 and H5 in
+each site, and H2b in India) are corrected with Holm's method \citep{holm1979}, which
+raises the bar for each test so that the chance of any false positive across all eleven
+stays at 5\%: one-sided
 $p$-values (H1, H3, H4) are doubled, the TOST $p$-value is used for H2b and H5, and a
 hypothesis is supported only if its own decision rule holds and its Holm-adjusted $p$ is
 below .05. A confirmatory model that cannot be estimated counts as not supported.
@@ -381,7 +400,9 @@ below .05. A confirmatory model that cannot be estimated counts as not supported
 \subsection{Robustness analyses}
 \label{sec:robust}
 
-We report (i) a specification curve \citep{simonsohn2020} over 324 versions of the analysis
+Many analysis choices are defensible, so we also checked how much the answers depend on
+them. We report (i) a specification curve \citep{simonsohn2020}, which repeats the analysis
+under every combination of a set of reasonable choices, over 324 versions of the analysis
 per site (three regions, three fit ranges, two aperiodic modes, six thresholds on the
 fitted peak height from 0.15 to 0.40, and three fit-error ceilings: 0.10, 0.15 and none);
 (ii) refits leaving out each field-researcher group in turn;
@@ -476,11 +497,13 @@ returned a peak in 7--14~Hz in 73--75\% of simulated recordings that contained n
 (Table~\ref{tab:simdetect}, Figure~\ref{fig:simdetect}). The rate did not fall with
 recording length and did not depend on the exponent (65--88\% across the 16 combinations
 of exponent and length, 40 recordings each). An independent set of recordings (experiment
-K) gave 83\%, 78\% and 74\% at 60, 120 and 180~s. True peaks were almost never missed: a
+K) gave 83\%, 78\% and 74\% at 60, 120 and 180~s. In other words, with these settings the
+method was fooled about three times in four. True peaks were almost never missed: a
 peak of height 0.2 or more was found in every recording, and a peak of height 0.1 in 91\%
 of 60~s recordings and 99\% of longer ones.
 
-The reason is the random scatter of the spectrum. With 0.25~Hz bins and 1--3 minutes of
+The reason is that a spectrum estimated from a few minutes of data is never perfectly
+smooth: it scatters randomly around its true shape. With 0.25~Hz bins and 1--3 minutes of
 data, the median fit error was 0.069 $\log_{10}$ units at 60~s, 0.049 at 120~s and 0.040 at
 180~s. The 7--14~Hz window contains 29 bins, so a bump of 0.1 somewhere in the window is
 common by chance. The false peaks were small (median fitted height 0.13). Of them, 28\% had
@@ -536,7 +559,8 @@ No rule separated peaks of true height 0.1--0.2 from chance. With the 0.25 rule,
 height 0.2 was detected in 69\%, 52\% and 34\% of recordings at 60, 120 and 180~s (it is
 found less often in longer recordings because its fitted height is overestimated less).
 In this dataset, ``alpha present'' can therefore only mean a peak of roughly twice the
-background power or more. The registered plan adopts the 0.25 rule.
+background power or more. Smaller peaks may well exist, but recordings of this length
+cannot tell them apart from random bumps. The registered plan adopts the 0.25 rule.
 
 \begin{table}[ht]
 \centering
@@ -616,6 +640,8 @@ Alpha power slope, SD per decade (H5) & $0$ & $-0.039$ [$-0.099$, $0.022$] & $0.
 \end{table}
 
 \subsubsection{Conditions under which the method fails}
+
+The method also has weak spots, which matter when reading the real data.
 
 \emph{Fit-quality floor.} $R^2$ depends on the exponent as well as on fit quality, because
 a flat spectrum has little variance for the model to explain. Simulated spectra with
@@ -712,7 +738,8 @@ lower limits are above 0.80 and both tests survive Holm's correction ($p_{\mathr
 5.5\times10^{-12}$ and $1.0\times10^{-6}$); H1 is supported in both sites. In the null
 calibration, 500 recordings per site without alpha were simulated with the exponent,
 offset and amount of clean data of randomly drawn participants and passed through the
-whole pipeline; the rule reported a peak in none of them. Spectra generated directly with
+whole pipeline; the rule reported a peak in none of them. So in recordings like these, a
+peak that meets the rule is very unlikely to be a chance bump. Spectra generated directly with
 noise matched to the observed fit error gave 0.0\% and 0.2\%.
 
 The rate depends on the threshold (Figure~\ref{fig:threshold}). With the drafted rule (any
@@ -890,6 +917,11 @@ the pipeline keeps adults only.
 % ---------------------------------------------------------------------------
 \section{Discussion}
 
+We asked whether alpha is really missing in some adults once the aperiodic background is
+taken into account. The short answer from this dataset is no: a clear alpha peak was the
+rule in both countries. Getting there, however, required first finding out how often the
+method itself reports alpha that is not there.
+
 \subsection{What the simulation study shows}
 
 Spectral parameterization is often presented as the remedy for peak detection that
@@ -986,8 +1018,9 @@ and the files are sampled at 128~Hz although the source paper states 256~Hz. Age
 only in bins. Income is analysed in one country and falls mostly in two bins. The grouping
 of participants by field researcher rests on an undocumented reading of the participant
 identifiers. IAF and alpha power are defined only when a peak is detected. The design is
-cross-sectional, so age differences are not changes within people. The real analysis adds
-four limitations. Missing peaks were too few for the planned model with the
+cross-sectional, so age differences are not changes within people.
+
+The real analysis adds four limitations. Missing peaks were too few for the planned model with the
 field-researcher term, so the confirmatory H2 models omit it (a pre-registered fallback).
 A coding error in the first run, found and corrected before publication, dropped
 participants without income from the Indian H2 model; it changed no result.
