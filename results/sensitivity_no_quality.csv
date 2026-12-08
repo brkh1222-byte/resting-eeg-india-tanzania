@@ -1,0 +1,18 @@
+test,site,n,estimate,ci_low,ci_high,p,rule,supported_raw,note,p_family,p_holm,supported
+H1 presence,India,680,0.9029411764705882,0.8783745367281967,0.9229807963413178,2.5027280458342045e-13,Wilson 95% CI low > 0.8,True,,5.005456091668409e-13,4.5049104825015684e-12,True
+"Income odds ratio for a missing peak, estimate only (Firth, full model, sensitivity)",India,650,0.9994590983732166,0.8007059337173477,1.2475472545625286,0.04931377323295894,not confirmatory,True,66 absent of 650; 7.3 events per parameter (full model); ML fit failed (LinAlgError),,,True
+"Income odds ratio for a missing peak, estimate only (ML, full model, sensitivity)",India,650,,,,,not confirmatory,False,66 absent of 650; 7.3 events per parameter (full model); ML fit failed (LinAlgError),,,False
+"Income odds ratio for a missing peak, estimate only (Firth, sensitivity)",India,650,1.0110064591324694,0.8128160523422071,1.2575219909377977,0.05482492753375666,not confirmatory,False,66 absent of 650; 7.3 events per parameter (full model),,,False
+"Income odds ratio for a missing peak, estimate only (ML, sensitivity)",India,650,1.0111861614675055,0.8112637512468034,1.2603761126661295,0.05668014443562772,not confirmatory,False,66 absent of 650; 7.3 events per parameter (full model),,,False
+H2b income equivalence,India,643,0.04778667286436718,-0.018946898845635232,0.11452024457436959,0.09903456677116107,90% CI within +/-0.1 SD per SD of income rank,False,,0.09903456677116107,0.3961382670846443,False
+H3 IAF ~ age,India,600,-0.08331362995670027,-0.14105503562897193,-0.025572224284428617,0.0023417344763688747,"slope < 0, one-sided p < .025",True,,0.0046834689527377495,0.023417344763688747,True
+H4 exponent ~ age,India,664,-0.0010706773572913856,-0.022862069956219297,0.020720715241636524,0.46164085463338134,"slope < 0, one-sided p < .025",False,,0.9232817092667627,1.0,False
+H5 alpha power equivalence,India,600,-0.14843225875960428,-0.19809924966148526,-0.0987652678577233,0.9456545388485129,90% CI within +/-0.1 SD per decade,False,,0.9456545388485129,1.0,False
+"Alpha-band power ~ age, no peak required (sensitivity)",India,664,-0.13773852034830117,-0.18552103873795597,-0.08995600195864636,0.9030652862502007,not confirmatory,False,,,,False
+V1 reactivity,India,670,0.9522388059701492,0.9333535792193097,0.9659677552984192,3.8737527833495316e-30,Wilson 95% CI low > 0.8 (not in the Holm family),True,,,,True
+H1 presence,Tanzania,786,0.8727735368956743,0.847650896475454,0.894270147875588,5.090794125557787e-08,Wilson 95% CI low > 0.8,True,,1.0181588251115574e-07,8.145270600892459e-07,True
+H3 IAF ~ age,Tanzania,676,-0.09694583745094056,-0.16024039378017563,-0.03365128112170547,0.0013408115004177813,"slope < 0, one-sided p < .025",True,,0.0026816230008355627,0.016089738005013378,True
+H4 exponent ~ age,Tanzania,775,-0.04224660074620257,-0.06030919773926932,-0.024184003753135817,2.2781683622175497e-06,"slope < 0, one-sided p < .025",True,,4.556336724435099e-06,3.1894357071045695e-05,True
+H5 alpha power equivalence,Tanzania,676,-0.08796030938280172,-0.1298434508077816,-0.04607716795782185,0.31815287966288075,90% CI within +/-0.1 SD per decade,False,,0.31815287966288075,0.9544586389886422,False
+"Alpha-band power ~ age, no peak required (sensitivity)",Tanzania,775,-0.07089310642934558,-0.10906774099588712,-0.03271847186280404,0.10487412642227395,not confirmatory,False,,,,False
+V1 reactivity,Tanzania,752,0.9428191489361702,0.9238634569951345,0.9572737077207707,5.237287105429984e-29,Wilson 95% CI low > 0.8 (not in the Holm family),True,,,,True

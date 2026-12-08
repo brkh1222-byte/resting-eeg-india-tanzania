@@ -130,8 +130,8 @@ def fig4_forest():
 def fig5_age(df):
     gf = df[df["good_fit"]]
     panels = [("iaf", "IAF (Hz)", True), ("exponent", "Aperiodic exponent", False),
-              ("alpha_pw", "Alpha power above 1/f (log10)", True)]
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.4))
+              ("alpha_pw", "Alpha power above 1/f\n(log10)", True)]
+    fig, axes = plt.subplots(1, 3, figsize=(7.6, 2.6), layout="constrained")
     for ax, (y, lab, need_peak) in zip(axes, panels):
         d = gf[gf["alpha_present"]] if need_peak else gf
         for site, g in d.groupby("site"):
@@ -141,13 +141,13 @@ def fig5_age(df):
                         label=site)
         ax.set_xlabel("Age group midpoint (years)")
         ax.set_ylabel(lab)
-    axes[0].legend(frameon=False, fontsize=7)
+    axes[0].legend(frameon=False, fontsize=7, loc="lower left")
     save(fig, "fig5_age")
 
 
 def fig6_spec_curve():
     sc = pd.read_csv(cfg.RESULTS / "spec_curve.csv")
-    fig, axes = plt.subplots(3, 1, figsize=(6, 5), sharex=False)
+    fig, axes = plt.subplots(3, 1, figsize=(6, 6), sharex=True, layout="constrained")
     for ax, (col, lab) in zip(axes, [("presence", "Presence rate"), ("iaf_slope", "IAF slope (Hz/decade)"),
                                      ("exponent_slope", "Exponent slope (/decade)")]):
         for site, g in sc.groupby("site"):
@@ -158,6 +158,7 @@ def fig6_spec_curve():
             ax.axhline(0, color="0.5", lw=0.8)
     axes[0].axhline(cfg.PRESENCE_BAR, color="0.5", ls=":", lw=0.8)
     axes[-1].set_xlabel("Analysis version (sorted)")
+    fig.align_ylabels(axes)
     axes[0].legend(frameon=False, fontsize=7)
     save(fig, "fig6_spec_curve")
 

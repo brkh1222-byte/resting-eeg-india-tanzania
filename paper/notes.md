@@ -3,7 +3,7 @@
 Every number used in the paper goes here first, with the file it came from. Leave a cell as TBD until the script has produced it.
 
 ## Pre-registration
-- Commit hash and date: TBD (printed by `src/psd.py`)
+- Commit hash and date: 65d86f8270f48f1809e6d79fbe3fd6dbc585722e, 2026-12-08T10:29:31+08:00, tag `prereg-v1` (printed by `src/psd.py`, results/run_logs/psd.log). Committed by Claude on the researcher's instruction ("go do it yourself", 2026-12-08).
 - Amendments: none yet
 
 ## Sample (results/qc_summary.csv, participants_clean.csv)
@@ -15,8 +15,8 @@ Every number used in the paper goes here first, with the file it came from. Leav
 | + ≥ 60 s clean eyes-closed data (usable) | 680 | 786 |
 | Usable eyes-open | 679 | 766 |
 | Usable in both conditions (the V1 sample) | 670 | 752 |
-| Mean absolute fit error ≤ 0.10 (H2b, H3–H5) | TBD | TBD |
-| R² ≥ 0.90 (draft rule, robustness only) | TBD | TBD |
+| Mean absolute fit error ≤ 0.10 (H2b, H3–H5) | 673 | 775 |
+| R² ≥ 0.90 (draft rule, robustness only) | 588 | 612 |
 
 QC facts (results/qc_summary.csv, 2026-11-22; no spectra):
 - Excluded for < 60 s clean eyes-closed data: India 14, Tanzania 46 (one Tanzanian file, sub-THMA2619, is 3 s long).
@@ -28,35 +28,58 @@ QC facts (results/qc_summary.csv, 2026-11-22; no spectra):
 - Sex missing among usable Indian participants: 9; income missing: 22. Usable aged 65+: India 1 (65–74), Tanzania 62 (65–74: 46, 75–84: 15, 85+: 1). Age groups with < 10 usable people: India 65–74 (1), Tanzania 85+ (1). (2026-12-08, `participants_clean.csv` × `qc_summary.csv`.)
 - Usable researcher groups: India 6 + 'other' (7 people); Tanzania 13. Tanzanian montage families among usable: Ta1 491, Ta2 120, other 175. India montage In1 669 of 680.
 
-## Confirmatory tests (results/confirmatory.csv)
-| Test | India | Tanzania | Supported? |
-|---|---|---|---|
-| H1 presence, % [95% CI] | TBD | TBD | TBD |
-| H2a quality OR [95% CI] | TBD | TBD | TBD |
-| H2b income slope on alpha-band power, SD per SD [90% CI] | TBD | — | TBD |
-| Income OR for a missing peak [90% CI], estimate only | TBD | — | — |
-| H2 model used (full / no researcher term; events per parameter) | TBD | TBD | — |
-| H3 IAF slope, Hz/decade | TBD | TBD | TBD |
-| H4 exponent slope, /decade | TBD | TBD | TBD |
-| H5 alpha power slope, SD/decade [90% CI] | TBD | TBD | TBD |
-| V1 reactivity, % > 0 | TBD | TBD | TBD |
+## Confirmatory tests (results/confirmatory.csv, real run 2026-12-08)
+Spectra: 2,911 written, 0 failed (results/run_logs/psd.log); fit failures 0 (results/fit_failures.csv). All spectra files postdate the registration commit (checked with `find -newer`).
 
-## Robustness (results/robustness_summary.csv)
-- Presence range across 324 versions: TBD
-- Leave-one-researcher-out range: TBD
-- Raw peak-pick vs specparam IAF slope: TBD
-- κ specparam vs SG detector: TBD
-- Null false-positive rate: TBD
+| Test | India | Tanzania | Supported after Holm? |
+|---|---|---|---|
+| H1 presence, % [95% Wilson CI] | 90.3 [87.8, 92.3], n = 680; p_Holm = 5.5e-12 | 87.3 [84.8, 89.4], n = 786; p_Holm = 1.0e-6 | yes / yes |
+| H2a quality OR per SD [95% CI], Firth | 0.79 [0.62, 1.00], raw p = .046, p_Holm = .27, n = 650 | 1.12 [0.90, 1.40], p = .32, p_Holm = 1, n = 786 | no / no |
+| H2b income slope on alpha-band power, SD per SD [90% CI] | 0.048 [−0.019, 0.114], TOST p = .099, p_Holm = .49, n = 643 | — | no (not equivalent: inconclusive) |
+| Income OR for a missing peak [90% CI], Firth, estimate only | 1.01 [0.81, 1.25] (p column = TOST p against 0.80–1.25, .052) | — | — |
+| H2 model used | no researcher term (C3 fallback): 66 absent of 650, 6.6 events per parameter in the full model | no researcher term (C3 fallback): 100 absent of 786, 5.9 per parameter | — |
+| H3 IAF slope, Hz/decade [95% CI] | −0.085 [−0.144, −0.027], n = 600, p_Holm = .030 | −0.097 [−0.160, −0.034], n = 676, p_Holm = .021 | yes / yes |
+| H4 exponent slope, /decade [95% CI] | 0.004 [−0.018, 0.025], n = 664, p_Holm = 1 | −0.043 [−0.061, −0.025], n = 775, p_Holm = 2.7e-5 | no / yes |
+| H5 alpha power slope, SD/decade [90% CI] | −0.143 [−0.193, −0.093], TOST p = .92 | −0.090 [−0.132, −0.047], TOST p = .34 | no / no (not equivalent; both estimates negative) |
+| Alpha-band power slope, no peak required, SD/decade [90% CI] (sensitivity) | −0.134 [−0.183, −0.086] | −0.072 [−0.110, −0.034] | — |
+| V1 reactivity, % with stronger alpha eyes-closed [95% CI] | 95.2 [93.3, 96.6], n = 670 | 94.3 [92.4, 95.7], n = 752 | passes / passes |
+
+Notes:
+- H2a full model (with researcher term), Firth, sensitivity: India OR 0.79 [0.63, 1.00], p = .054 (ML unstable); Tanzania 1.15 [0.92, 1.44], p = .21.
+- Holm family: 11 tests (H1 ×2, H2a ×2, H2b, H3 ×2, H4 ×2, H5 ×2). 5 of 11 supported: H1 both, H3 both, H4 Tanzania.
+- Units: age in decades (midpoint centred, /10). H5 outcome z-scored within site. H2b outcome z-scored alpha-band power (7–14 Hz, 1/f removed).
+- Descriptives (results/descriptives.csv): fit error median 0.056 / 0.059; fits above the 0.10 ceiling 7 / 11; R² median 0.969 / 0.957; R² < 0.90 in 92 / 174; median fitted height of the tallest alpha peak 0.88 / 0.83; IAF within 0.5 Hz of a band edge 0 / 19; median clean data 176 / 166 s; female 57% / 52%; aged 55+ 7.4% / 18.3%.
+- Fits with R² < 0.90 (computed 2026-12-08 from models.load()): median exponent 0.46 (India) / 0.42 (Tanzania) vs 1.06 / 1.00 for R² ≥ 0.90; kept by the fit-error rule 88 of 92 / 172 of 174. Figure 2 middle example: fitted alpha height 0.250, exponent 0.59, fit error 0.079.
+- Medians among good fits (computed 2026-12-08 from models.load()): IAF 10.08 / 10.03 Hz (alpha present); exponent 0.999 / 0.896.
+
+## Robustness (results/robustness_summary.csv, spec_curve.csv, loro.csv, sensitivity_models.csv, sensitivity_no_quality.csv)
+- Presence across 324 versions: India 69.9–99.4% (median 90.1%), Tanzania 68.8–99.3% (median 87.3%); share of versions with presence above 80%: 88.6% / 78.1%. At the pre-registered height 0.25 every version is above 80% (India min 80.3%, Tanzania min 81.7%); at 0.40 the medians are 79.2% / 75.5%.
+- IAF slope negative in 100% of versions in both sites (range India −0.145 to −0.017, Tanzania −0.171 to −0.032 Hz/decade; spec_curve.csv).
+- Exponent slope: negative in 100% of Tanzanian versions (−0.065 to −0.004) and in 50% of Indian versions (−0.017 to 0.013). The 18 Tanzanian versions near zero (−0.018 to −0.004) are all the 3–30 Hz knee fit on any posterior channel; all other Tanzanian versions are −0.035 to −0.065.
+- Leave-one-researcher-out: presence India 89.7–91.2%, Tanzania 86.6–88.1%; IAF slope India −0.102 to −0.072, Tanzania −0.113 to −0.080; exponent slope India −0.004 to 0.016, Tanzania −0.047 to −0.039.
+- Raw 7–12 Hz maximum vs specparam IAF age slope: India −0.166 vs −0.085; Tanzania −0.056 vs −0.097 Hz/decade.
+- κ specparam vs SG detector: 0.66 (India), 0.68 (Tanzania); SG presence 87.1% / 82.8%.
+- Presence with good fits only: 90.5% / 87.2%. Presence under the draft "any peak" rule: 97.1% / 96.2%. Mean-Welch presence 91.5% / 88.3%; κ median vs mean Welch 0.88 / 0.82.
+- 128 Hz only (India n = 673): presence 90.2%, IAF −0.086, exponent 0.004, alpha power −0.142 (Tanzania unchanged, all 128 Hz).
+- Null calibration, false "present": spectrum method 0.000 / 0.002; time-domain 0.000 / 0.000.
+- Without the quality covariate: no conclusion changes (H3 India −0.083, Tanzania −0.097; H4 −0.001 / −0.042; H5 −0.148 / −0.088; H2b 0.048 [−0.019, 0.115]).
+- Named sensitivity versions (sensitivity_models.csv): R² ≥ 0.90: H3 −0.088 / −0.076, H4 0.002 / −0.024, H5 −0.149 / −0.103. Age groups with ≥ 10 people: H3 −0.081 / −0.097, H4 0.002 / −0.042, H5 −0.147 / −0.088. H4 from 3–30 Hz fixed fit: 0.001 / −0.049. Every direction and every supported/not-supported call is unchanged.
+
+## Exploratory (results/exploratory.csv; src/exploratory.py; no p-values)
+- Ages 18–64, unadjusted, India vs Tanzania: presence 90.3% [87.8, 92.3] (n = 679) vs 87.4% [84.8, 89.7] (n = 724), difference 2.9 points [−0.5, 6.1]. IAF 10.12 [10.05, 10.20] vs 10.21 [10.11, 10.31] Hz, difference −0.09 [−0.21, 0.04]. Exponent 1.002 [0.974, 1.031] vs 0.868 [0.841, 0.895], difference 0.134 [0.095, 0.173]. Alpha power above 1/f 0.970 vs 0.972, difference −0.002 [−0.056, 0.052]. Alpha-band power 0.356 vs 0.357, difference −0.001 [−0.025, 0.022]. Median age-group midpoint within 18–64: 29.5 vs 39.5.
+- Income (India, H3/H4 covariates + income): IAF −0.081 [−0.162, 0.000] Hz per SD of income rank (n = 579), −0.044 [−0.105, 0.017] per income bin; exponent 0.038 [0.010, 0.067] per SD (n = 643), 0.025 [0.005, 0.046] per bin.
+- Theta peak present: India 11.6% [9.4, 14.2], Tanzania 15.0% [12.7, 17.7].
+- Eyes-closed blink rate: median 0.23 / 0.00 per min; > 5 per min in 6.0% / 4.9%.
+- Under-18 Indian participants: not run (excluded upstream by src/metadata.py; the derived tables hold adults only).
 
 ## Deviations from the pre-registration
-- None yet
-
+- None in the analysis. Cosmetic: figure layouts (fig5, fig6) changed after the run; src/exploratory.py written after the registration for the section 9 analyses, which the plan names but did not code.
 
 ---
 
 # Number ledger for `paper/main.tex` (draft of 2026-11-25)
 
-Every number in the draft, with its source. "Sim" = `notes/simulation_validation.md`, computed from `results/simulation/*.csv`. "CC" = `notes/citation_check.md` (verified quotes with URLs). Real-data outcome numbers do not exist yet; they are `\TBD{}` in the draft.
+Every number in the draft, with its source. "Sim" = `notes/simulation_validation.md`, computed from `results/simulation/*.csv`. "CC" = `notes/citation_check.md` (verified quotes with URLs). Real-data outcome numbers are in the results sections above (run of 2026-12-08).
 
 ## Literature (Introduction, Data)
 | Number or claim in the draft | Source |
@@ -119,7 +142,7 @@ All from `results/simulation/exp_A.csv … exp_K.csv` via `summary.csv`; tables 
 ## Open points for the researcher
 - The draft could not be compiled here (no LaTeX on this machine). Brace and environment counts are balanced; compile it once and fix any error.
 - `[AUTHORS — TBD]` and `[AI-USE STATEMENT — TBD]` are placeholders. The text of the draft and all code were written by an AI assistant (Claude); the statement must say so.
-- 22 `\TBD{}` markers remain; all but the placeholders above depend on the real analysis or on the final pre-registration.
+- After the real run (2026-12-08) the remaining `\TBD{}` markers are for the researcher: archive DOI, competing interests, funding, and whether the identifier prefix really marks the field researcher (data owners). Plus the author and AI-use placeholders.
 
 ## Added 2026-12-08: decisions and dress rehearsal
 

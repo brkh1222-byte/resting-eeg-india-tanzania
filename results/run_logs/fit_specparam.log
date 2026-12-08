@@ -1,0 +1,1067 @@
+Pre-registration commit: 65d86f8270f48f1809e6d79fbe3fd6dbc585722e 2026-12-08T10:29:31+08:00
+./src/fit_specparam.py:45: DeprecationWarning: 
+The `fooof` package is being deprecated and replaced by the `specparam` (spectral parameterization) package.
+This version of `fooof` (1.1) is fully functional, but will not be further updated.
+New projects are recommended to update to using `specparam` (see Changelog for details).
+  from fooof import FOOOF
+./src/fit_specparam.py:45: DeprecationWarning: 
+The `fooof` package is being deprecated and replaced by the `specparam` (spectral parameterization) package.
+This version of `fooof` (1.1) is fully functional, but will not be further updated.
+New projects are recommended to update to using `specparam` (see Changelog for details).
+  from fooof import FOOOF
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+./.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+./.venv/lib/python3.12/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+./.venv/lib/python3.12/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In ./.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+./.venv/lib/python3.12/site-packages/fooof/core/funcs.py:67: RuntimeWarning: invalid value encountered in log10
+  ys = ys + offset - np.log10(knee + xs**exp)
+      fit_ok  alpha_present  sg_present
+task                                   
+ec       1.0       0.886767    0.847885
+eo       1.0       0.427682    0.400000

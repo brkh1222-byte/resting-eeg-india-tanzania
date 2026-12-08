@@ -103,3 +103,20 @@ After that: `sh run_all.sh` (several hours).
 - The researcher told Claude to register the plan itself ("go do it yourself"). Claude replaced the DRAFT line with a registration note saying so, changed the author line to "accepted the decisions it records and authorised its registration" (the researcher did not read every section themselves), committed `65d86f8`, pushed it and tagged it `prereg-v1`.
 - A second search found no public abstract for the Nature Neuroscience piece (Crossref has none, and PubMed has no record), so the "known but not read" line stands.
 - `sh run_all.sh` started on the real data. The logs are in `results/run_logs/`.
+
+## 8 Dec 2026, evening: real-data run finished
+- `sh run_all.sh` ran from 10:29 to 11:18: 2,911 spectra, 0 failed spectra, 0 failed fits. Every spectrum file postdates the registration commit.
+- **Confirmatory results** (Holm, 11 tests; 5 supported):
+  - H1 supported in both sites: 90.3% (India) and 87.3% (Tanzania) have a peak.
+  - H2a not supported: India OR 0.79, raw p = .046, Holm p = .27; Tanzania OR 1.12.
+  - H2b inconclusive.
+  - H3 supported in both sites: about −0.09 Hz per decade.
+  - H4 supported in Tanzania only: −0.043 per decade; India +0.004.
+  - H5 not equivalent in either site: alpha power declines with age, −0.14 and −0.09 SD per decade.
+  - V1 passes: 95% and 94%.
+  - The H2 fallback without the researcher term applied in both sites (6.6 and 5.9 events per parameter).
+- Robustness: no sign or decision changes. The presence rate ranges from 69% to 99% across the 324 versions and is above 80% in every version at height 0.25.
+- After the run: fixed the layout of figures 5 and 6, and added `src/exploratory.py` for the section 9 analyses (the plan named them; no code had been written). The runner now includes it.
+- The numbers are in `paper/notes.md` and the results and discussion are in `paper/main.tex`. Newcombe (1998) was added to the references and checked on Crossref.
+- Not run: the under-18 description (minors are excluded upstream).
+- Still the researcher's: authors, AI-use statement, funding, competing interests, Zenodo DOI, whether the identifier prefix really marks the field researcher, compiling the LaTeX, and reading the drafted results and discussion.

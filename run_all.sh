@@ -61,6 +61,7 @@ else
     step models        src/models.py
     step robustness    src/robustness.py
     step figures       src/figures.py
+    step exploratory   src/exploratory.py
     echo "== done. Next: copy the numbers from results/confirmatory.csv and"
     echo "   results/robustness_summary.csv into paper/notes.md, then into paper/main.tex."
 fi

@@ -1,0 +1,495 @@
+=== H2 India (with quality; full model, sensitivity; confirmatory estimator: Firth)
+formula: absent ~ age_dec + C(sex) + quality + C(researcher_cluster) + income_rank_z
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:                 absent   No. Observations:                  650
+Model:                          Logit   Df Residuals:                      639
+Method:                           MLE   Df Model:                           10
+Date:                Tue, 08 Dec 2026   Pseudo R-squ.:                 0.07328
+Time:                        11:16:48   Log-Likelihood:                -197.85
+converged:                      False   LL-Null:                       -213.49
+Covariance Type:            nonrobust   LLR p-value:                 0.0005258
+==================================================================================================
+                                     coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------
+Intercept                         -2.1454      0.310     -6.930      0.000      -2.752      -1.539
+C(sex)[T.M]                       -0.2237      0.287     -0.780      0.435      -0.786       0.338
+C(researcher_cluster)[T.ARPA]     -0.2619      0.597     -0.439      0.661      -1.432       0.908
+C(researcher_cluster)[T.KAGU]      0.0476      0.483      0.099      0.921      -0.899       0.995
+C(researcher_cluster)[T.PORA]      0.3439      0.378      0.910      0.363      -0.397       1.085
+C(researcher_cluster)[T.SUAR]      0.2115      0.449      0.471      0.638      -0.669       1.092
+C(researcher_cluster)[T.VIDH]     -0.1244      0.442     -0.281      0.779      -0.992       0.743
+C(researcher_cluster)[T.other]   -20.3770   4.28e+04     -0.000      1.000    -8.4e+04    8.39e+04
+age_dec                            0.4669      0.097      4.821      0.000       0.277       0.657
+quality                           -0.2280      0.123     -1.861      0.063      -0.468       0.012
+income_rank_z                      0.0041      0.137      0.030      0.976      -0.265       0.273
+==================================================================================================
+Firth coefficients (log-odds, SE):
+  Intercept: -2.0952 (0.3028)
+  C(sex)[T.M]: -0.2110 (0.2785)
+  C(researcher_cluster)[T.ARPA]: -0.1853 (0.5698)
+  C(researcher_cluster)[T.KAGU]: 0.0734 (0.4708)
+  C(researcher_cluster)[T.PORA]: 0.3336 (0.3714)
+  C(researcher_cluster)[T.SUAR]: 0.2226 (0.4391)
+  C(researcher_cluster)[T.VIDH]: -0.1108 (0.4317)
+  C(researcher_cluster)[T.other]: 0.1288 (1.6158)
+  age_dec: 0.4569 (0.0946)
+  quality: -0.2302 (0.1196)
+  income_rank_z: 0.0045 (0.1338)
+
+=== H2 India (with quality; no researcher term; confirmatory estimator: Firth)
+formula: absent ~ age_dec + C(sex) + quality + income_rank_z
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:                 absent   No. Observations:                  650
+Model:                          Logit   Df Residuals:                      645
+Method:                           MLE   Df Model:                            4
+Date:                Tue, 08 Dec 2026   Pseudo R-squ.:                 0.06655
+Time:                        11:16:48   Log-Likelihood:                -199.29
+converged:                       True   LL-Null:                       -213.49
+Covariance Type:            nonrobust   LLR p-value:                 1.028e-05
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        -2.0730      0.171    -12.131      0.000      -2.408      -1.738
+C(sex)[T.M]      -0.2282      0.283     -0.806      0.420      -0.783       0.326
+age_dec           0.4813      0.096      5.007      0.000       0.293       0.670
+quality          -0.2358      0.122     -1.937      0.053      -0.475       0.003
+income_rank_z     0.0098      0.133      0.074      0.941      -0.251       0.271
+=================================================================================
+Firth coefficients (log-odds, SE):
+  Intercept: -2.0454 (0.1690)
+  C(sex)[T.M]: -0.2170 (0.2792)
+  age_dec: 0.4763 (0.0951)
+  quality: -0.2402 (0.1202)
+  income_rank_z: 0.0093 (0.1318)
+
+=== Income vs alpha-band power India
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                 band_z   R-squared:                       0.053
+Model:                            OLS   Adj. R-squared:                  0.038
+Method:                 Least Squares   F-statistic:                     3.908
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):           3.56e-05
+Time:                        11:16:48   Log-Likelihood:                -894.28
+No. Observations:                 643   AIC:                             1811.
+Df Residuals:                     632   BIC:                             1860.
+Df Model:                          10                                         
+Covariance Type:                  HC3                                         
+==================================================================================================
+                                     coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------
+Intercept                          0.0236      0.087      0.272      0.786      -0.146       0.193
+C(sex)[T.M]                       -0.1680      0.080     -2.093      0.036      -0.325      -0.011
+C(researcher_cluster)[T.ARPA]     -0.0218      0.143     -0.152      0.879      -0.303       0.259
+C(researcher_cluster)[T.KAGU]      0.0081      0.139      0.058      0.954      -0.264       0.280
+C(researcher_cluster)[T.PORA]     -0.1853      0.110     -1.683      0.092      -0.401       0.030
+C(researcher_cluster)[T.SUAR]      0.2450      0.141      1.743      0.081      -0.031       0.521
+C(researcher_cluster)[T.VIDH]     -0.0155      0.123     -0.125      0.900      -0.257       0.226
+C(researcher_cluster)[T.other]     0.1027      0.358      0.287      0.774      -0.598       0.804
+income_z                           0.0476      0.041      1.172      0.241      -0.032       0.127
+age_dec                           -0.1376      0.030     -4.624      0.000      -0.196      -0.079
+quality                           -0.0348      0.045     -0.774      0.439      -0.123       0.053
+==============================================================================
+Omnibus:                       19.224   Durbin-Watson:                   1.934
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               17.466
+Skew:                           0.347   Prob(JB):                     0.000161
+Kurtosis:                       2.587   Cond. No.                         15.8
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+=== H3 IAF ~ age India
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                    iaf   R-squared:                       0.019
+Model:                            OLS   Adj. R-squared:                  0.004
+Method:                 Least Squares   F-statistic:                     1.392
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):              0.188
+Time:                        11:16:48   Log-Likelihood:                -783.18
+No. Observations:                 600   AIC:                             1586.
+Df Residuals:                     590   BIC:                             1630.
+Df Model:                           9                                         
+Covariance Type:                  HC3                                         
+==================================================================================================
+                                     coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------
+Intercept                         10.0754      0.087    116.085      0.000       9.905      10.246
+C(sex)[T.M]                       -0.1031      0.077     -1.333      0.183      -0.255       0.048
+C(researcher_cluster)[T.ARPA]      0.1126      0.149      0.758      0.448      -0.178       0.404
+C(researcher_cluster)[T.KAGU]      0.0496      0.124      0.399      0.690      -0.194       0.293
+C(researcher_cluster)[T.PORA]      0.0332      0.119      0.280      0.780      -0.199       0.266
+C(researcher_cluster)[T.SUAR]      0.0833      0.131      0.637      0.524      -0.173       0.340
+C(researcher_cluster)[T.VIDH]      0.0550      0.111      0.494      0.622      -0.163       0.274
+C(researcher_cluster)[T.other]     0.2550      0.286      0.891      0.373      -0.306       0.816
+age_dec                           -0.0851      0.030     -2.857      0.004      -0.144      -0.027
+quality                            0.0187      0.044      0.429      0.668      -0.067       0.104
+==============================================================================
+Omnibus:                       24.951   Durbin-Watson:                   1.961
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               28.197
+Skew:                           0.454   Prob(JB):                     7.54e-07
+Kurtosis:                       3.550   Cond. No.                         15.8
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+=== H4 exponent ~ age India
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               exponent   R-squared:                       0.035
+Model:                            OLS   Adj. R-squared:                  0.022
+Method:                 Least Squares   F-statistic:                     2.887
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):            0.00236
+Time:                        11:16:48   Log-Likelihood:                -283.16
+No. Observations:                 664   AIC:                             586.3
+Df Residuals:                     654   BIC:                             631.3
+Df Model:                           9                                         
+Covariance Type:                  HC3                                         
+==================================================================================================
+                                     coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------
+Intercept                          0.9996      0.033     30.608      0.000       0.936       1.064
+C(sex)[T.M]                        0.0176      0.030      0.583      0.560      -0.042       0.077
+C(researcher_cluster)[T.ARPA]     -0.0173      0.052     -0.332      0.740      -0.119       0.085
+C(researcher_cluster)[T.KAGU]      0.0393      0.054      0.723      0.470      -0.067       0.146
+C(researcher_cluster)[T.PORA]     -0.0741      0.044     -1.698      0.090      -0.160       0.011
+C(researcher_cluster)[T.SUAR]      0.0478      0.048      0.994      0.320      -0.047       0.142
+C(researcher_cluster)[T.VIDH]      0.0105      0.046      0.230      0.818      -0.079       0.100
+C(researcher_cluster)[T.other]     0.3135      0.146      2.142      0.032       0.027       0.600
+age_dec                            0.0038      0.011      0.343      0.732      -0.018       0.025
+quality                           -0.0533      0.014     -3.749      0.000      -0.081      -0.025
+==============================================================================
+Omnibus:                        3.529   Durbin-Watson:                   1.760
+Prob(Omnibus):                  0.171   Jarque-Bera (JB):                3.963
+Skew:                          -0.050   Prob(JB):                        0.138
+Kurtosis:                       3.365   Cond. No.                         16.2
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+=== H5 alpha power ~ age India
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             alpha_pw_z   R-squared:                       0.065
+Model:                            OLS   Adj. R-squared:                  0.051
+Method:                 Least Squares   F-statistic:                     4.908
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):           2.30e-06
+Time:                        11:16:48   Log-Likelihood:                -830.62
+No. Observations:                 600   AIC:                             1681.
+Df Residuals:                     590   BIC:                             1725.
+Df Model:                           9                                         
+Covariance Type:                  HC3                                         
+==================================================================================================
+                                     coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------
+Intercept                          0.0240      0.094      0.254      0.800      -0.161       0.209
+C(sex)[T.M]                       -0.1664      0.082     -2.034      0.042      -0.327      -0.006
+C(researcher_cluster)[T.ARPA]     -0.0690      0.140     -0.492      0.622      -0.343       0.206
+C(researcher_cluster)[T.KAGU]      0.0325      0.141      0.231      0.817      -0.244       0.309
+C(researcher_cluster)[T.PORA]     -0.2750      0.117     -2.356      0.018      -0.504      -0.046
+C(researcher_cluster)[T.SUAR]      0.2148      0.146      1.468      0.142      -0.072       0.502
+C(researcher_cluster)[T.VIDH]      0.0206      0.130      0.159      0.874      -0.233       0.274
+C(researcher_cluster)[T.other]    -0.0965      0.375     -0.257      0.797      -0.832       0.639
+age_dec                           -0.1433      0.030     -4.717      0.000      -0.203      -0.084
+quality                           -0.0530      0.044     -1.208      0.227      -0.139       0.033
+==============================================================================
+Omnibus:                       31.873   Durbin-Watson:                   2.045
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               18.864
+Skew:                           0.285   Prob(JB):                     8.01e-05
+Kurtosis:                       2.344   Cond. No.                         15.8
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+=== Alpha-band power (no peak required) ~ age India
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                 band_z   R-squared:                       0.051
+Model:                            OLS   Adj. R-squared:                  0.038
+Method:                 Least Squares   F-statistic:                     4.263
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):           2.16e-05
+Time:                        11:16:48   Log-Likelihood:                -924.12
+No. Observations:                 664   AIC:                             1868.
+Df Residuals:                     654   BIC:                             1913.
+Df Model:                           9                                         
+Covariance Type:                  HC3                                         
+==================================================================================================
+                                     coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------
+Intercept                          0.0085      0.086      0.099      0.921      -0.160       0.177
+C(sex)[T.M]                       -0.1476      0.077     -1.905      0.057      -0.300       0.004
+C(researcher_cluster)[T.ARPA]     -0.0396      0.138     -0.288      0.774      -0.309       0.230
+C(researcher_cluster)[T.KAGU]      0.0344      0.139      0.247      0.805      -0.239       0.307
+C(researcher_cluster)[T.PORA]     -0.1722      0.110     -1.572      0.116      -0.387       0.043
+C(researcher_cluster)[T.SUAR]      0.2376      0.137      1.734      0.083      -0.031       0.506
+C(researcher_cluster)[T.VIDH]     -0.0137      0.121     -0.114      0.910      -0.251       0.223
+C(researcher_cluster)[T.other]     0.1433      0.357      0.402      0.688      -0.556       0.842
+age_dec                           -0.1343      0.029     -4.580      0.000      -0.192      -0.077
+quality                           -0.0377      0.044     -0.848      0.397      -0.125       0.049
+==============================================================================
+Omnibus:                       19.618   Durbin-Watson:                   1.930
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               18.456
+Skew:                           0.360   Prob(JB):                     9.83e-05
+Kurtosis:                       2.615   Cond. No.                         16.2
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+=== H2 Tanzania (with quality; full model, sensitivity; confirmatory estimator: Firth)
+formula: absent ~ age_dec + C(sex) + quality + C(researcher_cluster) + C(montage_family)
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:                 absent   No. Observations:                  786
+Model:                          Logit   Df Residuals:                      768
+Method:                           MLE   Df Model:                           17
+Date:                Tue, 08 Dec 2026   Pseudo R-squ.:                 0.04457
+Time:                        11:16:48   Log-Likelihood:                -286.18
+converged:                       True   LL-Null:                       -299.53
+Covariance Type:            nonrobust   LLR p-value:                   0.06264
+=================================================================================================
+                                    coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------------------------
+Intercept                        -1.7193      0.322     -5.332      0.000      -2.351      -1.087
+C(sex)[T.M]                       0.0187      0.221      0.084      0.933      -0.415       0.452
+C(researcher_cluster)[T.CHMU]     0.0726      0.639      0.114      0.910      -1.179       1.324
+C(researcher_cluster)[T.ISMW]    -0.4028      0.612     -0.658      0.510      -1.602       0.797
+C(researcher_cluster)[T.JASI]    -0.5835      1.094     -0.533      0.594      -2.729       1.562
+C(researcher_cluster)[T.JOLA]    -0.5399      0.449     -1.202      0.229      -1.420       0.340
+C(researcher_cluster)[T.JOMO]    -0.2542      0.457     -0.557      0.578      -1.149       0.641
+C(researcher_cluster)[T.KESH]    -1.1263      0.602     -1.871      0.061      -2.306       0.054
+C(researcher_cluster)[T.LABE]    -0.6653      0.522     -1.274      0.203      -1.689       0.358
+C(researcher_cluster)[T.NEGA]     0.1064      0.447      0.238      0.812      -0.769       0.982
+C(researcher_cluster)[T.RARW]    -0.8965      0.524     -1.712      0.087      -1.923       0.130
+C(researcher_cluster)[T.THMA]    -2.0302      1.059     -1.917      0.055      -4.106       0.045
+C(researcher_cluster)[T.UPSA]     0.1732      0.421      0.411      0.681      -0.652       0.999
+C(researcher_cluster)[T.WIJU]     0.3573      0.419      0.853      0.394      -0.464       1.178
+C(montage_family)[T.Ta2]          0.3511      0.301      1.168      0.243      -0.238       0.940
+C(montage_family)[T.other]       -0.1572      0.286     -0.550      0.582      -0.718       0.403
+age_dec                           0.0884      0.070      1.256      0.209      -0.050       0.226
+quality                           0.1542      0.118      1.310      0.190      -0.076       0.385
+=================================================================================================
+Firth coefficients (log-odds, SE):
+  Intercept: -1.6769 (0.3171)
+  C(sex)[T.M]: 0.0198 (0.2153)
+  C(researcher_cluster)[T.CHMU]: 0.1278 (0.6206)
+  C(researcher_cluster)[T.ISMW]: -0.3275 (0.5893)
+  C(researcher_cluster)[T.JASI]: -0.2545 (0.9574)
+  C(researcher_cluster)[T.JOLA]: -0.5202 (0.4400)
+  C(researcher_cluster)[T.JOMO]: -0.2378 (0.4481)
+  C(researcher_cluster)[T.KESH]: -1.0435 (0.5761)
+  C(researcher_cluster)[T.LABE]: -0.6184 (0.5065)
+  C(researcher_cluster)[T.NEGA]: 0.1137 (0.4394)
+  C(researcher_cluster)[T.RARW]: -0.8442 (0.5075)
+  C(researcher_cluster)[T.THMA]: -1.6566 (0.8864)
+  C(researcher_cluster)[T.UPSA]: 0.1710 (0.4151)
+  C(researcher_cluster)[T.WIJU]: 0.3505 (0.4133)
+  C(montage_family)[T.Ta2]: 0.3559 (0.2931)
+  C(montage_family)[T.other]: -0.1404 (0.2777)
+  age_dec: 0.0869 (0.0685)
+  quality: 0.1421 (0.1137)
+
+=== H2 Tanzania (with quality; no researcher term; confirmatory estimator: Firth)
+formula: absent ~ age_dec + C(sex) + quality + C(montage_family)
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:                 absent   No. Observations:                  786
+Model:                          Logit   Df Residuals:                      780
+Method:                           MLE   Df Model:                            5
+Date:                Tue, 08 Dec 2026   Pseudo R-squ.:                0.008373
+Time:                        11:16:48   Log-Likelihood:                -297.02
+converged:                       True   LL-Null:                       -299.53
+Covariance Type:            nonrobust   LLR p-value:                    0.4140
+==============================================================================================
+                                 coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------------------
+Intercept                     -2.0219      0.176    -11.482      0.000      -2.367      -1.677
+C(sex)[T.M]                    0.0360      0.215      0.167      0.867      -0.385       0.457
+C(montage_family)[T.Ta2]       0.3161      0.283      1.117      0.264      -0.239       0.871
+C(montage_family)[T.other]    -0.1125      0.276     -0.407      0.684      -0.654       0.429
+age_dec                        0.0939      0.068      1.378      0.168      -0.040       0.227
+quality                        0.1234      0.116      1.061      0.289      -0.104       0.351
+==============================================================================================
+Firth coefficients (log-odds, SE):
+  Intercept: -2.0025 (0.1747)
+  C(sex)[T.M]: 0.0372 (0.2131)
+  C(montage_family)[T.Ta2]: 0.3291 (0.2803)
+  C(montage_family)[T.other]: -0.0970 (0.2732)
+  age_dec: 0.0941 (0.0675)
+  quality: 0.1139 (0.1145)
+
+=== H3 IAF ~ age Tanzania
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                    iaf   R-squared:                       0.054
+Model:                            OLS   Adj. R-squared:                  0.030
+Method:                 Least Squares   F-statistic:                     2.335
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):            0.00180
+Time:                        11:16:48   Log-Likelihood:                -1105.6
+No. Observations:                 676   AIC:                             2247.
+Df Residuals:                     658   BIC:                             2328.
+Df Model:                          17                                         
+Covariance Type:                  HC3                                         
+=================================================================================================
+                                    coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------------------------
+Intercept                        10.6165      0.163     65.177      0.000      10.297      10.936
+C(sex)[T.M]                      -0.3495      0.100     -3.486      0.000      -0.546      -0.153
+C(researcher_cluster)[T.CHMU]    -0.3318      0.295     -1.126      0.260      -0.909       0.246
+C(researcher_cluster)[T.ISMW]     0.0257      0.277      0.093      0.926      -0.517       0.568
+C(researcher_cluster)[T.JASI]    -0.6794      0.418     -1.625      0.104      -1.499       0.140
+C(researcher_cluster)[T.JOLA]    -0.1467      0.217     -0.676      0.499      -0.572       0.279
+C(researcher_cluster)[T.JOMO]    -0.4644      0.227     -2.048      0.041      -0.909      -0.020
+C(researcher_cluster)[T.KESH]    -0.3058      0.202     -1.511      0.131      -0.702       0.091
+C(researcher_cluster)[T.LABE]    -0.0316      0.240     -0.132      0.895      -0.501       0.438
+C(researcher_cluster)[T.NEGA]    -0.4480      0.268     -1.674      0.094      -0.972       0.076
+C(researcher_cluster)[T.RARW]    -0.2924      0.209     -1.398      0.162      -0.702       0.117
+C(researcher_cluster)[T.THMA]    -0.1663      0.279     -0.597      0.551      -0.713       0.380
+C(researcher_cluster)[T.UPSA]    -0.2461      0.221     -1.112      0.266      -0.680       0.188
+C(researcher_cluster)[T.WIJU]    -0.1151      0.249     -0.462      0.644      -0.604       0.374
+C(montage_family)[T.Ta2]         -0.1354      0.167     -0.813      0.416      -0.462       0.191
+C(montage_family)[T.other]       -0.0991      0.122     -0.812      0.417      -0.338       0.140
+age_dec                          -0.0970      0.032     -3.002      0.003      -0.160      -0.034
+quality                          -0.0038      0.048     -0.080      0.936      -0.098       0.090
+==============================================================================
+Omnibus:                       36.344   Durbin-Watson:                   2.061
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               41.724
+Skew:                           0.548   Prob(JB):                     8.70e-10
+Kurtosis:                       3.529   Cond. No.                         19.8
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+=== H4 exponent ~ age Tanzania
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               exponent   R-squared:                       0.117
+Model:                            OLS   Adj. R-squared:                  0.098
+Method:                 Least Squares   F-statistic:                     5.921
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):           6.21e-13
+Time:                        11:16:48   Log-Likelihood:                -294.47
+No. Observations:                 775   AIC:                             624.9
+Df Residuals:                     757   BIC:                             708.7
+Df Model:                          17                                         
+Covariance Type:                  HC3                                         
+=================================================================================================
+                                    coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------------------------
+Intercept                         1.0480      0.037     28.337      0.000       0.975       1.120
+C(sex)[T.M]                      -0.0339      0.026     -1.287      0.198      -0.086       0.018
+C(researcher_cluster)[T.CHMU]    -0.1260      0.088     -1.426      0.154      -0.299       0.047
+C(researcher_cluster)[T.ISMW]    -0.2238      0.077     -2.923      0.003      -0.374      -0.074
+C(researcher_cluster)[T.JASI]    -0.2299      0.107     -2.141      0.032      -0.440      -0.019
+C(researcher_cluster)[T.JOLA]    -0.0338      0.053     -0.635      0.525      -0.138       0.071
+C(researcher_cluster)[T.JOMO]    -0.1364      0.058     -2.363      0.018      -0.250      -0.023
+C(researcher_cluster)[T.KESH]    -0.0888      0.053     -1.681      0.093      -0.192       0.015
+C(researcher_cluster)[T.LABE]    -0.2173      0.058     -3.751      0.000      -0.331      -0.104
+C(researcher_cluster)[T.NEGA]    -0.2009      0.060     -3.367      0.001      -0.318      -0.084
+C(researcher_cluster)[T.RARW]    -0.0813      0.054     -1.517      0.129      -0.186       0.024
+C(researcher_cluster)[T.THMA]     0.0743      0.070      1.055      0.291      -0.064       0.212
+C(researcher_cluster)[T.UPSA]    -0.2198      0.053     -4.142      0.000      -0.324      -0.116
+C(researcher_cluster)[T.WIJU]    -0.2186      0.061     -3.582      0.000      -0.338      -0.099
+C(montage_family)[T.Ta2]         -0.1137      0.038     -3.021      0.003      -0.187      -0.040
+C(montage_family)[T.other]       -0.0680      0.034     -1.983      0.047      -0.135      -0.001
+age_dec                          -0.0426      0.009     -4.670      0.000      -0.061      -0.025
+quality                          -0.0501      0.014     -3.687      0.000      -0.077      -0.023
+==============================================================================
+Omnibus:                        4.580   Durbin-Watson:                   1.975
+Prob(Omnibus):                  0.101   Jarque-Bera (JB):                4.666
+Skew:                          -0.182   Prob(JB):                       0.0970
+Kurtosis:                       2.892   Cond. No.                         19.7
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+=== H5 alpha power ~ age Tanzania
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             alpha_pw_z   R-squared:                       0.064
+Model:                            OLS   Adj. R-squared:                  0.040
+Method:                 Least Squares   F-statistic:                     3.075
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):           3.09e-05
+Time:                        11:16:48   Log-Likelihood:                -936.35
+No. Observations:                 676   AIC:                             1909.
+Df Residuals:                     658   BIC:                             1990.
+Df Model:                          17                                         
+Covariance Type:                  HC3                                         
+=================================================================================================
+                                    coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------------------------
+Intercept                         0.2075      0.121      1.721      0.085      -0.029       0.444
+C(sex)[T.M]                       0.1902      0.078      2.453      0.014       0.038       0.342
+C(researcher_cluster)[T.CHMU]    -0.7852      0.201     -3.909      0.000      -1.179      -0.391
+C(researcher_cluster)[T.ISMW]    -0.4469      0.217     -2.060      0.039      -0.872      -0.022
+C(researcher_cluster)[T.JASI]    -0.4121      0.425     -0.970      0.332      -1.244       0.420
+C(researcher_cluster)[T.JOLA]    -0.2528      0.164     -1.540      0.124      -0.574       0.069
+C(researcher_cluster)[T.JOMO]    -0.1990      0.176     -1.130      0.259      -0.544       0.146
+C(researcher_cluster)[T.KESH]    -0.1502      0.168     -0.892      0.372      -0.480       0.180
+C(researcher_cluster)[T.LABE]    -0.3911      0.167     -2.341      0.019      -0.719      -0.064
+C(researcher_cluster)[T.NEGA]    -0.2799      0.188     -1.493      0.136      -0.647       0.088
+C(researcher_cluster)[T.RARW]    -0.3447      0.159     -2.162      0.031      -0.657      -0.032
+C(researcher_cluster)[T.THMA]    -0.0722      0.199     -0.363      0.717      -0.463       0.318
+C(researcher_cluster)[T.UPSA]    -0.2082      0.180     -1.159      0.246      -0.560       0.144
+C(researcher_cluster)[T.WIJU]    -0.4096      0.161     -2.537      0.011      -0.726      -0.093
+C(montage_family)[T.Ta2]         -0.2099      0.109     -1.930      0.054      -0.423       0.003
+C(montage_family)[T.other]        0.1053      0.101      1.038      0.299      -0.094       0.304
+age_dec                          -0.0896      0.026     -3.497      0.000      -0.140      -0.039
+quality                          -0.0805      0.042     -1.940      0.052      -0.162       0.001
+==============================================================================
+Omnibus:                       43.529   Durbin-Watson:                   2.033
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               32.122
+Skew:                           0.431   Prob(JB):                     1.06e-07
+Kurtosis:                       2.371   Cond. No.                         19.8
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+=== Alpha-band power (no peak required) ~ age Tanzania
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                 band_z   R-squared:                       0.063
+Model:                            OLS   Adj. R-squared:                  0.042
+Method:                 Least Squares   F-statistic:                     3.381
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):           4.83e-06
+Time:                        11:16:48   Log-Likelihood:                -1073.9
+No. Observations:                 775   AIC:                             2184.
+Df Residuals:                     757   BIC:                             2268.
+Df Model:                          17                                         
+Covariance Type:                  HC3                                         
+=================================================================================================
+                                    coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------------------------
+Intercept                         0.2399      0.121      1.990      0.047       0.004       0.476
+C(sex)[T.M]                       0.0175      0.072      0.245      0.806      -0.123       0.158
+C(researcher_cluster)[T.CHMU]    -0.5883      0.186     -3.160      0.002      -0.953      -0.223
+C(researcher_cluster)[T.ISMW]    -0.3345      0.209     -1.601      0.109      -0.744       0.075
+C(researcher_cluster)[T.JASI]    -0.4902      0.320     -1.532      0.126      -1.117       0.137
+C(researcher_cluster)[T.JOLA]    -0.0931      0.154     -0.606      0.545      -0.394       0.208
+C(researcher_cluster)[T.JOMO]    -0.2073      0.163     -1.269      0.204      -0.527       0.113
+C(researcher_cluster)[T.KESH]     0.0543      0.161      0.338      0.736      -0.261       0.370
+C(researcher_cluster)[T.LABE]    -0.3017      0.157     -1.922      0.055      -0.609       0.006
+C(researcher_cluster)[T.NEGA]    -0.2941      0.187     -1.571      0.116      -0.661       0.073
+C(researcher_cluster)[T.RARW]    -0.1456      0.157     -0.928      0.354      -0.453       0.162
+C(researcher_cluster)[T.THMA]     0.1079      0.194      0.556      0.578      -0.272       0.488
+C(researcher_cluster)[T.UPSA]    -0.3974      0.164     -2.422      0.015      -0.719      -0.076
+C(researcher_cluster)[T.WIJU]    -0.4560      0.160     -2.857      0.004      -0.769      -0.143
+C(montage_family)[T.Ta2]         -0.2374      0.099     -2.402      0.016      -0.431      -0.044
+C(montage_family)[T.other]        0.0890      0.096      0.926      0.354      -0.099       0.277
+age_dec                          -0.0716      0.023     -3.105      0.002      -0.117      -0.026
+quality                          -0.0964      0.037     -2.582      0.010      -0.170      -0.023
+==============================================================================
+Omnibus:                       25.433   Durbin-Watson:                   1.996
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               26.186
+Skew:                           0.426   Prob(JB):                     2.06e-06
+Kurtosis:                       2.706   Cond. No.                         19.7
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

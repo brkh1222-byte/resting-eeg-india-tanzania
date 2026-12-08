@@ -126,3 +126,4 @@ No DOI you supplied was wrong. All eleven missing DOIs were found except Holm 19
 |---|---|---|
 | firth1993 | Crossref (by DOI) | OK. Biometrika 80(1):27-38, 1993. Crossref writes the author in capitals ("DAVID FIRTH"); normalised. Not indexed in Europe PMC. Cited for the penalised logistic regression used in H2. |
 | peduzzi1996 | Crossref (by DOI) | OK. J Clin Epidemiol 49(12):1373-1379, Dec 1996; authors Peduzzi, Concato, Kemper, Holford, Feinstein. Europe PMC search by DOI returned nothing, so no PMID is given. Cited for the 10 events-per-parameter rule of the H2 fallback. |
+| newcombe1998 | Crossref (bibliographic search, 2026-12-08) | OK. Statistics in Medicine 17(8):873-890, 30 Apr 1998; author Newcombe; DOI 10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I. Cited for the interval of the difference of two proportions in the exploratory site comparison (src/exploratory.py). |
