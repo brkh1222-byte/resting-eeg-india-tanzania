@@ -140,8 +140,18 @@ def h1_presence(g, site):
                 lo > cfg.PRESENCE_BAR)
 
 
-def h2_absence(g, site, quality=True):
+def h2_absence(g, site, quality=True, income_missing="indicator"):
     """Logistic model for a missing peak. Returns (rows, table text).
+
+    Missing income (India; prereg section 4.7: "income missing -> excluded from H2b and
+    from the income estimate in the H2 model only"). income_missing chooses how:
+      "indicator" (primary): participants without income stay in the model; their
+        income rank is set to 0 and an indicator income_missing = 1 is added, so the
+        income odds ratio is estimated from participants with income only.
+      "complete_case": participants without income are dropped from the whole model
+        (what the first real run of 2026-12-08 did by mistake; kept as sensitivity).
+      "drop_term": no income term, everyone with sex and quality (sensitivity).
+    Only "indicator" rows can be confirmatory; the others are labelled sensitivity.
 
     cfg.H2_ESTIMATOR chooses which fit is confirmatory: ordinary maximum likelihood
     ("ml", draft) or Firth's penalised likelihood ("firth"). The other one is reported
@@ -156,9 +166,19 @@ def h2_absence(g, site, quality=True):
     for the decision is labelled as a sensitivity analysis.
     """
     import patsy
-    income = site == "India"
-    d = g.dropna(subset=["sex"] + (["quality"] if quality else []) + (["income_rank_z"] if income else []))
-    extra = " + income_rank_z" if income else ""
+    india = site == "India"
+    income = india and income_missing != "drop_term"
+    d = g.dropna(subset=["sex"] + (["quality"] if quality else [])).copy()
+    extra = ""
+    if income and income_missing == "complete_case":
+        d = d.dropna(subset=["income_rank_z"])
+        extra = " + income_rank_z"
+    elif income:
+        d["income_missing"] = d["income_rank_z"].isna().astype(int)
+        d["income_rank_z"] = d["income_rank_z"].fillna(0.0)
+        extra = " + income_rank_z" + (" + income_missing" if d["income_missing"].any() else "")
+    variant = {"indicator": "", "complete_case": "complete cases for income",
+               "drop_term": "no income term"}[income_missing] if india else ""
     f_full = "absent ~ " + covariates(site, d, quality) + extra
     f_red = "absent ~ " + covariates(site, d, quality, researcher=False) + extra
     n_params = patsy.dmatrices(f_full, d, return_type="dataframe")[1].shape[1] - 1
@@ -166,11 +186,15 @@ def h2_absence(g, site, quality=True):
     epp = n_events / max(n_params, 1)
     use_reduced = (epp < cfg.H2_MIN_EVENTS_PER_PARAM) and f_red != f_full
     note = f"{int(d['absent'].sum())} absent of {len(d)}; {epp:.1f} events per parameter (full model)"
+    if income and income_missing == "indicator" and "income_missing" in d:
+        note += f"; {int(d['income_missing'].sum())} without income kept via a missing-income indicator"
     rows, tables = [], []
     for f, tag, confirmatory in [(f_full, "full model", not use_reduced),
                                  (f_red, "no researcher term", use_reduced)]:
         if tag == "no researcher term" and f_red == f_full:
             continue
+        if variant:
+            tag, confirmatory = f"{variant}, {tag}", False
         r, t = _h2_fit(d, f, site, quality, income, note, confirmatory, tag)
         rows += r
         tables.append(t)
@@ -361,6 +385,11 @@ def analyse(df: pd.DataFrame, quality: bool = True) -> tuple[pd.DataFrame, list[
         r, t = h2_absence(g, site, quality)
         rows += r
         tables.append(t)
+        if site == "India":
+            for variant in ("complete_case", "drop_term"):
+                r, t = h2_absence(g, site, quality, income_missing=variant)
+                rows += r
+                tables.append(t)
         if site == "India" and "alpha_band_flat" in g:
             r, t = h2b_band_power(g, site, quality)
             rows.append(r)

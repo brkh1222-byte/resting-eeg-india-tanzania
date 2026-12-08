@@ -1,12 +1,58 @@
 === H2 India (with quality; full model, sensitivity; confirmatory estimator: Firth)
+formula: absent ~ age_dec + C(sex) + quality + C(researcher_cluster) + income_rank_z + income_missing
+ML fit failed
+Firth coefficients (log-odds, SE):
+  Intercept: -2.0942 (0.3014)
+  C(sex)[T.M]: -0.2125 (0.2772)
+  C(researcher_cluster)[T.ARPA]: -0.1849 (0.5670)
+  C(researcher_cluster)[T.KAGU]: 0.0731 (0.4695)
+  C(researcher_cluster)[T.PORA]: 0.3332 (0.3702)
+  C(researcher_cluster)[T.SUAR]: 0.2195 (0.4367)
+  C(researcher_cluster)[T.VIDH]: -0.1111 (0.4302)
+  C(researcher_cluster)[T.other]: 0.1273 (1.6156)
+  age_dec: 0.4560 (0.0940)
+  quality: -0.2297 (0.1193)
+  income_rank_z: 0.0045 (0.1338)
+  income_missing: -1.2167 (1.4751)
+
+=== H2 India (with quality; no researcher term; confirmatory estimator: Firth)
+formula: absent ~ age_dec + C(sex) + quality + income_rank_z + income_missing
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:                 absent   No. Observations:                  671
+Model:                          Logit   Df Residuals:                      665
+Method:                           MLE   Df Model:                            5
+Date:                Wed, 09 Dec 2026   Pseudo R-squ.:                 0.07612
+Time:                        00:35:09   Log-Likelihood:                -199.29
+converged:                      False   LL-Null:                       -215.70
+Covariance Type:            nonrobust   LLR p-value:                 4.055e-06
+==================================================================================
+                     coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------
+Intercept         -2.0730      0.171    -12.131      0.000      -2.408      -1.738
+C(sex)[T.M]       -0.2282      0.283     -0.806      0.420      -0.783       0.326
+age_dec            0.4813      0.096      5.007      0.000       0.293       0.670
+quality           -0.2358      0.122     -1.937      0.053      -0.475       0.003
+income_rank_z      0.0098      0.133      0.074      0.941      -0.251       0.271
+income_missing   -19.9781   1.74e+04     -0.001      0.999   -3.42e+04    3.41e+04
+==================================================================================
+Firth coefficients (log-odds, SE):
+  Intercept: -2.0450 (0.1686)
+  C(sex)[T.M]: -0.2180 (0.2779)
+  age_dec: 0.4756 (0.0945)
+  quality: -0.2398 (0.1199)
+  income_rank_z: 0.0094 (0.1318)
+  income_missing: -1.1926 (1.4930)
+
+=== H2 India (with quality; complete cases for income, full model, sensitivity; confirmatory estimator: Firth)
 formula: absent ~ age_dec + C(sex) + quality + C(researcher_cluster) + income_rank_z
                            Logit Regression Results                           
 ==============================================================================
 Dep. Variable:                 absent   No. Observations:                  650
 Model:                          Logit   Df Residuals:                      639
 Method:                           MLE   Df Model:                           10
-Date:                Tue, 08 Dec 2026   Pseudo R-squ.:                 0.07328
-Time:                        11:16:48   Log-Likelihood:                -197.85
+Date:                Wed, 09 Dec 2026   Pseudo R-squ.:                 0.07328
+Time:                        00:35:09   Log-Likelihood:                -197.85
 converged:                      False   LL-Null:                       -213.49
 Covariance Type:            nonrobust   LLR p-value:                 0.0005258
 ==================================================================================================
@@ -37,15 +83,15 @@ Firth coefficients (log-odds, SE):
   quality: -0.2302 (0.1196)
   income_rank_z: 0.0045 (0.1338)
 
-=== H2 India (with quality; no researcher term; confirmatory estimator: Firth)
+=== H2 India (with quality; complete cases for income, no researcher term, sensitivity; confirmatory estimator: Firth)
 formula: absent ~ age_dec + C(sex) + quality + income_rank_z
                            Logit Regression Results                           
 ==============================================================================
 Dep. Variable:                 absent   No. Observations:                  650
 Model:                          Logit   Df Residuals:                      645
 Method:                           MLE   Df Model:                            4
-Date:                Tue, 08 Dec 2026   Pseudo R-squ.:                 0.06655
-Time:                        11:16:48   Log-Likelihood:                -199.29
+Date:                Wed, 09 Dec 2026   Pseudo R-squ.:                 0.06655
+Time:                        00:35:09   Log-Likelihood:                -199.29
 converged:                       True   LL-Null:                       -213.49
 Covariance Type:            nonrobust   LLR p-value:                 1.028e-05
 =================================================================================
@@ -64,14 +110,54 @@ Firth coefficients (log-odds, SE):
   quality: -0.2402 (0.1202)
   income_rank_z: 0.0093 (0.1318)
 
+=== H2 India (with quality; no income term, full model, sensitivity; confirmatory estimator: Firth)
+formula: absent ~ age_dec + C(sex) + quality + C(researcher_cluster)
+ML fit failed
+Firth coefficients (log-odds, SE):
+  Intercept: -2.1117 (0.3014)
+  C(sex)[T.M]: -0.2334 (0.2752)
+  C(researcher_cluster)[T.ARPA]: -0.2002 (0.5697)
+  C(researcher_cluster)[T.KAGU]: 0.0680 (0.4685)
+  C(researcher_cluster)[T.PORA]: 0.3336 (0.3715)
+  C(researcher_cluster)[T.SUAR]: 0.1894 (0.4324)
+  C(researcher_cluster)[T.VIDH]: -0.1160 (0.4296)
+  C(researcher_cluster)[T.other]: 0.1567 (1.6182)
+  age_dec: 0.4662 (0.0939)
+  quality: -0.2269 (0.1205)
+
+=== H2 India (with quality; no income term, no researcher term, sensitivity; confirmatory estimator: Firth)
+formula: absent ~ age_dec + C(sex) + quality
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:                 absent   No. Observations:                  671
+Model:                          Logit   Df Residuals:                      667
+Method:                           MLE   Df Model:                            3
+Date:                Wed, 09 Dec 2026   Pseudo R-squ.:                 0.06941
+Time:                        00:35:09   Log-Likelihood:                -200.73
+converged:                       True   LL-Null:                       -215.70
+Covariance Type:            nonrobust   LLR p-value:                 1.419e-06
+===============================================================================
+                  coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------
+Intercept      -2.0929      0.170    -12.316      0.000      -2.426      -1.760
+C(sex)[T.M]    -0.2453      0.278     -0.882      0.378      -0.790       0.300
+age_dec         0.4908      0.095      5.153      0.000       0.304       0.677
+quality        -0.2340      0.122     -1.914      0.056      -0.474       0.006
+===============================================================================
+Firth coefficients (log-odds, SE):
+  Intercept: -2.0716 (0.1685)
+  C(sex)[T.M]: -0.2341 (0.2750)
+  age_dec: 0.4867 (0.0944)
+  quality: -0.2384 (0.1209)
+
 === Income vs alpha-band power India
                             OLS Regression Results                            
 ==============================================================================
 Dep. Variable:                 band_z   R-squared:                       0.053
 Model:                            OLS   Adj. R-squared:                  0.038
 Method:                 Least Squares   F-statistic:                     3.908
-Date:                Tue, 08 Dec 2026   Prob (F-statistic):           3.56e-05
-Time:                        11:16:48   Log-Likelihood:                -894.28
+Date:                Wed, 09 Dec 2026   Prob (F-statistic):           3.56e-05
+Time:                        00:35:09   Log-Likelihood:                -894.28
 No. Observations:                 643   AIC:                             1811.
 Df Residuals:                     632   BIC:                             1860.
 Df Model:                          10                                         
@@ -106,8 +192,8 @@ Notes:
 Dep. Variable:                    iaf   R-squared:                       0.019
 Model:                            OLS   Adj. R-squared:                  0.004
 Method:                 Least Squares   F-statistic:                     1.392
-Date:                Tue, 08 Dec 2026   Prob (F-statistic):              0.188
-Time:                        11:16:48   Log-Likelihood:                -783.18
+Date:                Wed, 09 Dec 2026   Prob (F-statistic):              0.188
+Time:                        00:35:09   Log-Likelihood:                -783.18
 No. Observations:                 600   AIC:                             1586.
 Df Residuals:                     590   BIC:                             1630.
 Df Model:                           9                                         
@@ -141,8 +227,8 @@ Notes:
 Dep. Variable:               exponent   R-squared:                       0.035
 Model:                            OLS   Adj. R-squared:                  0.022
 Method:                 Least Squares   F-statistic:                     2.887
-Date:                Tue, 08 Dec 2026   Prob (F-statistic):            0.00236
-Time:                        11:16:48   Log-Likelihood:                -283.16
+Date:                Wed, 09 Dec 2026   Prob (F-statistic):            0.00236
+Time:                        00:35:09   Log-Likelihood:                -283.16
 No. Observations:                 664   AIC:                             586.3
 Df Residuals:                     654   BIC:                             631.3
 Df Model:                           9                                         
@@ -176,8 +262,8 @@ Notes:
 Dep. Variable:             alpha_pw_z   R-squared:                       0.065
 Model:                            OLS   Adj. R-squared:                  0.051
 Method:                 Least Squares   F-statistic:                     4.908
-Date:                Tue, 08 Dec 2026   Prob (F-statistic):           2.30e-06
-Time:                        11:16:48   Log-Likelihood:                -830.62
+Date:                Wed, 09 Dec 2026   Prob (F-statistic):           2.30e-06
+Time:                        00:35:09   Log-Likelihood:                -830.62
 No. Observations:                 600   AIC:                             1681.
 Df Residuals:                     590   BIC:                             1725.
 Df Model:                           9                                         
@@ -211,8 +297,8 @@ Notes:
 Dep. Variable:                 band_z   R-squared:                       0.051
 Model:                            OLS   Adj. R-squared:                  0.038
 Method:                 Least Squares   F-statistic:                     4.263
-Date:                Tue, 08 Dec 2026   Prob (F-statistic):           2.16e-05
-Time:                        11:16:48   Log-Likelihood:                -924.12
+Date:                Wed, 09 Dec 2026   Prob (F-statistic):           2.16e-05
+Time:                        00:35:10   Log-Likelihood:                -924.12
 No. Observations:                 664   AIC:                             1868.
 Df Residuals:                     654   BIC:                             1913.
 Df Model:                           9                                         
@@ -247,8 +333,8 @@ formula: absent ~ age_dec + C(sex) + quality + C(researcher_cluster) + C(montage
 Dep. Variable:                 absent   No. Observations:                  786
 Model:                          Logit   Df Residuals:                      768
 Method:                           MLE   Df Model:                           17
-Date:                Tue, 08 Dec 2026   Pseudo R-squ.:                 0.04457
-Time:                        11:16:48   Log-Likelihood:                -286.18
+Date:                Wed, 09 Dec 2026   Pseudo R-squ.:                 0.04457
+Time:                        00:35:10   Log-Likelihood:                -286.18
 converged:                       True   LL-Null:                       -299.53
 Covariance Type:            nonrobust   LLR p-value:                   0.06264
 =================================================================================================
@@ -300,8 +386,8 @@ formula: absent ~ age_dec + C(sex) + quality + C(montage_family)
 Dep. Variable:                 absent   No. Observations:                  786
 Model:                          Logit   Df Residuals:                      780
 Method:                           MLE   Df Model:                            5
-Date:                Tue, 08 Dec 2026   Pseudo R-squ.:                0.008373
-Time:                        11:16:48   Log-Likelihood:                -297.02
+Date:                Wed, 09 Dec 2026   Pseudo R-squ.:                0.008373
+Time:                        00:35:10   Log-Likelihood:                -297.02
 converged:                       True   LL-Null:                       -299.53
 Covariance Type:            nonrobust   LLR p-value:                    0.4140
 ==============================================================================================
@@ -328,8 +414,8 @@ Firth coefficients (log-odds, SE):
 Dep. Variable:                    iaf   R-squared:                       0.054
 Model:                            OLS   Adj. R-squared:                  0.030
 Method:                 Least Squares   F-statistic:                     2.335
-Date:                Tue, 08 Dec 2026   Prob (F-statistic):            0.00180
-Time:                        11:16:48   Log-Likelihood:                -1105.6
+Date:                Wed, 09 Dec 2026   Prob (F-statistic):            0.00180
+Time:                        00:35:10   Log-Likelihood:                -1105.6
 No. Observations:                 676   AIC:                             2247.
 Df Residuals:                     658   BIC:                             2328.
 Df Model:                          17                                         
@@ -371,8 +457,8 @@ Notes:
 Dep. Variable:               exponent   R-squared:                       0.117
 Model:                            OLS   Adj. R-squared:                  0.098
 Method:                 Least Squares   F-statistic:                     5.921
-Date:                Tue, 08 Dec 2026   Prob (F-statistic):           6.21e-13
-Time:                        11:16:48   Log-Likelihood:                -294.47
+Date:                Wed, 09 Dec 2026   Prob (F-statistic):           6.21e-13
+Time:                        00:35:10   Log-Likelihood:                -294.47
 No. Observations:                 775   AIC:                             624.9
 Df Residuals:                     757   BIC:                             708.7
 Df Model:                          17                                         
@@ -414,8 +500,8 @@ Notes:
 Dep. Variable:             alpha_pw_z   R-squared:                       0.064
 Model:                            OLS   Adj. R-squared:                  0.040
 Method:                 Least Squares   F-statistic:                     3.075
-Date:                Tue, 08 Dec 2026   Prob (F-statistic):           3.09e-05
-Time:                        11:16:48   Log-Likelihood:                -936.35
+Date:                Wed, 09 Dec 2026   Prob (F-statistic):           3.09e-05
+Time:                        00:35:10   Log-Likelihood:                -936.35
 No. Observations:                 676   AIC:                             1909.
 Df Residuals:                     658   BIC:                             1990.
 Df Model:                          17                                         
@@ -457,8 +543,8 @@ Notes:
 Dep. Variable:                 band_z   R-squared:                       0.063
 Model:                            OLS   Adj. R-squared:                  0.042
 Method:                 Least Squares   F-statistic:                     3.381
-Date:                Tue, 08 Dec 2026   Prob (F-statistic):           4.83e-06
-Time:                        11:16:48   Log-Likelihood:                -1073.9
+Date:                Wed, 09 Dec 2026   Prob (F-statistic):           4.83e-06
+Time:                        00:35:10   Log-Likelihood:                -1073.9
 No. Observations:                 775   AIC:                             2184.
 Df Residuals:                     757   BIC:                             2268.
 Df Model:                          17                                         

@@ -34,10 +34,10 @@ Spectra: 2,911 written, 0 failed (results/run_logs/psd.log); fit failures 0 (res
 | Test | India | Tanzania | Supported after Holm? |
 |---|---|---|---|
 | H1 presence, % [95% Wilson CI] | 90.3 [87.8, 92.3], n = 680; p_Holm = 5.5e-12 | 87.3 [84.8, 89.4], n = 786; p_Holm = 1.0e-6 | yes / yes |
-| H2a quality OR per SD [95% CI], Firth | 0.79 [0.62, 1.00], raw p = .046, p_Holm = .27, n = 650 | 1.12 [0.90, 1.40], p = .32, p_Holm = 1, n = 786 | no / no |
+| H2a quality OR per SD [95% CI], Firth | 0.787 [0.622, 0.995], raw p = .046, p_Holm = .27, n = 671 (corrected 2026-12-09; first run n = 650: 0.787 [0.622, 0.995]) | 1.12 [0.90, 1.40], p = .32, p_Holm = 1, n = 786 | no / no |
 | H2b income slope on alpha-band power, SD per SD [90% CI] | 0.048 [−0.019, 0.114], TOST p = .099, p_Holm = .49, n = 643 | — | no (not equivalent: inconclusive) |
 | Income OR for a missing peak [90% CI], Firth, estimate only | 1.01 [0.81, 1.25] (p column = TOST p against 0.80–1.25, .052) | — | — |
-| H2 model used | no researcher term (C3 fallback): 66 absent of 650, 6.6 events per parameter in the full model | no researcher term (C3 fallback): 100 absent of 786, 5.9 per parameter | — |
+| H2 model used | no researcher term (C3 fallback): 66 absent of 671, 6.0 events per parameter in the full model (first run: 650, 6.6) | no researcher term (C3 fallback): 100 absent of 786, 5.9 per parameter | — |
 | H3 IAF slope, Hz/decade [95% CI] | −0.085 [−0.144, −0.027], n = 600, p_Holm = .030 | −0.097 [−0.160, −0.034], n = 676, p_Holm = .021 | yes / yes |
 | H4 exponent slope, /decade [95% CI] | 0.004 [−0.018, 0.025], n = 664, p_Holm = 1 | −0.043 [−0.061, −0.025], n = 775, p_Holm = 2.7e-5 | no / yes |
 | H5 alpha power slope, SD/decade [90% CI] | −0.143 [−0.193, −0.093], TOST p = .92 | −0.090 [−0.132, −0.047], TOST p = .34 | no / no (not equivalent; both estimates negative) |
@@ -71,6 +71,14 @@ Notes:
 - Theta peak present: India 11.6% [9.4, 14.2], Tanzania 15.0% [12.7, 17.7].
 - Eyes-closed blink rate: median 0.23 / 0.00 per min; > 5 per min in 6.0% / 4.9%.
 - Under-18 Indian participants: not run (excluded upstream by src/metadata.py; the derived tables hold adults only).
+
+## Correction after review (2026-12-09)
+- An independent review of the draft found that `models.h2_absence` dropped participants without income from the whole Indian H2 model (n = 650). prereg §4.7 excludes them from the income estimate only. Fixed: the confirmatory model keeps them with a missing-income indicator (n = 671; 21 without income; the 22nd also lacks sex). The first-run version ("complete cases for income") and a version without the income term are reported as sensitivity rows in confirmatory.csv. Results: confirmatory OR 0.787 [0.622, 0.995], p = .0455, p_Holm = .27; complete cases 0.787 [0.622, 0.995]; no income term 0.788 [0.622, 0.999]. No decision changed. The first-run tables are in git at commit 58694a8.
+- Other post-review numbers (all from `models.load()`, 2026-12-09):
+  - H4 quality coefficient: India −0.053 [−0.081, −0.025]; Tanzania −0.050 [−0.077, −0.023] (model_tables.txt). Correlation of quality with exponent among good fits: −0.13 in both sites. The quality composite loads on share kept +0.87/+0.82, interpolated share −0.88/−0.84, log line noise −0.86/−0.81, EQ +0.40/+0.35, CQ +0.18/+0.27.
+  - Raw 7–12 Hz peak slope on the H3 sample (alpha present, good fit; post hoc, HC3): India −0.114 [−0.173, −0.055] (n = 600); Tanzania −0.109 [−0.160, −0.057] (n = 676). The pre-registered raw slope over all usable recordings is −0.166 / −0.056.
+  - Presence at the fixed 0.25 threshold across the other settings: India 80.3–96.0%, Tanzania 81.7–96.1% (spec_curve.csv).
+  - Figure 2 examples: clear peak from Tanzania (fit error 0.069); weak peak from India (0.079); no peak from Tanzania (highest R², fit error 0.042).
 
 ## Deviations from the pre-registration
 - None in the analysis. Cosmetic: figure layouts (fig5, fig6) changed after the run; src/exploratory.py written after the registration for the section 9 analyses, which the plan names but did not code.

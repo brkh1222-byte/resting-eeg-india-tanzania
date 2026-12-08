@@ -253,3 +253,24 @@ def test_h2_falls_back_to_no_researcher_term_when_events_are_few():
     rows, _ = M.h2_absence(d, "India")
     assert not any("full model" in r["test"] for r in rows)
     assert any("no researcher term" in r["test"] for r in rows)
+
+
+def test_h2_keeps_participants_without_income():
+    """prereg 4.7: missing income excludes a participant from the income estimate only.
+    The confirmatory H2a model keeps them (missing-income indicator); the complete-case
+    and no-income-term versions are sensitivity rows."""
+    rng = np.random.default_rng(5)
+    n = 600
+    d = pd.DataFrame({"age_dec": rng.normal(0, 1.4, n), "sex": rng.choice(["F", "M"], n),
+                      "quality": rng.normal(size=n), "researcher_cluster": rng.choice(list("ABC"), n),
+                      "income_rank_z": rng.normal(size=n)})
+    d.loc[:39, "income_rank_z"] = np.nan
+    d["absent"] = (rng.random(n) < 0.3).astype(int)
+    rows, _ = M.h2_absence(d, "India")
+    conf = [r for r in rows if r["test"] == "H2a quality -> absence"]
+    assert len(conf) == 1 and conf[0]["n"] == n
+    rows_cc, _ = M.h2_absence(d, "India", income_missing="complete_case")
+    assert all("sensitivity" in r["test"] for r in rows_cc)
+    assert {r["n"] for r in rows_cc} == {n - 40}
+    rows_nt, _ = M.h2_absence(d, "India", income_missing="drop_term")
+    assert all("sensitivity" in r["test"] and "Income" not in r["test"] for r in rows_nt)

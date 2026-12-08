@@ -120,3 +120,11 @@ After that: `sh run_all.sh` (several hours).
 - The numbers are in `paper/notes.md` and the results and discussion are in `paper/main.tex`. Newcombe (1998) was added to the references and checked on Crossref.
 - Not run: the under-18 description (minors are excluded upstream).
 - Still the researcher's: authors, AI-use statement, funding, competing interests, Zenodo DOI, whether the identifier prefix really marks the field researcher, compiling the LaTeX, and reading the drafted results and discussion.
+
+## 9 Dec 2026: paper compiled, independent review, one correction
+- The paper compiles with tectonic (`cd paper && tectonic -X compile main.tex`): 20 pages, no undefined references, no overfull lines. The PDF is not tracked.
+- An independent review agent checked every real-data number in the paper against `results/`. There were no arithmetic errors. It found:
+  - a coding error, now fixed: the Indian H2 model dropped the 21 participants without income from the whole model, but prereg §4.7 drops them from the income estimate only. They are now kept with a missing-income indicator (n = 671). No decision changed. The old version is a sensitivity row, and the paper reports the correction.
+  - an overstated robustness sentence; an unsupported claim about power for H2b; wording that implied change over time in cross-sectional data; and items the plan asked for that the paper did not report (mean-Welch presence, IAF near the band edges, the H4 quality coefficient, the SG null rate, ordinal income, the under-18 omission). All are fixed.
+  - that the raw-peak vs specparam comparison mixed samples. On the same sample the two slopes agree, so the Discussion now says so.
+- New result worth the researcher's attention: in H4, better recording quality goes with a slightly lower exponent in both sites. That is the opposite of the simulated noise-floor effect. It is reported, not explained.
