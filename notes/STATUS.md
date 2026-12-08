@@ -128,3 +128,8 @@ After that: `sh run_all.sh` (several hours).
   - an overstated robustness sentence; an unsupported claim about power for H2b; wording that implied change over time in cross-sectional data; and items the plan asked for that the paper did not report (mean-Welch presence, IAF near the band edges, the H4 quality coefficient, the SG null rate, ordinal income, the under-18 omission). All are fixed.
   - that the raw-peak vs specparam comparison mixed samples. On the same sample the two slopes agree, so the Discussion now says so.
 - New result worth the researcher's attention: in H4, better recording quality goes with a slightly lower exponent in both sites. That is the opposite of the simulated noise-floor effect. It is reported, not explained.
+
+## 2026-12-09: formatted for bioRxiv
+- main.tex now has line numbers, a running head, author, affiliation and correspondence placeholders, keywords, and a fuller Ethics statement (approval numbers verified in notes/citation_check.md).
+- Added paper/biorxiv_abstract.txt (plain-text abstract for the form) and paper/biorxiv_checklist.md (what the researcher must fill in, and the choices to make on the form).
+- The bioRxiv pages could not be read by an automated agent, so the researcher should check the checklist against the live form.

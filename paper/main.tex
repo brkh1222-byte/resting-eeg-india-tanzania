@@ -2,6 +2,8 @@
 % Real-data results come from the run of 8 December 2026 after the pre-registration
 % (tag prereg-v1). Every number in this file is listed with its source in
 % paper/notes.md. Compile: tectonic -X compile main.tex (or pdflatex/bibtex/pdflatex x2)
+% Formatted for bioRxiv: one self-contained PDF with embedded figures and tables,
+% line numbers, and the statements bioRxiv asks for. See paper/biorxiv_checklist.md.
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -13,17 +15,29 @@
 \usepackage{xcolor}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
+\usepackage[switch]{lineno}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\small\textit{Alpha in resting EEG from India and Tanzania}}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}}
 
 % Placeholder for anything that needs the real data or a decision by the researcher.
 \newcommand{\TBD}[1]{\textcolor{red}{[TBD: #1]}}
 
 \title{Is alpha really missing? A pre-registered spectral parameterization of resting EEG
 in adults from India and Tanzania, with a simulation test of the detection method}
-\author{[AUTHORS --- TBD]}
-\date{Draft of 9 December 2026}
+\author{[AUTHORS --- TBD]\\[4pt]
+\small \TBD{affiliations, one per author}\\
+\small Correspondence: \TBD{corresponding author and e-mail}}
+\date{Preprint, 9 December 2026}
 
 \begin{document}
 \maketitle
+\thispagestyle{plain}
+\linenumbers
 
 \begin{abstract}
 \noindent
@@ -56,6 +70,10 @@ threshold (69--99\% across 324 analysis versions), so ``alpha is present'' means
 or more. In this dataset that is the case for most adults in both countries. Differences between the two
 sites are described as differences in environment, recording context and data quality,
 not as traits of any population.
+
+\medskip\noindent\textbf{Keywords:} alpha rhythm; resting-state EEG; spectral
+parameterization; aperiodic activity; individual alpha frequency; pre-registration;
+India; Tanzania
 \end{abstract}
 
 % ---------------------------------------------------------------------------
@@ -996,8 +1014,14 @@ version 1.0.0, CC0 \citep{openneuro_ds007358}. All code, the pre-registration, t
 simulation outputs and the derived tables are in the project repository
 (\url{https://github.com/brkh1222-byte/resting-eeg-india-tanzania}). \TBD{archive DOI.}
 
-\paragraph{Ethics.} This is a secondary analysis of de-identified, openly licensed data.
-Consent and ethical approvals of the original study are reported by \citet{vianney2025}.
+\paragraph{Ethics.} This is a secondary analysis of de-identified, openly licensed (CC0)
+data; no new data were collected and no participant was contacted. In the original study
+all participants gave written informed consent, and the procedures were approved by the
+IFMR Institutional Ethics Committee (IFMR-IHEC/SL/0001/2023; registry
+EC/NEW/INST/2023/3887) in India and by the Kibong'oto Infectious Diseases
+Hospital--NM-AIST--Centre for Educational Development in Health, Arusha, ethics committee
+(KNCHREC00006/09/2023) in Tanzania \citep{vianney2025}. \TBD{state whether the authors'
+institution required review of this secondary analysis.}
 
 \paragraph{Software.} Python 3.12; MNE-Python 1.10.1 \citep{gramfort2013}; fooof 1.1.1
 \citep{donoghue2020}; SciPy 1.15.3 \citep{virtanen2020}; statsmodels 0.14.5
