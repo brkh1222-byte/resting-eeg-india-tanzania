@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Is alpha really missing? Code, pre-registration and results for a spectral parameterization of resting EEG from India and Tanzania"
+authors:
+  - family-names: Jadamba
+    given-names: Berkh
+    affiliation: Independent researcher
+    email: berkh@hologemma.com
+license: MIT
+repository-code: "https://github.com/brkh1222-byte/resting-eeg-india-tanzania"
+keywords:
+  - EEG
+  - alpha rhythm
+  - spectral parameterization
+  - pre-registration

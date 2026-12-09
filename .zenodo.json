@@ -1,0 +1,15 @@
+{
+  "title": "Is alpha really missing? Code, pre-registration and results for a spectral parameterization of resting EEG from India and Tanzania",
+  "upload_type": "software",
+  "description": "<p>Research compendium for the preprint <em>Is alpha really missing? A pre-registered spectral parameterization of resting EEG in adults from India and Tanzania, with a simulation test of the detection method</em>.</p><p>It contains the analysis and simulation code, automated tests, the pre-registration (registered 8 December 2026, tag prereg-v1), the derived results tables, the figures and the LaTeX source of the manuscript. The EEG recordings are not included; they are public as OpenNeuro ds007358 (CC0).</p><p>Licences: code under MIT; paper, pre-registration, notes, results and figures under CC BY 4.0 (see LICENSE).</p><p>An AI assistant (Claude, Anthropic) wrote the code and drafted the manuscript under the author's direction; see the paper's AI-use statement.</p>",
+  "creators": [
+    {"name": "Jadamba, Berkh", "affiliation": "Independent researcher"}
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": ["EEG", "alpha rhythm", "spectral parameterization", "specparam", "aperiodic activity", "individual alpha frequency", "pre-registration", "India", "Tanzania"],
+  "related_identifiers": [
+    {"identifier": "10.18112/openneuro.ds007358.v1.0.0", "relation": "isDerivedFrom", "scheme": "doi", "resource_type": "dataset"},
+    {"identifier": "10.1523/ENEURO.0006-25.2025", "relation": "references", "scheme": "doi", "resource_type": "publication-article"}
+  ]
+}

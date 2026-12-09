@@ -10,12 +10,11 @@ Download ds007358 → pre-register → MNE preprocessing → Welch PSD → specp
 
 ## Status
 
-🟡 Nov 2026: pipeline written and tested on simulated data; paper drafted up to the real-data results. The pre-registration is a draft awaiting the researcher's review and commit, and the spectral analysis of the real recordings is locked until then (`src/prereg_guard.py`).
+🟢 Dec 2026: pre-registration registered (commit `65d86f8`, tag `prereg-v1`), real-data analysis run, and the preprint is ready for bioRxiv.
 
-- Simulation validation: [notes/simulation_validation.md](notes/simulation_validation.md)
-- Review of the draft pre-registration: [notes/prereg_review.md](notes/prereg_review.md)
-- Novelty check: [notes/novelty.md](notes/novelty.md) · Status log: [notes/STATUS.md](notes/STATUS.md)
-- Paper draft: [paper/main.tex](paper/main.tex)
+- Paper: [paper/main.tex](paper/main.tex). Build it with `cd paper && tectonic -X compile main.tex`. Every number and its source is in [paper/notes.md](paper/notes.md).
+- Pre-registration: [preregistration/prereg.md](preregistration/prereg.md)
+- Simulation validation: [notes/simulation_validation.md](notes/simulation_validation.md) · Status log: [notes/STATUS.md](notes/STATUS.md)
 
 ## Run order
 
@@ -32,3 +31,12 @@ sh run_all.sh                           # psd -> fit_specparam -> models -> robu
 ## Data credit
 
 Vianney et al. (2025), *eNeuro*, doi:10.1523/ENEURO.0006-25.2025; OpenNeuro ds007358 (CC0).
+
+## Citation and licence
+
+Cite the archived version on Zenodo (DOI on the release page) or use GitHub's "Cite this repository" button ([CITATION.cff](CITATION.cff)).
+
+Code is under the MIT licence ([LICENSE](LICENSE)). The paper, pre-registration, notes, results and figures are under CC BY 4.0 ([LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt)).
+
+The work was done with an AI assistant (Claude, Anthropic) under the author's direction; see the AI-use statement in the paper.
+
