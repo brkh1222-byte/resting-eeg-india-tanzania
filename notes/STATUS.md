@@ -138,3 +138,4 @@ After that: `sh run_all.sh` (several hours).
 - Zenodo (2026-12-09): release v1.0.0 archived as doi:10.5281/zenodo.24991021 (concept DOI 10.5281/zenodo.24991020, which covers all versions). The DOI is now in the paper and the README. No TBD items remain in main.tex.
 - Release v1.0.1 (2026-12-09): archived as doi:10.5281/zenodo.24991075, under the same concept DOI 10.5281/zenodo.24991020. It matches the PDF for bioRxiv.
 - Final wording check before bioRxiv (2026-12-09): Holm 'at or below 5%'; null-calibration claim conditioned on the simulation noise model; Discussion opener no longer implies alpha is never missing; 'validation' removed from author contributions; reference check names DataCite too. PDF rebuilt and committed.
+- Style pass (2026-12-09, user request): colons in running text rewritten as plain sentences; result headings now 'Presence of an alpha peak (H1)' etc. No em dashes anywhere. Numbers unchanged (checked by script).

@@ -50,13 +50,13 @@ participants in India and 1,000 in Tanzania (OpenNeuro ds007358) with spectral
 parameterization (specparam). The analysis plan was written before any spectrum of the
 real recordings was computed. Before running it, we tested the full pipeline on simulated
 recordings with known ground truth at the headset's 128~Hz sampling rate.
-\textbf{Simulation results:} with common settings (minimum peak height 0.1 $\log_{10}$
+In the simulations, with common settings (minimum peak height 0.1 $\log_{10}$
 units), specparam reported an alpha peak in 73--83\% of simulated recordings that contained
 no alpha, at every recording length from 30 to 180~s. Requiring a fitted peak height of at
 least 0.25 reduced this to 4\% for 60~s recordings and to 0\% for longer ones, while peaks
 of true height 0.3 or more were still found in 98--100\% of recordings; weaker peaks could
 not be separated from chance.
-\textbf{Real-data results:} with the pre-registered rule, an alpha peak was present in
+In the real data, with the pre-registered rule, an alpha peak was present in
 90.3\% (95\% CI 87.8--92.3) of 680 usable Indian and 87.3\% (84.8--89.4) of 786 usable
 Tanzanian eyes-closed recordings, above the pre-registered bar of 80\% in both sites.
 Recording quality did not clearly predict a missing peak, and in India the test of
@@ -83,11 +83,11 @@ India; Tanzania
 The alpha rhythm, an oscillation of about 8--12~Hz that is strongest over posterior scalp
 when the eyes are closed, is the most prominent feature of the resting human EEG
 \citep{klimesch1999}. It is easiest to see in the power spectrum, which shows how much of
-the signal's power falls at each frequency: alpha appears as a bump on top of a smooth
+the signal's power falls at each frequency. Alpha appears as a bump on top of a smooth
 background that falls off as frequency rises. Two of its properties change across adulthood. The individual alpha
 frequency (IAF) slows in older age \citep{klimesch1999,cesnaite2023,merkin2023}. The
 aperiodic background of the spectrum, which falls off roughly as $1/f^{\chi}$, becomes
-flatter: the exponent $\chi$ is lower in older than in younger adults
+flatter, which means that the exponent $\chi$ is lower in older than in younger adults
 \citep{voytek2015,donoghue2020}.
 
 Almost all of this knowledge comes from samples in Western, educated, industrialised, rich
@@ -147,8 +147,7 @@ real recordings was computed.
 A detection method can only answer the first question if its own error rates are known. A
 peak-finding algorithm applied to a noisy spectrum will sometimes report a peak where
 there is none, and miss one that is there, and both errors depend on how long the
-recording is and on the settings used. We therefore begin with a simulation study: we
-generate recordings with a known aperiodic background and a known alpha peak (or none), at
+recording is and on the settings used. We therefore begin with a simulation study, in which we generate recordings with a known aperiodic background and a known alpha peak (or none), at
 the headset's sampling rate and at the recording lengths in the dataset, and pass them
 through exactly the code used for the real data. Put simply, we first check how often the
 method is fooled, and only then use it. We report the simulation results
@@ -167,7 +166,7 @@ interpret them as traits of any population.
 
 We use OpenNeuro dataset ds007358, version 1.0.0, released on 4 February 2026 under a CC0
 licence \citep{openneuro_ds007358}. It holds recordings from 2,000 participants, 1,000 in
-India and 1,000 in Tanzania, in three conditions: eyes closed, eyes open, and a Raven's
+India and 1,000 in Tanzania, in three conditions, namely eyes closed, eyes open, and a Raven's
 matrices task. We use the first two. The participant table gives the site, an age group
 (the exact age is not released), an income bin, a mental-health score and sex. There is no
 education variable. How the 2,000 were drawn from the full cohort is not documented.
@@ -220,8 +219,7 @@ Mean absolute fit error $\leq 0.10$ (for H2b and H3--H5) & 673 & 775 \\
 \end{tabular}
 \end{table}
 
-The usable Indian sample is younger than the Tanzanian one: 305 of 680 Indian participants
-(45\%) are aged 18--24, against 151 of 786 (19\%) in Tanzania, and only one Indian
+The usable Indian sample is younger than the Tanzanian one, with 305 of 680 Indian participants (45\%) aged 18--24, against 151 of 786 (19\%) in Tanzania, and only one Indian
 participant is 65 or older, against 62 in Tanzania. Income is analysed in India only. In
 Tanzania it is missing or in the lowest bin for almost all participants. Among the 680
 usable Indian participants, income is missing for 22, and 436 of the remaining 658 fall in
@@ -242,7 +240,7 @@ amendments. Every spectrum file of the real data was written after that commit. 
 plan first means that the analysis choices could not be tuned to make the results look a
 particular way.
 
-A review of the first run found one coding error: participants without income were dropped
+A review of the first run found one coding error. Participants without income were dropped
 from the whole H2 model in India (21 people), whereas the plan excludes them only from the
 income estimate. The corrected confirmatory model keeps them with a missing-income
 indicator; the first-run version is reported as a sensitivity analysis. The correction
@@ -255,8 +253,7 @@ Section~\ref{sec:simresults}, which uses no real data.
 
 Five changes to the first draft of
 the plan were made before the plan was fixed, items (i), (ii), (iii) and (v) in response
-to the simulation study and item (iv) in response to an internal review of the draft: (i)
-alpha counts as present only if the fitted peak height is at least 0.25 (the draft counted
+to the simulation study and item (iv) in response to an internal review of the draft. The changes were as follows. (i) Alpha counts as present only if the fitted peak height is at least 0.25 (the draft counted
 any returned peak, which said ``present'' in about three of four recordings without
 alpha); (ii) the fit-quality rule for the age models is a ceiling on the mean absolute fit
 error instead of a floor on $R^2$, which depends on the exponent; (iii) the income
@@ -311,7 +308,7 @@ In usable eyes-closed recordings the median amount of clean data was 176~s in In
 at O1 and O2 was at its maximum throughout the recording in 89\% (India) and 96\%
 (Tanzania) of them.
 
-For each recording we computed five quality measures: mean EQ and mean CQ at O1 and O2,
+For each recording we computed five quality measures, namely mean EQ and mean CQ at O1 and O2,
 the share of epochs kept, the share of interpolated samples, and a 50~Hz line-noise ratio
 (power at 48--52~Hz divided by power at 40--45~Hz in the unfiltered signal). The quality
 composite is the first principal component of these five measures after standardisation,
@@ -322,7 +319,7 @@ words, it combines the five measures into a single quality score per recording.
 
 For each accepted epoch we computed a Hann-windowed periodogram and took the median across
 epochs at each frequency, a variant of Welch's method \citep{welch1967} that resists
-leftover artefacts: with the median, a few bad epochs cannot dominate the spectrum. The primary spectrum is the mean of the O1 and O2 spectra. The median
+leftover artefacts, because with the median a few bad epochs cannot dominate the spectrum. The primary spectrum is the mean of the O1 and O2 spectra. The median
 is not rescaled to the mean, so the aperiodic offset is about 0.16 $\log_{10}$ units lower
 than with a mean-based estimate. This does not affect the exponent or peak heights.
 
@@ -334,14 +331,14 @@ line, $b - \chi \log_{10} f$ with offset $b$ and exponent $\chi$ (``fixed'' mode
 to six Gaussian peaks. Peak widths were limited to 1--8~Hz, the minimum peak height was 0.1
 $\log_{10}$ units above the aperiodic fit, and the peak threshold was 2 standard deviations.
 The same settings were used for every recording, so that exponents are comparable
-within this dataset. They are not comparable with laboratory values: in our simulations,
+within this dataset. They are not comparable with laboratory values, because in our simulations
 broadband sensor noise flattened the fitted exponent and a low-pass filter inside the fit
 range steepened it, and neither is known for this headset.
 
 Outcome measures were defined as follows. Alpha is \emph{present} if the tallest fitted
 peak with a centre frequency of 7--14~Hz has a fitted height of at least 0.25 $\log_{10}$
 units above the aperiodic fit, that is, at least about 1.8 times the background power. The
-threshold comes from the simulation study (Section~\ref{sec:simresults}): weaker peaks
+threshold comes from the simulation study (Section~\ref{sec:simresults}), which showed that weaker peaks
 cannot be separated from chance with 1--3 minutes of data at this resolution. ``Absent''
 therefore means that no sustained alpha peak was detectable, not that alpha is missing.
 Because spectra are medians across epochs, alpha that is present only part of the time
@@ -356,7 +353,7 @@ eyes closed minus eyes open, with each condition fitted separately and the windo
 on the eyes-closed IAF, or on 10.5~Hz if there is no eyes-closed peak.
 
 As a second opinion on presence we used a simpler detector adapted from the approach of
-\citet{corcoran2018}: the $\log_{10}$ spectrum is smoothed with a Savitzky--Golay filter
+\citet{corcoran2018}. The $\log_{10}$ spectrum is smoothed with a Savitzky--Golay filter
 \citep{savitzky1964} (11 bins, order 5), and a local maximum in 7--14~Hz counts as a peak if
 it rises above a straight-line fit of log power on log frequency (fitted to the
 unsmoothed 2--40~Hz spectrum, alpha band included) by more than both 0.05 $\log_{10}$ units
@@ -388,13 +385,12 @@ spectra even when the fit is perfect (Section~\ref{sec:simresults}), so such a f
 select on the H4 outcome. H1, H2a and V1 use all usable recordings whatever the fit
 quality, so that poor fits cannot be removed from the ``absent'' group. The two ``no
 meaningful effect'' hypotheses (H2b, H5) are tested with two one-sided tests for
-equivalence \citep[TOST;][]{lakens2017}. An equivalence test turns the usual question
-around: it asks not whether an effect differs from zero, but whether it is small enough to
+equivalence \citep[TOST;][]{lakens2017}. An equivalence test turns the usual question around. It asks not whether an effect differs from zero, but whether it is small enough to
 ignore. Here an effect counts as negligible when its 90\% interval lies entirely within the
 pre-registered bounds (Table~\ref{tab:hyp}). The eleven confirmatory tests (H1, H2a, H3, H4 and H5 in
 each site, and H2b in India) are corrected with Holm's method \citep{holm1979}, which
 raises the bar for each test so that the chance of any false positive across all eleven
-stays at or below 5\%: one-sided
+stays at or below 5\%. One-sided
 $p$-values (H1, H3, H4) are doubled, the TOST $p$-value is used for H2b and H5, and a
 hypothesis is supported only if its own decision rule holds and its Holm-adjusted $p$ is
 below .05. A confirmatory model that cannot be estimated counts as not supported.
@@ -406,7 +402,7 @@ Many analysis choices are defensible, so we also checked how much the answers de
 them. We report (i) a specification curve \citep{simonsohn2020}, which repeats the analysis
 under every combination of a set of reasonable choices, over 324 versions of the analysis
 per site (three regions, three fit ranges, two aperiodic modes, six thresholds on the
-fitted peak height from 0.15 to 0.40, and three fit-error ceilings: 0.10, 0.15 and none);
+fitted peak height from 0.15 to 0.40, and three fit-error ceilings of 0.10, 0.15 and none);
 (ii) refits leaving out each field-researcher group in turn;
 (iii) the raw 7--12~Hz maximum used by \citet{vianney2025} next to the specparam IAF;
 (iv) agreement between specparam and the second detector (Cohen's $\kappa$); (v) a null
@@ -433,7 +429,7 @@ whose power spectrum follows the model that specparam assumes:
 with offset $b$, exponent $\chi$, and an alpha peak of height $h$ (in $\log_{10}$ units
 above the background), centre $f_\alpha$ and width $s$. Setting $h = 0$ gives a recording
 with no alpha. Two channels, standing for O1 and O2, share 70\% of their variance. Each
-simulated recording then passes through the same functions as the real data: the 1--45~Hz
+simulated recording then passes through the same functions as the real data, namely the 1--45~Hz
 filter, epoching and rejection, the median periodogram, and the specparam fit with the
 primary settings. Because the truth is known, we can count how often a peak is reported
 when none exists (a false ``present''), how often a true peak is missed (a false
@@ -445,7 +441,7 @@ four exponents (0.5, 1.0, 1.5, 2.0), eight alpha heights (0, 0.05, 0.1, 0.15, 0.
 recordings have at least 60~s and a median of 166--176~s), with 40 recordings per cell. In
 every recording the alpha centre was drawn from 8--12~Hz, its width $s$ from 0.6--1.5~Hz
 and the offset from 0.5--1.5. Experiments B to J change one condition at a time (80
-recordings per cell): 50~Hz line noise, a white sensor-noise floor, a low-pass filter
+recordings per cell), testing in turn 50~Hz line noise, a white sensor-noise floor, a low-pass filter
 inside the fit range, alpha at the edges of the 7--14~Hz window, intermittent alpha, other
 peaks without alpha, 256~Hz sampling, artefact bursts with flagged samples, and the fit
 ranges and aperiodic modes of the robustness grid. Experiment K (200 recordings per cell,
@@ -453,7 +449,7 @@ exponent drawn from 0.5--2.0) compares alternative presence rules on the same re
 A proportion estimated from 80 recordings has a standard error of at most 5.6 percentage
 points, from 160 at most 4, and from 200 at most 3.5.
 
-Finally, we simulated a whole study: two sites of 400 participants each, with planted age
+Finally, we simulated a whole study with two sites of 400 participants each, with planted age
 slopes for IAF ($-0.12$~Hz per decade) and the exponent ($-0.06$ per decade), no age effect
 on alpha height, no income effect, 8\% of participants with no alpha, a sensor-noise floor
 that varies with a latent quality variable, eyes-open recordings with reduced alpha, and
@@ -500,12 +496,10 @@ returned a peak in 7--14~Hz in 73--75\% of simulated recordings that contained n
 recording length and did not depend on the exponent (65--88\% across the 16 combinations
 of exponent and length, 40 recordings each). An independent set of recordings (experiment
 K) gave 83\%, 78\% and 74\% at 60, 120 and 180~s. In other words, with these settings the
-method was fooled about three times in four. True peaks were almost never missed: a
-peak of height 0.2 or more was found in every recording, and a peak of height 0.1 in 91\%
+method was fooled about three times in four. True peaks were almost never missed. A peak of height 0.2 or more was found in every recording, and a peak of height 0.1 in 91\%
 of 60~s recordings and 99\% of longer ones.
 
-The reason is that a spectrum estimated from a few minutes of data is never perfectly
-smooth: it scatters randomly around its true shape. With 0.25~Hz bins and 1--3 minutes of
+The reason is that a spectrum estimated from a few minutes of data is never perfectly smooth and scatters randomly around its true shape. With 0.25~Hz bins and 1--3 minutes of
 data, the median fit error was 0.069 $\log_{10}$ units at 60~s, 0.049 at 120~s and 0.040 at
 180~s. The 7--14~Hz window contains 29 bins, so a bump of 0.1 somewhere in the window is
 common by chance. The false peaks were small (median fitted height 0.13). Of them, 28\% had
@@ -566,16 +560,15 @@ cannot tell them apart from random bumps. The registered plan adopts the 0.25 ru
 
 \begin{table}[ht]
 \centering
-\caption{Alternative presence rules (experiment K; 200 recordings per cell). False
-``present'': share of no-alpha recordings with a reported peak at 60 / 120 / 180~s.
-Detection: share of recordings with a true peak of the given height in which it is
+\caption{Alternative presence rules (experiment K; 200 recordings per cell). False ``present'' is the share of no-alpha recordings with a reported peak at 60 / 120 / 180~s.
+Detection is the share of recordings with a true peak of the given height in which it is
 reported, pooled over lengths (three values are for 60 / 120 / 180~s).}
 \label{tab:simrules}
 \begin{tabular}{p{0.34\linewidth}p{0.17\linewidth}p{0.17\linewidth}p{0.17\linewidth}}
 \toprule
 Rule & False ``present'' & Detects 0.2 & Detects 0.3 \\
 \midrule
-Drafted: minimum height 0.10, threshold 2~SD & 83 / 78 / 74\% & 100\% & 100\% \\
+Drafted rule (minimum height 0.10, threshold 2~SD) & 83 / 78 / 74\% & 100\% & 100\% \\
 Peak threshold 3~SD & 24 / 23 / 22\% & 94\% & 100\% \\
 Minimum height 0.20 & 82 / 29 / 3\% & 100\% & 100\% \\
 Minimum height 0.25 & 60 / 3 / 0\% & 86\% & 100\% \\
@@ -597,7 +590,7 @@ true exponents and lengths. The standard deviation of its error was 0.055 at 60~
 mean absolute error of IAF was 0.36~Hz at 60~s, 0.27~Hz at 120~s and 0.24~Hz at 180~s; for
 height 0.5 it was 0.25, 0.19 and 0.19~Hz. Errors above 1~Hz occurred in 1\% or fewer of
 recordings for heights of 0.5 or more, but in 3--8\% for height 0.2, where the tallest peak
-in the window is sometimes a chance peak. Small peaks were overestimated: for true heights
+in the window is sometimes a chance peak. Small peaks were overestimated. For true heights
 of 0.2--0.3 the fitted height was 0.02--0.08 too high at 60~s or more. Results at 256~Hz
 did not differ from those at 128~Hz.
 
@@ -686,7 +679,7 @@ exponent up to three times more variable, and the 3--30~Hz range raised the fals
 \label{sec:sample}
 
 All 1,466 usable eyes-closed recordings (and 1,445 eyes-open ones) gave a spectrum and a
-fit; none failed. Table~\ref{tab:desc} summarises the samples. Fits were close: the median
+fit; none failed. Table~\ref{tab:desc} summarises the samples. Fits were close. The median
 mean absolute fit error was 0.056 (India) and 0.059 (Tanzania) $\log_{10}$ units, and 7
 and 11 fits exceeded the ceiling of 0.10. By contrast, 92 Indian and 174 Tanzanian fits had
 $R^2 < 0.90$. These are mostly flat spectra (median exponent 0.46 and 0.42, against 1.06
@@ -723,16 +716,16 @@ Median fitted height of the tallest alpha peak & 0.88 & 0.83 \\
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/fig2_examples}
-\caption{Example spectra and fits, chosen as extremes as pre-registered: the recording
+\caption{Example spectra and fits, chosen as extremes as pre-registered. They are the recording
 with the largest alpha peak (left), the one with the smallest peak that still meets the
 presence rule (middle) and the recording without a peak with the highest $R^2$ (right),
-chosen across both sites (left and right: Tanzania; middle: India). They are not typical. The middle fit has $R^2 = 0.68$ although it follows the spectrum closely: the
-spectrum is flat, so there is little variance to explain. The right spectrum has a small
+chosen across both sites (Tanzania for left and right, India for middle). They are not typical. The middle fit has $R^2 = 0.68$ although it follows the spectrum closely, because the
+spectrum is flat and there is little variance to explain. The right spectrum has a small
 alpha bump below the 0.25 threshold.}
 \label{fig:examples}
 \end{figure}
 
-\subsection{H1: presence of an alpha peak}
+\subsection{Presence of an alpha peak (H1)}
 
 An alpha peak met the pre-registered rule in 614 of 680 Indian recordings (90.3\%, 95\%
 Wilson CI 87.8--92.3) and in 686 of 786 Tanzanian recordings (87.3\%, 84.8--89.4). Both
@@ -755,16 +748,16 @@ the rate falls to 78.8\% and 74.3\%.
 \includegraphics[width=0.6\linewidth]{figures/fig3_threshold}
 \caption{Share of usable eyes-closed recordings with an alpha peak against the minimum
 fitted peak height. The vertical line marks the pre-registered threshold of 0.25.
-Reference lines: the pre-registered bar of 80\% and the rates reported by
+Reference lines show the pre-registered bar of 80\% and the rates reported by
 \citet{corcoran2018} and \citet{bhavnani2022}, which used other detectors and samples.}
 \label{fig:threshold}
 \end{figure}
 
-\subsection{H2: recording quality, income and missing peaks}
+\subsection{Recording quality, income and missing peaks (H2)}
 
-Missing peaks were few: 66 of the 671 Indian and 100 of the 786 Tanzanian participants in
+Missing peaks were few. They occurred in 66 of the 671 Indian and 100 of the 786 Tanzanian participants in
 the models. With 6.0 and 5.9 missing peaks per model parameter, fewer than 10, the
-pre-registered fallback applied: the confirmatory models omit the field-researcher term
+pre-registered fallback applied, so the confirmatory models omit the field-researcher term
 \citep{peduzzi1996}, and the full models are reported as sensitivity analyses. Estimates
 are from Firth's penalised logistic regression \citep{firth1993}.
 
@@ -781,8 +774,7 @@ without income (the first-run version) or leaving out the income term gave 0.79
 \emph{H2b.} In India, alpha-band power above the aperiodic background was 0.048 SD higher
 per SD of income rank (90\% CI $-0.019$ to $0.114$). The interval extends beyond the
 equivalence bound of $+0.10$, so equivalence is not shown (TOST $p = .099$,
-$p_{\mathrm{Holm}} = .49$). The result is inconclusive, not a sign of an income effect:
-the estimate is small and its interval includes zero. The odds ratio of income for a
+$p_{\mathrm{Holm}} = .49$). The result is inconclusive, not a sign of an income effect, because the estimate is small and its interval includes zero. The odds ratio of income for a
 missing peak, reported as an estimate only, was 1.01 (90\% CI 0.81--1.25).
 
 \begin{figure}[ht]
@@ -794,11 +786,11 @@ the field-researcher term (pre-registered fallback).}
 \label{fig:forest}
 \end{figure}
 
-\subsection{H3--H5: age}
+\subsection{Age (H3--H5)}
 
 Table~\ref{tab:age} gives the age slopes and Figure~\ref{fig:age} the means by age group.
 
-\emph{H3.} IAF was lower in older participants in both sites: by 0.085~Hz per decade in
+\emph{H3.} IAF was lower in older participants in both sites, by 0.085~Hz per decade in
 India (95\% CI 0.027--0.144) and 0.097~Hz in Tanzania (0.034--0.160). Both survive Holm's
 correction; H3 is supported. No Indian and 19 Tanzanian IAF estimates lie within 0.5~Hz
 of an edge of the 7--14~Hz window, where simulated frequency estimates are less accurate.
@@ -810,13 +802,13 @@ sample is young (7.4\% aged 55 or older, against 18.3\% in Tanzania), and the In
 are flat up to the fifties (Figure~\ref{fig:age}); the interval still excludes a slope
 as steep as the Tanzanian one. The quality coefficient in the H4 models, which the plan
 asks to be reported, was negative in both sites ($-0.053$ per SD, 95\% CI $-0.081$ to
-$-0.025$, in India; $-0.050$, $-0.077$ to $-0.023$, in Tanzania): recordings of better
+$-0.025$, in India; $-0.050$, $-0.077$ to $-0.023$, in Tanzania), meaning that recordings of better
 quality had slightly flatter spectra. This is the opposite of the noise-floor effect in
 the simulations, so some other feature of poorer recordings, such as added low-frequency
 artefact, must outweigh it; we did not test which.
 
 \emph{H5.} Alpha power above the aperiodic background, in participants with a peak, was
-lower in older participants: by 0.14 SD per decade in India (90\% CI 0.09--0.19) and 0.09
+lower in older participants, by 0.14 SD per decade in India (90\% CI 0.09--0.19) and 0.09
 SD in Tanzania (0.05--0.13). Neither interval lies within $\pm0.10$ SD, so the planned
 claim of no meaningful change is not supported. The alpha-band power measure, which does not require a peak, gives similar
 slopes ($-0.13$ and $-0.07$ SD per decade), so the decline is not only a result of
@@ -825,8 +817,7 @@ selecting people with a detected peak.
 \begin{table}[ht]
 \centering
 \caption{Age slopes per decade (OLS with HC3 standard errors; covariates sex, recording
-quality, field-researcher group and, in Tanzania, layout family). H3 and H4: 95\% CI; H5:
-90\% CI. Source: \texttt{results/confirmatory.csv}.}
+quality, field-researcher group and, in Tanzania, layout family). Intervals are 95\% for H3 and H4 and 90\% for H5. Source: \texttt{results/confirmatory.csv}.}
 \label{tab:age}
 \begin{tabular}{llrrrl}
 \toprule
@@ -846,23 +837,21 @@ H5 alpha power (SD) & India & 600 & $-0.143$ & $-0.193$, $-0.093$ & not equivale
 \centering
 \includegraphics[width=\linewidth]{figures/fig5_age}
 \caption{IAF, aperiodic exponent and alpha power above the aperiodic background by age
-group (means with 95\% CI; groups with at least 10 people). IAF and alpha power: recordings
-with a peak. Unadjusted means; the slopes in Table~\ref{tab:age} are adjusted.}
+group (means with 95\% CI; groups with at least 10 people). IAF and alpha power use recordings with a peak only. Unadjusted means; the slopes in Table~\ref{tab:age} are adjusted.}
 \label{fig:age}
 \end{figure}
 
-\subsection{V1: reactivity}
+\subsection{Reactivity (V1)}
 
 Alpha was stronger with the eyes closed than with the eyes open in 95.2\% of Indian (95\%
 CI 93.3--96.6, $n = 670$) and 94.3\% of Tanzanian participants (92.4--95.7, $n = 752$).
-The validity check passes in both sites: what the pipeline calls alpha behaves like alpha.
+The validity check passes in both sites, so what the pipeline calls alpha behaves like alpha.
 
 \subsection{Robustness}
 
 Figure~\ref{fig:speccurve} shows the 324 analysis versions per site. The presence rate
 ranged from 69.9\% to 99.4\% in India and from 68.8\% to 99.3\% in Tanzania. The height
-threshold contributes most of this range, but channel region and fit-quality rule matter
-too: at the pre-registered threshold the rate still spans 80.3--96.0\% and 81.7--96.1\%, so
+threshold contributes most of this range, but channel region and fit-quality rule matter too. At the pre-registered threshold the rate still spans 80.3--96.0\% and 81.7--96.1\%, so
 every version is above 80\%. The IAF slope was negative in every version in both
 sites. The exponent slope was negative in every Tanzanian version ($-0.065$ to $-0.004$)
 and centred on zero in India ($-0.017$ to $0.013$). The 18 Tanzanian versions near zero
@@ -892,8 +881,8 @@ including recordings without a peak, whose raw maximum is not an alpha frequency
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.8\linewidth]{figures/fig6_spec_curve}
-\caption{Specification curve: presence rate, IAF slope and exponent slope in each of the
-324 analysis versions per site, sorted. Dotted line: the 80\% bar of H1.}
+\caption{Specification curve showing the presence rate, IAF slope and exponent slope in each of the
+324 analysis versions per site, sorted. The dotted line marks the 80\% bar of H1.}
 \label{fig:speccurve}
 \end{figure}
 
@@ -921,7 +910,7 @@ the pipeline keeps adults only.
 \section{Discussion}
 
 We asked whether alpha is really missing in some adults once the aperiodic background is
-taken into account. In this dataset, a clear alpha peak was the rule in both countries: about nine in ten
+taken into account. In this dataset, a clear alpha peak was the rule in both countries. About nine in ten
 adults had one, and the rest had no peak large enough to pass the detection rule, which is
 not the same as having no alpha. Getting there, however, required first finding out how often the
 method itself reports alpha that is not there.
@@ -960,9 +949,9 @@ failure of that test must be read as inconclusive.
 \subsection{Real-data findings}
 In this dataset, about nine in ten adults in India and in Tanzania have an alpha peak of
 at least about twice the aperiodic background in a three-minute eyes-closed recording,
-and the peak behaves like alpha: it is stronger with the eyes closed in about 95\% of
+and the peak behaves like alpha, since it is stronger with the eyes closed in about 95\% of
 participants. This does not support the description of alpha as ``largely undetected''
-in Indian adults \citep{parameshwaran2017}. It does not refute it either: the 2017 study
+in Indian adults \citep{parameshwaran2017}. It does not refute it either, because the 2017 study
 recorded 402 adults in 48 settlements in Tamil Nadu, and its claim concerned those without
 post-primary education or access to modern technologies. This dataset was not selected in
 that way, and the two studies used different
@@ -977,10 +966,10 @@ in the expected direction but was not significant after correction, and the Tanz
 estimate went the other way. The quality measures available, which come from the headset
 and from epoch rejection, may not capture what hides a peak, and with 66 and 100 missing
 peaks the models had little power. Income in India was not clearly related to a missing
-peak or to alpha-band power, but equivalence was not shown either: the 90\% interval of the
+peak or to alpha-band power, but equivalence was not shown either, because the 90\% interval of the
 band-power slope ($-0.019$ to 0.114) crossed the bound of 0.10.
 
-The age results agree with the literature on IAF: it is lower in older adults
+The age results agree with the literature on IAF, which is lower in older adults
 \citep{klimesch1999,cesnaite2023,merkin2023}, by about 0.1~Hz per decade in both sites,
 and the slope was negative in every analysis version. The raw 7--12~Hz maximum, the
 measure reported by \citet{vianney2025}, gives a similar slope when it is computed on the
@@ -991,8 +980,8 @@ and the means are flat up to the fifties. Alpha power above the aperiodic backgr
 declined with age in both sites. This agrees with \citet{trondle2023}, who found the decline
 smaller after aperiodic adjustment but still present, rather than with \citet{merkin2023}
 and \citet{cesnaite2023}, who found none. The robustness analyses changed none of these
-conclusions. The main sensitivity is that of the presence rate to the height threshold:
-how many recordings count as having alpha depends on how large a peak must be, and the data
+conclusions. The main sensitivity is that of the presence rate to the height threshold,
+because how many recordings count as having alpha depends on how large a peak must be, and the data
 contain a continuum of peak heights.
 
 \subsection{Site differences are not population traits}
@@ -1046,7 +1035,7 @@ definition of ``present'' that states how large a peak must be.
 % ---------------------------------------------------------------------------
 \section*{Statements}
 
-\paragraph{Data and code availability.} The EEG data are public: OpenNeuro ds007358,
+\paragraph{Data and code availability.} The EEG data are public as OpenNeuro dataset ds007358,
 version 1.0.0, CC0 \citep{openneuro_ds007358}. All code, the pre-registration, the
 simulation outputs and the derived tables are in the project repository
 (\url{https://github.com/brkh1222-byte/resting-eeg-india-tanzania}), archived on Zenodo
@@ -1066,8 +1055,7 @@ for this secondary analysis of public, de-identified data.
 \citep{donoghue2020}; SciPy 1.15.3 \citep{virtanen2020}; statsmodels 0.14.5
 \citep{seabold2010}.
 
-\paragraph{Author contributions.} Berkh Jadamba: conceptualization, project
-administration, supervision, and writing (review and editing). The author
+\paragraph{Author contributions.} Berkh Jadamba conceived the study and was responsible for project administration, supervision, and writing (review and editing). The author
 directed the work, approved the pre-registration before it was registered, reviewed the
 manuscript, and takes full responsibility for its content.
 
