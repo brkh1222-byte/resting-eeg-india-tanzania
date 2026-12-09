@@ -142,3 +142,8 @@ After that: `sh run_all.sh` (several hours).
 - Affiliation set to 'Independent Researcher, Hologemma' (Hologemma is the author's startup), 2026-12-09. Funding: Hologemma provided the computing devices. Competing interests: the author founded Hologemma, which has no commercial interest related to this research.
 - AI-use statement replaced with the author's wording, with 'revised' in place of 'drafted' (2026-12-09). Mentions of AI drafting removed from the tex header and .zenodo.json at the author's request.
 - AI-use statement changed to 'The author drafted the manuscript' (2026-12-09), on the author's explicit instruction and statement that this is accurate. Claude had flagged that earlier project records (CLAUDE.md roles, paper/notes.md, the git history of main.tex) described the manuscript as AI-drafted; the author confirmed 'drafted'. Author contributions now list 'writing (original draft, review and editing)'. The roles lines in CLAUDE.md, TASKS.md, paper/outline.md and paper/biorxiv_checklist.md were updated to match. Earlier log entries and the registered prereg.md were left as written.
+
+## 2026-12-09: submitted to bioRxiv
+- Submitted as BIORXIV/2026/772426 (New Results, Neuroscience, CC BY 4.0). The PDF is from main at commit 76d0424, and Zenodo release v1.0.2 matches it.
+- Metadata: affiliation Independent Researcher, Hologemma; Hologemma listed as funder; competing interests state the founder role; data links are the Zenodo concept DOI 10.5281/zenodo.24991020 and OpenNeuro ds007358.
+- Next: wait for bioRxiv screening (usually 1–3 days). When the bioRxiv DOI arrives, add it to the README and the Zenodo metadata. Changes after posting go in a revised version.
