@@ -6,6 +6,6 @@ This is a research project by an independent researcher. It reanalyses open rest
 - **Pre-registration:** `preregistration/prereg.md` must be committed before any outcome statistics are computed. Never edit it after commit; add dated amendments.
 - **Data:** EEG files under `data/` are git-ignored. Only derived feature tables go in `results/`.
 - **Framing:** describe population differences as environment, recording context or data quality, never as innate or racial traits.
-- **Roles:** the researcher pilots; Claude runs the project and drafts the paper (`paper/main.tex`), and the researcher edits and approves it. The paper carries an AI-use disclosure. Author: Berkh Jadamba (Hologemma, the author's startup, which provided the computing devices). The AI-use statement in the paper must stay accurate to how the work was done.
+- **Roles:** the researcher pilots; Claude runs the project and drafts the paper (`paper/main.tex`), and the researcher edits and approves it. The paper carries an AI-use disclosure. Author: Berkh Jadamba (Independent Researcher, Hologemma; Hologemma is the author's startup and provided the computing devices). The AI-use statement in the paper must stay accurate to how the work was done.
 - **Integrity:** explain methods when implementing them. Verify every citation (Crossref/PubMed) and log every number with its source in `paper/notes.md`. Never compute, plot or inspect a real-data spectrum before the pre-registration is approved and committed by the researcher (`src/prereg_guard.py`).
 - **Status log:** `notes/STATUS.md`.
