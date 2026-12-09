@@ -3,7 +3,7 @@
   "upload_type": "software",
   "description": "<p>Research compendium for the preprint <em>Is alpha really missing? Resting EEG in adults from India and Tanzania</em>.</p><p>It contains the analysis and simulation code, automated tests, the pre-registration (registered 8 December 2026, tag prereg-v1), the derived results tables, the figures and the LaTeX source of the manuscript. The EEG recordings are not included; they are public as OpenNeuro ds007358 (CC0).</p><p>Licences: code under MIT; paper, pre-registration, notes, results and figures under CC BY 4.0 (see LICENSE).</p><p>An AI assistant (Claude, Anthropic) wrote the code and drafted the manuscript under the author's direction; see the paper's AI-use statement.</p>",
   "creators": [
-    {"name": "Jadamba, Berkh", "affiliation": "Hologemma"}
+    {"name": "Jadamba, Berkh", "affiliation": "Independent Researcher, Hologemma"}
   ],
   "license": "mit",
   "access_right": "open",
