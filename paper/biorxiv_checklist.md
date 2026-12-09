@@ -30,8 +30,9 @@ the live bioRxiv submission form before uploading.**
      Every listed author must agree to posting.
    - **Author contributions:** use CRediT roles.
    - **Use of AI tools:** state what Claude did. It drafted the pre-registration, wrote
-     and ran the code, and drafted the manuscript. Also state what the authors checked
-     and approved. bioRxiv (openRxiv) allows AI assistance, but named human authors must
+     and ran the code, made the figures and checked the references. Also state what the
+     author did: drafted the manuscript and approved the work (author's statement,
+     2026-12-09). bioRxiv (openRxiv) allows AI assistance, but named human authors must
      take responsibility. AI tools cannot be authors.
    - **Competing interests:** bioRxiv's form asks for these.
    - **Funding:** write "none" if there was none.

@@ -1,6 +1,6 @@
 # Paper outline
 
-This is the skeleton for `paper/main.tex`. Per CLAUDE.md, Claude drafts the text and the researcher edits and approves it. Each bullet says what a part must do and where its numbers come from. Target: IMRaD, about 5,000 words, six figures; bioRxiv preprint, then *eNeuro* (alternatives: *Royal Society Open Science*, *PLOS ONE*; student route: *Journal of Emerging Investigators* with your mentor as last author).
+This is the skeleton for `paper/main.tex`. Per CLAUDE.md, the researcher drafts the text and approves it; Claude supplies the code, numbers, figures and reference checks. Each bullet says what a part must do and where its numbers come from. Target: IMRaD, about 5,000 words, six figures; bioRxiv preprint, then *eNeuro* (alternatives: *Royal Society Open Science*, *PLOS ONE*; student route: *Journal of Emerging Investigators* with your mentor as last author).
 
 ## Title (draft options; pick or write your own)
 - Is alpha really missing? Spectral parameterization of resting EEG in adults from India and Tanzania
@@ -78,7 +78,7 @@ Report every confirmatory test, supported or not. Use "supported / not supported
 - **Funding:** none (or state any).
 - **AI-use statement:**
   - say which AI tools helped with the literature search, citation checking and analysis code;
-  - placeholder `[AI-USE STATEMENT — TBD]` until the researcher writes it; it must describe the AI drafting of code and text truthfully.
+  - placeholder `[AI-USE STATEMENT — TBD]` until the researcher writes it; it must describe truthfully what the AI did (code, figures, reference checks, review) and what the author did (drafting the manuscript).
 
 ## Figures
 1. Participant flow by site

@@ -149,7 +149,7 @@ All from `results/simulation/exp_A.csv … exp_K.csv` via `summary.csv`; tables 
 
 ## Open points for the researcher
 - The draft could not be compiled here (no LaTeX on this machine). Brace and environment counts are balanced; compile it once and fix any error.
-- `[AUTHORS — TBD]` and `[AI-USE STATEMENT — TBD]` are placeholders. The text of the draft and all code were written by an AI assistant (Claude); the statement must say so.
+- `[AUTHORS — TBD]` and `[AI-USE STATEMENT — TBD]` are placeholders. The text of the draft and all code were written by an AI assistant (Claude); the statement must say so. **Update 2026-12-09:** the author states that they drafted the manuscript; the AI-use statement and author contributions in `main.tex` now say so, on the author's instruction.
 - After the real run (2026-12-08) the remaining `\TBD{}` markers are for the researcher: archive DOI, competing interests, funding, and whether the identifier prefix really marks the field researcher (data owners). Plus the author and AI-use placeholders.
 
 ## Added 2026-12-08: decisions and dress rehearsal

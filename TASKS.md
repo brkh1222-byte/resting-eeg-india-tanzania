@@ -28,5 +28,5 @@ After T1.3, one command runs T2.2–T3.3: `sh run_all.sh` (it stops at the gate 
 
 ## Phase 4: Write-up
 - [x] **T4.0** Draft `paper/main.tex`: introduction, data, methods, simulation results and discussion written; real-data results are `\TBD{}` placeholders.
-- [ ] **T4.1** Fill `paper/notes.md` with every result number and every deviation from the pre-registration. Claude drafts the manuscript in `paper/main.tex` (outline: `paper/outline.md`); the researcher edits and approves it. Authorship and the AI-use statement are placeholders until the researcher decides.
+- [ ] **T4.1** Fill `paper/notes.md` with every result number and every deviation from the pre-registration. The researcher drafts the manuscript in `paper/main.tex` (outline: `paper/outline.md`) and approves it; Claude supplies the numbers, figures and reference checks (roles as stated by the researcher on 2026-12-09; see CLAUDE.md).
 - [ ] **T4.2** Release the derived feature tables and code (Zenodo DOI).
