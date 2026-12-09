@@ -1,4 +1,4 @@
-% Draft manuscript. Written by an AI assistant (Claude) for the researcher to edit.
+% Preprint manuscript. Drafted by an AI assistant (Claude) under the author's direction.
 % Real-data results come from the run of 8 December 2026 after the pre-registration
 % (tag prereg-v1). Every number in this file is listed with its source in
 % paper/notes.md. Compile: tectonic -X compile main.tex (or pdflatex/bibtex/pdflatex x2)
@@ -394,7 +394,7 @@ ignore. Here an effect counts as negligible when its 90\% interval lies entirely
 pre-registered bounds (Table~\ref{tab:hyp}). The eleven confirmatory tests (H1, H2a, H3, H4 and H5 in
 each site, and H2b in India) are corrected with Holm's method \citep{holm1979}, which
 raises the bar for each test so that the chance of any false positive across all eleven
-stays at 5\%: one-sided
+stays at or below 5\%: one-sided
 $p$-values (H1, H3, H4) are doubled, the TOST $p$-value is used for H2b and H5, and a
 hypothesis is supported only if its own decision rule holds and its Holm-adjusted $p$ is
 below .05. A confirmatory model that cannot be estimated counts as not supported.
@@ -741,7 +741,8 @@ lower limits are above 0.80 and both tests survive Holm's correction ($p_{\mathr
 calibration, 500 recordings per site without alpha were simulated with the exponent,
 offset and amount of clean data of randomly drawn participants and passed through the
 whole pipeline; the rule reported a peak in none of them. So in recordings like these, a
-peak that meets the rule is very unlikely to be a chance bump. Spectra generated directly with
+peak that meets the rule is very unlikely to be a chance bump, provided the noise behaves
+as it does in the simulations. Spectra generated directly with
 noise matched to the observed fit error gave 0.0\% and 0.2\%.
 
 The rate depends on the threshold (Figure~\ref{fig:threshold}). With the drafted rule (any
@@ -920,8 +921,9 @@ the pipeline keeps adults only.
 \section{Discussion}
 
 We asked whether alpha is really missing in some adults once the aperiodic background is
-taken into account. The short answer from this dataset is no: a clear alpha peak was the
-rule in both countries. Getting there, however, required first finding out how often the
+taken into account. In this dataset, a clear alpha peak was the rule in both countries: about nine in ten
+adults had one, and the rest had no peak large enough to pass the detection rule, which is
+not the same as having no alpha. Getting there, however, required first finding out how often the
 method itself reports alpha that is not there.
 
 \subsection{What the simulation study shows}
@@ -1065,14 +1067,14 @@ for this secondary analysis of public, de-identified data.
 \citep{seabold2010}.
 
 \paragraph{Author contributions.} Berkh Jadamba: conceptualization, project
-administration, supervision, validation, and writing (review and editing). The author
+administration, supervision, and writing (review and editing). The author
 directed the work, approved the pre-registration before it was registered, reviewed the
 manuscript, and takes full responsibility for its content.
 
 \paragraph{Use of AI tools.} An AI assistant, Claude (Anthropic; model Claude Opus 5.5,
 used through Claude Code), did most of the hands-on work under the author's direction. It
 drafted the pre-registration, wrote and ran the analysis and simulation code and its
-tests, made the figures, checked every reference against Crossref or PubMed, and drafted
+tests, made the figures, checked every reference against Crossref, PubMed or DataCite, and drafted
 the manuscript. A separate instance of the assistant reviewed the analysis and manuscript;
 the coding error it found is reported in Section~\ref{sec:prereg} and was corrected. Every number in the
 paper is logged with its source file in the repository (\texttt{paper/notes.md}), so that
