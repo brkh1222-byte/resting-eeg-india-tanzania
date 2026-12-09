@@ -147,3 +147,10 @@ After that: `sh run_all.sh` (several hours).
 - Submitted as BIORXIV/2026/772426 (New Results, Neuroscience, CC BY 4.0). The PDF is from main at commit 76d0424, and Zenodo release v1.0.2 matches it.
 - Metadata: affiliation Independent Researcher, Hologemma; Hologemma listed as funder; competing interests state the founder role; data links are the Zenodo concept DOI 10.5281/zenodo.24991020 and OpenNeuro ds007358.
 - Next: wait for bioRxiv screening (usually 1–3 days). When the bioRxiv DOI arrives, add it to the README and the Zenodo metadata. Changes after posting go in a revised version.
+
+## 2026-12-09: bioRxiv declined BIORXIV/2026/772426; affiliation changed
+- bioRxiv declined the submission because it requires an organizational affiliation that oversees the research ("Independent Researcher, Hologemma" was not accepted).
+- On the author's instruction the affiliation is now Pinecone Academy, and the correspondence address is brkh1222@gmail.com (the author's school address also exists; the Gmail address is the main one). Changed in paper/main.tex, CITATION.cff, .zenodo.json and CLAUDE.md.
+- Hologemma stays in the Funding and Competing interests statements, because it provided the computing devices and the author founded it. No other text or number changed.
+- Resubmitted to bioRxiv as BIORXIV/2026/772466 (2026-12-09): New Results, Neuroscience, CC BY 4.0, author institution Pinecone Academy, corresponding address brkh1222@gmail.com, funder Hologemma, competing interests as in the paper. The form does not accept en dashes, so the abstract in the form uses plain hyphens; the PDF is unchanged. The bioRxiv account profile now lists Pinecone Academy and the school address as the institutional e-mail.
+- Not yet committed or pushed: the affiliation changes are in the working tree only, so GitHub and Zenodo v1.0.2 still show the old affiliation.
