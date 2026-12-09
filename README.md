@@ -1,5 +1,7 @@
 # resting-eeg-india-tanzania
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24991020.svg)](https://doi.org/10.5281/zenodo.24991020)
+
 Is alpha really missing? This repo models the periodic and aperiodic components of resting EEG across age and income in 2,000 adults from India and Tanzania, all recorded on identical hardware (OpenNeuro ds007358).
 
 📄 **Read the research proposal:** [PROPOSAL.md](PROPOSAL.md) · **Tasks:** [TASKS.md](TASKS.md)
@@ -34,7 +36,7 @@ Vianney et al. (2025), *eNeuro*, doi:10.1523/ENEURO.0006-25.2025; OpenNeuro ds00
 
 ## Citation and licence
 
-Cite the archived version on Zenodo (DOI on the release page) or use GitHub's "Cite this repository" button ([CITATION.cff](CITATION.cff)).
+Cite the archived version on Zenodo: [doi:10.5281/zenodo.24991020](https://doi.org/10.5281/zenodo.24991020) (all versions; v1.0.0 is doi:10.5281/zenodo.24991021) or use GitHub's "Cite this repository" button ([CITATION.cff](CITATION.cff)).
 
 Code is under the MIT licence ([LICENSE](LICENSE)). The paper, pre-registration, notes, results and figures are under CC BY 4.0 ([LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt)).
 
