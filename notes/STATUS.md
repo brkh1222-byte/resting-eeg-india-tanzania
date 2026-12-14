@@ -154,3 +154,6 @@ After that: `sh run_all.sh` (several hours).
 - Hologemma stays in the Funding and Competing interests statements, because it provided the computing devices and the author founded it. No other text or number changed.
 - Resubmitted to bioRxiv as BIORXIV/2026/772466 (2026-12-09): New Results, Neuroscience, CC BY 4.0, author institution Pinecone Academy, corresponding address brkh1222@gmail.com, funder Hologemma, competing interests as in the paper. The form does not accept en dashes, so the abstract in the form uses plain hyphens; the PDF is unchanged. The bioRxiv account profile now lists Pinecone Academy and the school address as the institutional e-mail.
 - Not yet committed or pushed: the affiliation changes are in the working tree only, so GitHub and Zenodo v1.0.2 still show the old affiliation.
+
+## 2026-12-14
+- On the author's instruction the affiliation is now "Independent researcher" (Pinecone Academy removed) in paper/main.tex, CITATION.cff, .zenodo.json and CLAUDE.md; paper/main.pdf rebuilt with tectonic. The bioRxiv submission (BIORXIV/2026/772466) and the bioRxiv profile still list Pinecone Academy; the author changes those on bioRxiv.
