@@ -40,44 +40,230 @@
 
 \begin{abstract}
 \noindent
-The alpha rhythm is usually treated as a universal feature of the resting human
-electroencephalogram (EEG), yet a 2017 preprint reported that it is ``largely undetected''
-in Indian adults without post-primary education or access to modern technologies. That
-study did not model the aperiodic ($1/f$-like) background of the spectrum, which can make
-a peak look weak or absent. We reanalyse an open dataset of resting EEG from 1,000
-participants in India and 1,000 in Tanzania (OpenNeuro ds007358) with spectral
-parameterization (specparam). The analysis plan was written before any spectrum of the
-real recordings was computed. Before running it, we tested the full pipeline on simulated
-recordings with known ground truth at the headset's 128~Hz sampling rate.
+Electroencephalography (EEG) records the electrical activity of the brain with sensors on
+the scalp. When adults rest with their eyes closed, the EEG usually shows a rhythm of 8 to
+12 cycles per second, the alpha rhythm. Alpha is widely treated as a universal feature of the
+human EEG. Yet a 2017 preprint reported that it is ``largely undetected'' in Indian adults
+without post-primary education or access to modern technologies. That study did not model
+the aperiodic ($1/f$-like) background of the EEG spectrum. This background is the smooth,
+non-rhythmic part of the signal, and it can make a rhythm look weak or absent. We
+reanalysed an open dataset of resting EEG from 1,000 participants in India and 1,000 in
+Tanzania (OpenNeuro ds007358). We used spectral parameterization (specparam, also known as
+FOOOF), which separates rhythmic peaks from the aperiodic background. The analysis plan was
+written down and registered before any spectrum of the real recordings was computed. First,
+we tested the full pipeline on simulated recordings in which the right answer is known, at
+the headset's 128~Hz sampling rate.
 \textbf{Simulation results.} With common settings (minimum peak height 0.1 $\log_{10}$
 units), specparam reported an alpha peak in 73--83\% of simulated recordings that contained
-no alpha, at every recording length from 30 to 180~s. Requiring a fitted peak height of at
-least 0.25 reduced this to 4\% for 60~s recordings and to 0\% for longer ones, while peaks
-of true height 0.3 or more were still found in 98--100\% of recordings; weaker peaks could
-not be separated from chance.
+no alpha. This happened at every recording length from 30 to 180~s. We then required a
+fitted peak height of at least 0.25. This cut the false detections to 4\% for 60~s recordings
+and to 0\% for longer ones. Peaks of true height 0.3 or more were still found in 98--100\%
+of recordings. Weaker peaks could not be told apart from chance.
 \textbf{Real-data results.} With the pre-registered rule, an alpha peak was present in
 90.3\% (95\% CI 87.8--92.3) of 680 usable Indian and 87.3\% (84.8--89.4) of 786 usable
-Tanzanian eyes-closed recordings, above the pre-registered bar of 80\% in both sites.
-Recording quality did not clearly predict a missing peak, and in India the test of
-whether alpha-band power is unrelated to income was inconclusive. Alpha frequency was
-lower in older participants, by about 0.09--0.10~Hz per decade of age in both sites. The
-aperiodic exponent was lower in older participants in Tanzania ($-0.043$ per decade) but
-not in the younger Indian sample. Alpha power above the aperiodic background was lower
-in older participants in both sites, so our prediction that it would not change with age
-was not supported.
-The presence rate depends strongly on the analysis settings, above all the height
-threshold (69--99\% across 324 analysis versions), so ``alpha is present'' means here a peak of about twice the background power
-or more. In this dataset that is the case for most adults in both countries. Differences between the two
-sites are described as differences in environment, recording context and data quality,
-not as traits of any population.
+Tanzanian eyes-closed recordings. Both rates are above the pre-registered bar of 80\%.
+Recording quality did not clearly predict a missing peak. In India, the test of whether
+alpha-band power is unrelated to income was inconclusive. The individual alpha frequency
+was lower in older participants, by about 0.09--0.10~Hz per decade of age in both sites.
+The aperiodic exponent measures how steeply the background falls with frequency. It was
+lower in older participants in Tanzania ($-0.043$ per decade) but not in the younger Indian
+sample. Alpha power above the aperiodic background was lower in older participants in both
+sites. So our prediction that it would not change with age was not supported.
+The presence rate depends strongly on the analysis settings, above all on the height
+threshold (69--99\% across 324 analysis versions). Here, ``alpha is present'' therefore
+means a peak of about twice the background power or more. In this dataset that is the case
+for most adults in both countries. Differences between the two sites are described as
+differences in environment, recording context and data quality, not as traits of any
+population.
 
-\medskip\noindent\textbf{Keywords:} alpha rhythm; resting-state EEG; spectral
+\medskip\noindent\textbf{Keywords.} alpha rhythm; resting-state EEG; spectral
 parameterization; aperiodic activity; individual alpha frequency; pre-registration;
 India; Tanzania
 \end{abstract}
 
 % ---------------------------------------------------------------------------
 \section{Introduction}
+
+\subsection{Background from first principles}
+\label{sec:background}
+
+This subsection explains, for readers outside the field, the ideas that the rest of the
+paper relies on.
+
+\paragraph{What EEG measures.} Neurons signal to each other with small electrical
+currents. When very large numbers of neurons in the outer layer of the brain, the cortex,
+are active together and their currents point the same way, the currents add up to a
+voltage that can be measured on the scalp. Electroencephalography (EEG) records this
+voltage with electrodes placed on the head. It is tiny, of the order of millionths of a
+volt (microvolts, $\mu$V). Each electrode measures the voltage relative to a reference
+electrode, which in this dataset is a clip on the ear. Electrode positions have standard
+names. O1 and O2, for example, lie over the left and right back of the head (the occipital
+region), above the visual areas of the brain. A recording is a series of voltage values
+taken at regular moments, and the number of values per second is the sampling rate. Most
+of the public files used here were sampled 128 times per second (128~Hz), which can
+represent frequencies up to 64~Hz. The data were recorded with a wireless consumer headset
+by trained field researchers, not in a laboratory. Such field recordings are cheaper and
+can reach many more people, but they are more exposed to poor electrode contact, movement
+and electrical interference.
+
+\paragraph{Brain rhythms and the alpha rhythm.} The EEG often contains rhythms, also called
+oscillations, in which the voltage rises and falls in a regular cycle. A rhythm is
+described by its frequency, the number of cycles per second, measured in hertz (Hz).
+Rhythms in different frequency ranges have traditional names, such as theta (about
+4--8~Hz), alpha (about 8--12~Hz) and beta (about 13--30~Hz). The alpha rhythm is strongest
+over the back of the head when a person is awake and relaxed with the eyes closed, and it
+becomes weaker when the eyes open. This drop on eye opening, called alpha reactivity, is a
+simple check that a rhythm really behaves like alpha, and we use it as a validity check
+(V1). The exact frequency of the alpha rhythm differs between people and is called the
+individual alpha frequency (IAF). Because it varies, this paper looks for the alpha peak in
+a slightly wider window, 7--14~Hz.
+
+\paragraph{Frequency and the power spectrum.} Any signal can be described as a sum of
+simple waves of different frequencies (Fourier analysis). The power spectrum shows how much
+of the signal's power, the square of its amplitude, falls at each frequency. A strong
+rhythm shows up as a peak, a bump at its frequency. To estimate a spectrum, the recording
+is cut into short pieces called epochs (here 4~s long, overlapping by half). The spectrum
+of each piece (a periodogram) is computed, and the pieces are then combined. Averaging the
+pieces is Welch's method \citep{welch1967}. We take the median instead of the mean, so that
+a few pieces spoiled by artefacts cannot dominate. The length of each piece sets the
+frequency resolution, the spacing between the frequencies at which power is estimated. It
+is one divided by the length, here 0.25~Hz. Power spans a wide range of values, so spectra
+are usually shown on a logarithmic scale, and in this paper peak heights are given in
+$\log_{10}$ units. A height of 0.25 $\log_{10}$ units means that the power at the peak is
+$10^{0.25} \approx 1.8$ times the background power. A height of 0.1 means about 1.26
+times. Even with several minutes of data, an estimated spectrum is not perfectly smooth. It
+scatters randomly around the true spectrum, and the scatter is larger when there is less
+data.
+
+\paragraph{Periodic and aperiodic activity.} An EEG spectrum has two parts. The first is a
+smooth background in which power falls steadily as frequency rises. It has no preferred
+frequency, so it is called aperiodic. It is also called $1/f$-like, because power falls
+roughly as $1/f^{\chi}$, where $f$ is frequency. When both power and frequency are plotted
+on logarithmic axes, such a background is a straight line. How steeply it falls is the
+aperiodic exponent $\chi$, and a steeper fall means a larger exponent. Its overall level
+is the offset. The second part is periodic activity, the rhythms, which appear as peaks
+that rise above the background. The distinction matters because the size of a peak should
+be measured from the background beneath it, not from zero. If the background is ignored,
+a steeper or flatter background in one group of recordings than in another can make the
+same rhythm look stronger or weaker, and a noisier one can hide it. The exponent is lower in older than in younger adults
+\citep{voytek2015,donoghue2020}, and it is also affected by technical factors. In our
+simulations, broadband sensor noise made the fitted exponent smaller (a flatter spectrum),
+and a filter that removes high frequencies inside the fitted range made it larger.
+
+\paragraph{How the spectrum is modelled.} Spectral parameterization
+\citep[specparam, originally released as FOOOF;][]{donoghue2020} fits a model to the
+logarithm of the spectrum over a chosen frequency range, here 2--40~Hz. The model is the
+aperiodic background plus a small number of peaks. Each peak is shaped like a bell curve (a
+Gaussian) and is described by its centre frequency, its height above the background and its
+width. The background can be fitted as a straight line (``fixed'' mode, used here) or with
+a bend called a knee. The algorithm first estimates the background, then searches what is
+left for peaks one at a time and fits them, and finally re-estimates the background with
+the peaks taken out. Its settings decide what counts as a peak. The minimum peak height is
+the smallest bump, in $\log_{10}$ units above the background, that the search will accept.
+The peak threshold requires a bump to rise a set number of standard deviations (here 2)
+above the remaining variation of the spectrum once the background is removed. Limits on the
+width and number of peaks keep the model simple. The outcomes of this paper are read from
+the fitted model. For the tallest peak in 7--14~Hz, the centre frequency is the IAF and the
+height is the alpha power above the background. The exponent comes from the background. How
+well the model fits is measured by the mean absolute error, the average distance between
+the model and the spectrum. A common alternative, $R^2$, is the share of the spectrum's
+variation that the model explains. It is lower for flat spectra even when the fit is
+perfect, because a flat spectrum has little variation to explain.
+
+\paragraph{Why a method can find alpha that is not there.} A peak-finding algorithm that
+searches a noisy spectrum will sometimes report a peak where there is none. This is a false
+positive, here a false ``present''. It can also miss a peak that is there, a false negative
+or false ``absent''. Because a spectrum estimated from a few minutes of data scatters
+randomly, small bumps appear by chance, and the 7--14~Hz window contains 29 frequency
+points at which one can occur. How often the algorithm is fooled depends on the amount of
+data and on its settings. It cannot be measured directly in real recordings, because there
+we do not know which recordings truly contain alpha. The solution is simulation with a
+known answer, often called ground truth. We generate artificial recordings whose background
+and alpha peak (or lack of one) we choose ourselves, pass them through exactly the same code
+as the real data, and count how often the method gives the right answer. This is like
+checking a medical test on people whose diagnosis is already known before using it on new
+patients. The simulations then guide the choice of a rule for ``present''. A stricter rule
+gives fewer false positives but misses more weak peaks, so any such rule defines
+``present'' as a peak above a certain size. In a null calibration, recordings with no alpha
+at all are simulated to resemble the real ones, and the share in which the rule still
+reports a peak is its false-positive rate for recordings like these.
+
+\paragraph{Recording quality.} Not everything in an EEG comes from the brain. Blinks and
+eye movements, muscle tension, movement of the head or cables, poor contact between an
+electrode and the skin, and interference from mains electricity (50~Hz in India and
+Tanzania) all add unwanted signals called artefacts. We deal with them in three ways. A
+band-pass filter keeps frequencies between 1 and 45~Hz, which removes slow drifts and mains
+interference. Epochs that contain samples flagged by the headset, or that vary far more
+than is usual for that person, are rejected. And the headset reports its own measures of
+contact quality and signal quality for each electrode, which we combine with other measures
+into a single quality score per recording. Poor quality can change the spectrum, for
+example by adding broadband noise that flattens it and hides a moderate peak. A claim that
+alpha is missing therefore needs a check that ``missing'' does not simply follow poor
+recordings.
+
+\paragraph{Estimates, intervals and $p$-values.} A study measures a sample of people and
+uses it to estimate a value for the wider group they come from. A 95\% confidence interval
+(CI) is a range computed from the data by a method that, over many repeated studies, would
+include the true value 95\% of the time. For a proportion, such as the share of recordings
+with an alpha peak, we use the Wilson interval \citep{wilson1927}, which behaves well for
+proportions close to 0 or 1. A $p$-value is the probability of a result at least as extreme
+as the one observed if a stated null hypothesis, for example ``no effect'', were true. A
+small $p$-value, conventionally below 0.05, is taken as evidence against the null
+hypothesis. A one-sided test looks for an effect in one direction only, for example a
+decrease with age.
+
+\paragraph{Regression models.} To ask how an outcome changes with age, we use linear
+regression (ordinary least squares, OLS), which fits a straight-line relation. Its slope
+gives the change in the outcome per decade of age. Other variables that could affect the
+outcome, called covariates, such as sex, recording quality and field-researcher group, are
+included in the model. The slope for age is then estimated with these held constant
+(adjusted). Some outcomes are expressed in standard deviations (SD), the typical spread of
+a measure across people. A slope of 0.1~SD per decade then means a change of one tenth of
+that spread for every ten years of age. We use standard errors that stay valid when the
+spread of the outcome differs between participants (heteroscedasticity-consistent, HC3;
+\citealp{long2000}). For a yes-or-no outcome, such as whether a peak is missing, we use
+logistic regression, whose result is an odds ratio. The odds of an event are its
+probability divided by the probability that it does not happen. An odds ratio below 1 means
+that the event becomes less likely as the predictor increases. When events are few, the
+ordinary estimate can be biased or even infinite. We therefore use Firth's penalised
+likelihood \citep{firth1993}, which reduces this bias and keeps the estimates finite.
+
+\paragraph{Testing for no effect, and testing many hypotheses.} A non-significant result does
+not show that an effect is absent. It may only mean that the data cannot tell. To claim that
+an effect is negligible, one sets in advance the largest effect that would still count as
+unimportant (the equivalence bounds) and tests whether the effect is smaller than that. The
+two one-sided tests procedure \citep[TOST;][]{lakens2017} does this. The effect counts as
+negligible when its 90\% confidence interval lies entirely inside the bounds. If the
+interval includes zero but also crosses a bound, the result is inconclusive. Testing many
+hypotheses also raises the chance that at least one of them looks significant by luck.
+Holm's method \citep{holm1979} corrects for this by making the bar stricter for each test, so
+that the chance of any false positive across all of them stays at or below 5\%.
+
+\paragraph{Fixing the plan in advance.} When a dataset can be analysed in many ways, it is
+easy, even without meaning to, to try several and report the one that gives the clearest
+result. Pre-registration prevents this. The hypotheses, the rules for excluding recordings,
+the settings and the statistical models are written down and stored with a date before the
+results are seen. Here the plan was committed to the project's public version history (a
+git commit with a fixed identifier) before any spectrum of the real recordings was computed,
+and the analysis code refuses to compute spectra until it is. Tests that follow the plan
+are called confirmatory. Analyses that are not in the plan are labelled exploratory, and
+any departure from the plan is reported.
+
+\paragraph{How much the answer depends on choices.} Many analysis choices are defensible,
+such as which electrodes to use, the frequency range to fit or the threshold for
+``present''. A specification curve \citep{simonsohn2020} repeats the analysis for every
+combination of such choices, here 324 versions per site, and shows how much the results
+vary. A result that holds in nearly all versions depends little on these choices. One that
+holds only for some of them depends on them.
+
+\paragraph{Comparing groups recorded in different ways.} A difference between two groups of
+recordings can come from the people recorded or from how they were recorded. Factors that
+differ between groups and could produce a difference on their own are called confounds. The
+two sites in this dataset differ in electrode layouts, field teams, settings and age mix,
+and these cannot be separated from any difference between the people. This is why
+comparisons between India and Tanzania in this paper are descriptive.
+
+\subsection{Previous work and our questions}
 
 The alpha rhythm, an oscillation of about 8--12~Hz that is strongest over posterior scalp
 when the eyes are closed, is the most prominent feature of the resting human EEG
@@ -1058,12 +1244,8 @@ for this secondary analysis of public, de-identified data.
 directed the work, approved the pre-registration before it was registered, drafted the
 manuscript, and takes full responsibility for its content.
 
-\paragraph{Use of AI tools.} An AI assistant, Claude (Anthropic; Claude Code), wrote and ran the analysis and simulation code and its
-tests, made the figures, checked every reference against Crossref or PubMed. A separate instance of the assistant reviewed the analysis and manuscript;
-the coding error it found is reported in Section~\ref{sec:prereg} and was corrected. Every number in the
-paper is logged with its source file in the repository (\texttt{paper/notes.md}), so that
-it can be checked. The author drafted the manuscript, approved the work and
-is responsible for it.
+% AI-use statement: the author's text from bh-outburst-decay, used in all papers on the author's instruction (2026-12-17).
+\paragraph{Use of AI tools.} An AI assistant (Claude, Anthropic) was used, under the direction of the author. It wrote and debugged the analysis scripts. The choice of sample and the decisions on what to report were developed by the author with AI assistance. The analysis plans, the record of their deviations and all code are public, so that every step can be checked. The author has reviewed the code, the results and the text and takes full responsibility for the content of this paper.
 
 \paragraph{Competing interests.} The author is the founder of Hologemma, which provided
 computing devices for this work. Hologemma has no commercial interest related to this
